@@ -1,0 +1,48 @@
+name: Refresh GitHub activity
+
+# 포트폴리오 홈의 GitHub 기여 달력 데이터(github.json)를 매일 갱신한다.
+# 사이트 파일은 portfolio-site 브랜치에 있고, 이 워크플로는 기본 브랜치(main)에 둔다.
+on:
+  schedule:
+    - cron: '23 18 * * *' # 한국 시간 03:23
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-github-activity
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tools
+      - uses: actions/checkout@v4
+        with:
+          ref: portfolio-site
+          path: site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch contributions
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_LOGIN: Chunwol
+        run: node tools/.github/scripts/fetch-github.mjs site/github.json
+      - name: Commit when the data changed
+        working-directory: site
+        run: |
+          if git diff --quiet -- github.json && [ -z "$(git ls-files --others --exclude-standard github.json)" ]; then
+            echo "변경 없음"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add github.json
+          git commit -m "Refresh GitHub activity data"
+          git push origin HEAD:portfolio-site
