@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="ko" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Npay 커넥트 출퇴근 키오스크 설치·운영 안내 | 임석현</title><meta name="description" content="Npay 커넥트 Android 준비와 무선 ADB부터 얼굴·카드 등록, 출퇴근, 관리자 웹과 월간 엑셀까지 따라가는 안내입니다."><meta name="author" content="임석현"><link rel="canonical" href="https://chunwol.github.io/blog/npay-connect-kiosk-setup/"><meta name="theme-color" content="#172740"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="임석현 Chunwol" href="/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><meta property="og:type" content="article"><meta property="og:site_name" content="임석현 Chunwol"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="Npay 커넥트 출퇴근 키오스크 설치·운영 안내"><meta property="og:description" content="Npay 커넥트 Android 준비와 무선 ADB부터 얼굴·카드 등록, 출퇴근, 관리자 웹과 월간 엑셀까지 따라가는 안내입니다."><meta property="og:url" content="https://chunwol.github.io/blog/npay-connect-kiosk-setup/"><meta property="og:image" content="https://chunwol.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-14T00:00:00.000Z"><meta property="article:tag" content="Android"><meta property="article:tag" content="Flutter"><meta property="article:tag" content="Docker"><meta property="article:tag" content="SQLite"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Npay 커넥트 출퇴근 키오스크 설치·운영 안내","description":"Npay 커넥트 Android 준비와 무선 ADB부터 얼굴·카드 등록, 출퇴근, 관리자 웹과 월간 엑셀까지 따라가는 안내입니다.","datePublished":"2026-12-14T00:00:00.000Z","dateModified":"2026-12-14T00:00:00.000Z","author":{"@type":"Person","name":"임석현","url":"https://chunwol.github.io/"},"mainEntityOfPage":"https://chunwol.github.io/blog/npay-connect-kiosk-setup/","keywords":"Android, Flutter, Docker, SQLite"}</script><script>document.documentElement.classList.add('js');</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/_astro/Base.DQb5ooDs.css"><style>.toc[data-astro-cid-7k3pnqyz]{font-size:var(--step--1);line-height:1.55}p[data-astro-cid-7k3pnqyz]{color:var(--text-3);margin-bottom:10px}ol[data-astro-cid-7k3pnqyz]{border-left:1px solid var(--line);margin:0;padding:0;list-style:none}li[data-astro-cid-7k3pnqyz]{padding:4px 0 4px 14px}li[data-astro-cid-7k3pnqyz].d3{padding-left:28px}a[data-astro-cid-7k3pnqyz]{color:var(--text-2);text-decoration:none}a[data-astro-cid-7k3pnqyz]:hover,a[data-astro-cid-7k3pnqyz].active{color:var(--amber)}.layout[data-astro-cid-zg7dkzxc]{grid-template-columns:minmax(0, var(--prose)) minmax(0, 1fr);gap:72px;padding-block:clamp(40px,7vw,80px);display:grid}.head[data-astro-cid-zg7dkzxc]{margin-bottom:48px}.back[data-astro-cid-zg7dkzxc]{font-size:var(--step--1);color:var(--text-3);text-decoration:none}.back[data-astro-cid-zg7dkzxc]:hover{color:var(--amber)}h1[data-astro-cid-zg7dkzxc]{letter-spacing:-.035em;margin-top:20px;font-size:clamp(1.875rem,4.5vw,2.625rem);line-height:1.25}.meta[data-astro-cid-zg7dkzxc]{font-size:var(--step--1);color:var(--text-3);font-variant-numeric:tabular-nums;flex-wrap:wrap;gap:16px;margin-top:18px;display:flex}.chips[data-astro-cid-zg7dkzxc]{margin-top:16px}.side[data-astro-cid-zg7dkzxc]{padding-top:150px}.sticky[data-astro-cid-zg7dkzxc]{top:calc(var(--header-h) + 32px);position:sticky}.backlinks[data-astro-cid-zg7dkzxc]{border:1px solid var(--line);border-radius:8px;margin-top:72px;padding:20px 22px}.backlinks[data-astro-cid-zg7dkzxc] h2[data-astro-cid-zg7dkzxc]{font-size:var(--step-0);color:var(--text-2);margin-bottom:10px;font-weight:500}.backlinks[data-astro-cid-zg7dkzxc] ul[data-astro-cid-zg7dkzxc]{margin:0;padding-left:1.2em}.pager[data-astro-cid-zg7dkzxc]{border-top:1px solid var(--line);grid-template-columns:1fr 1fr;gap:16px;margin-top:56px;padding-top:24px;display:grid}.pager[data-astro-cid-zg7dkzxc] a[data-astro-cid-zg7dkzxc]{flex-direction:column;gap:4px;font-weight:500;text-decoration:none;display:flex}.pager[data-astro-cid-zg7dkzxc] a[data-astro-cid-zg7dkzxc]:hover{color:var(--amber)}.pager[data-astro-cid-zg7dkzxc] span[data-astro-cid-zg7dkzxc]{font-size:var(--step--1);color:var(--text-3);font-weight:400}.pager[data-astro-cid-zg7dkzxc] .newer[data-astro-cid-zg7dkzxc]{text-align:right}@media (width<=1080px){.layout[data-astro-cid-zg7dkzxc]{grid-template-columns:minmax(0,1fr)}.side[data-astro-cid-zg7dkzxc]{display:none}}
+</style></head><body data-astro-cid-hkbrpulz><canvas class="wave-bg" data-wave data-intensity="0.4" aria-hidden="true" data-astro-cid-q2427xuc></canvas><script type="module" src="/_astro/WaveBackground.astro_astro_type_script_index_0_lang.C0KTMSO2.js"></script><a class="skip" href="#main" data-astro-cid-hkbrpulz>본문으로 건너뛰기</a><header class="site-header" data-astro-cid-nen7h5rs><div class="wrap bar" data-astro-cid-nen7h5rs><a class="brand" href="/" data-astro-cid-nen7h5rs><span class="brand-name" data-astro-cid-nen7h5rs>임석현</span><span class="brand-handle" data-astro-cid-nen7h5rs>Chunwol</span></a><nav aria-label="주요 메뉴" data-astro-cid-nen7h5rs><ul data-astro-cid-nen7h5rs><li data-astro-cid-nen7h5rs><a href="/projects/" data-astro-cid-nen7h5rs>프로젝트</a></li><li data-astro-cid-nen7h5rs><a href="/blog/" aria-current="page" data-astro-cid-nen7h5rs>글</a></li><li data-astro-cid-nen7h5rs><a href="/#about" data-astro-cid-nen7h5rs>소개</a></li></ul><button class="search-trigger" type="button" data-open-search aria-label="검색 열기" data-astro-cid-nen7h5rs><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-nen7h5rs><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6" data-astro-cid-nen7h5rs></circle><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" data-astro-cid-nen7h5rs></path></svg><span class="search-label" data-astro-cid-nen7h5rs>검색</span><kbd class="search-kbd" data-kbd data-astro-cid-nen7h5rs>Ctrl K</kbd></button></nav></div></header><main id="main" data-astro-cid-hkbrpulz><div class="wrap layout" data-astro-cid-zg7dkzxc><article data-pagefind-body data-pagefind-filter="type:글" data-astro-cid-zg7dkzxc><header class="head" data-astro-cid-zg7dkzxc><a class="back" href="/blog/" data-pagefind-ignore data-astro-cid-zg7dkzxc>글 목록</a><h1 data-astro-cid-zg7dkzxc>Npay 커넥트 출퇴근 키오스크 설치·운영 안내</h1><p class="meta" data-pagefind-ignore data-astro-cid-zg7dkzxc><time datetime="2026-12-14T00:00:00.000Z" data-astro-cid-zg7dkzxc>2026.12.14</time><span data-astro-cid-zg7dkzxc>10분 분량</span></p><ul class="chips" data-pagefind-ignore data-astro-cid-zg7dkzxc><li data-astro-cid-zg7dkzxc><a class="chip" href="/tags/android/" data-astro-cid-zg7dkzxc>Android</a></li><li data-astro-cid-zg7dkzxc><a class="chip" href="/tags/flutter/" data-astro-cid-zg7dkzxc>Flutter</a></li><li data-astro-cid-zg7dkzxc><a class="chip" href="/tags/docker/" data-astro-cid-zg7dkzxc>Docker</a></li><li data-astro-cid-zg7dkzxc><a class="chip" href="/tags/sqlite/" data-astro-cid-zg7dkzxc>SQLite</a></li></ul></header><div class="prose" data-astro-cid-zg7dkzxc><p>이 안내서는 Npay 커넥트에서 Android와 내장 카드 리더를 준비하고, Connect Attend의 서버와 앱을 설치한 뒤 첫 출퇴근부터 월말 엑셀까지 확인하는 순서입니다. 검증 기준은 Npay 커넥트 실물 1대, LineageOS 23.2 GSI(Android 16), Magisk v31.1, 앱 <code>v1.0.16+17</code>입니다.</p>
+<p><a href="https://chunwol.github.io/projects/connect-attend/">Connect Attend 프로젝트 소개</a>에서 구성과 실기기 검증 내용을 볼 수 있습니다.</p>
+<h2 id="단말기-백업과-android-첫-부팅">단말기 백업과 Android 첫 부팅</h2>
+<p>단말기 라벨과 모델을 먼저 확인합니다. 검증한 장비에서는 외부 USB-A가 일반적인 휴대전화의 디버깅 포트처럼 동작하지 않았습니다. 앱 설치는 Android가 올라온 뒤 무선 ADB로 진행했습니다. 다른 리비전은 외형이 같아도 부팅 이미지나 카드 리더의 인터페이스가 다를 수 있습니다.</p>
+<p>OS를 교체할 장비라면 순정으로 돌아갈 수 있는 복구 수단과 원본 이미지를 먼저 준비합니다. 기존 장비 설정이나 앱 데이터가 필요하면 별도로 보존합니다. GSI는 Android용 공통 시스템 이미지입니다. Android 공식 문서는 잠금 해제가 허용된 부트로더, Treble 호환성, 맞는 CPU 아키텍처를 설치 전제 조건으로 둡니다. 실제 단말에서 확인한 조합은 ARM64와 LineageOS 23.2였습니다. 모델별 공식 절차와 복구 수단을 확인한 상태에서 진행합니다. <a href="https://developer.android.com/topic/generic-system-image#check-device-compliance">Android GSI 호환성·설치 안내</a></p>
+<p><strong>Android 첫 부팅과 네트워크부터 검증합니다</strong></p>
+<p>이미 준비된 단말기도 처음에는 아래 순서대로 확인하면 문제 범위를 줄일 수 있습니다.</p>
+<ol>
+<li>전원을 연결하고 Android 홈 화면까지 진입합니다. 실제 장비는 상시 전원으로 운용했습니다.</li>
+<li>키오스크용 Wi-Fi에 연결하고 Android의 날짜, 시간, 시간대가 맞는지 확인합니다. 서버의 근태 기준은 한국 시간입니다.</li>
+<li>카메라 미리보기를 열어 전면 화면이 나오고 조명에 따라 얼굴을 구분할 수 있는지 확인합니다.</li>
+<li>한 번 재부팅해 홈 화면과 Wi-Fi가 돌아오는지 확인합니다. 홈 화면까지 못 가면 앱 설치 전에 OS와 전원 상태부터 점검합니다.</li>
+</ol>
+<p>검증 장비의 OS 설치 과정에서는 <code>/metadata</code>가 재부팅 후 유지되지 않아 Android가 복구 화면으로 들어갔습니다. 파일시스템을 정상 상태로 복구한 뒤 재부팅에서 마운트가 유지되는 것을 확인했습니다. 별도로 배터리 상태가 올바르게 초기화되기 전에 시스템이 저전력 종료를 예약하던 문제도 있었습니다. 같은 화면 꺼짐이라도 복구 화면, 배터리 종료, 앱 시작 지연은 원인과 확인할 로그가 다릅니다.</p>
+<h2 id="무선-adb-연결과-서버-실행">무선 ADB 연결과 서버 실행</h2>
+<p>PC에 Android SDK Platform Tools를 설치합니다. PC와 단말기를 같은 관리용 네트워크에 연결하고, Android <code>개발자 옵션 → 무선 디버깅 → 페어링 코드로 기기 페어링</code>에서 표시되는 주소와 코드를 사용합니다. 아래 주소는 예시이므로 단말기에 표시된 값으로 바꿉니다. 페어링 화면의 포트와 무선 디버깅 기본 화면의 연결 포트를 각각 확인합니다. <a href="https://developer.android.com/tools/adb#connect-to-a-device-over-wi-fi">Android 무선 ADB 안내</a></p>
+<pre class="astro-code github-dark-dimmed" style="background-color:#22272e;color:#adbac7; overflow-x: auto;" tabindex="0" data-language="sh"><code><span class="line"><span style="color:#F69D50">adb</span><span style="color:#96D0FF"> pair</span><span style="color:#96D0FF"> 192.0.2.10:37001</span></span>
+<span class="line"><span style="color:#F69D50">adb</span><span style="color:#96D0FF"> connect</span><span style="color:#96D0FF"> 192.0.2.10:37002</span></span>
+<span class="line"><span style="color:#F69D50">adb</span><span style="color:#96D0FF"> devices</span><span style="color:#6CB6FF"> -l</span></span></code></pre>
+<p>장비 상태가 <code>device</code>일 때 다음 단계로 진행합니다. <code>offline</code>이면 현재 단말기 전원, Wi-Fi, 무선 디버깅 화면의 연결 주소를 다시 확인합니다. 장비가 재부팅되면 연결 포트가 달라질 수 있습니다. 장비가 여러 대 보이면 <code>adb -s 기기ID</code>로 대상을 지정합니다.</p>
+<p><strong>서버와 관리자 웹을 먼저 띄웁니다</strong></p>
+<p>서버는 Node.js 22, Fastify, SQLite를 사용합니다. React 관리자 웹을 빌드하면 같은 서버에서 UI와 API를 제공합니다. Compose 파일은 로컬 실행에 필요한 서버와 웹을 함께 빌드합니다.</p>
+<pre class="astro-code github-dark-dimmed" style="background-color:#22272e;color:#adbac7; overflow-x: auto;" tabindex="0" data-language="sh"><code><span class="line"><span style="color:#F69D50">docker</span><span style="color:#96D0FF"> compose</span><span style="color:#96D0FF"> up</span><span style="color:#6CB6FF"> -d</span><span style="color:#6CB6FF"> --build</span></span>
+<span class="line"><span style="color:#F69D50">docker</span><span style="color:#96D0FF"> compose</span><span style="color:#96D0FF"> ps</span><span style="color:#96D0FF"> connect-attend</span></span>
+<span class="line"><span style="color:#F69D50">curl</span><span style="color:#6CB6FF"> -fsS</span><span style="color:#96D0FF"> http://localhost:3000/api/health</span></span></code></pre>
+<p><code>/api/health</code>에서 <code>status: ok</code>를 확인하고 브라우저의 <code>http://localhost:3000</code>을 엽니다. Docker 없이 개발하려면 저장소 루트에서 다음 순서로 실행합니다.</p>
+<pre class="astro-code github-dark-dimmed" style="background-color:#22272e;color:#adbac7; overflow-x: auto;" tabindex="0" data-language="sh"><code><span class="line"><span style="color:#6CB6FF">cd</span><span style="color:#96D0FF"> web</span></span>
+<span class="line"><span style="color:#F69D50">npm</span><span style="color:#96D0FF"> ci</span></span>
+<span class="line"><span style="color:#F69D50">npm</span><span style="color:#96D0FF"> run</span><span style="color:#96D0FF"> build</span></span>
+<span class="line"><span style="color:#6CB6FF">cd</span><span style="color:#96D0FF"> ../server</span></span>
+<span class="line"><span style="color:#F69D50">npm</span><span style="color:#96D0FF"> ci</span></span>
+<span class="line"><span style="color:#F69D50">npm</span><span style="color:#96D0FF"> run</span><span style="color:#96D0FF"> dev</span></span></code></pre>
+<p>동일 네트워크의 키오스크에는 단말기에서 실제로 접속할 수 있는 서버 주소를 입력합니다. PC 전용 주소인 <code>localhost</code>는 단말기 주소로 쓰지 않습니다. 운영 환경에서는 HTTPS를 구성하고 실행 환경에 <code>ADMIN_PASSWORD</code>, <code>KIOSK_API_KEY</code>, <code>AUTH_SECRET</code>을 지정합니다. HTTPS에서 쿠키를 사용하도록 <code>COOKIE_SECURE=true</code>를 설정합니다. 기본 개발 Compose는 인증값을 전달하지 않으므로 운영 환경에서는 비밀값을 관리하는 설정이나 Compose 오버라이드에서 해당 값을 컨테이너 환경에 명시합니다.</p>
+<p>최초 관리자 생성에 쓰는 <code>ADMIN_PASSWORD</code>는 새 DB에 기본 관리자 계정을 초기화합니다. 기존 관리자 비밀번호는 관리자 웹에서 변경합니다. 키오스크 API 키는 단말기와 서버 간 통신에, 관리자 PIN은 단말기 설정을 여는 데 쓰입니다.</p>
+<h2 id="apk-설치와-카드-리더-점검">APK 설치와 카드 리더 점검</h2>
+<p>Flutter와 Android 빌드 도구를 준비한 뒤 저장소 루트에서 실행합니다.</p>
+<pre class="astro-code github-dark-dimmed" style="background-color:#22272e;color:#adbac7; overflow-x: auto;" tabindex="0" data-language="sh"><code><span class="line"><span style="color:#6CB6FF">cd</span><span style="color:#96D0FF"> kiosk_app</span></span>
+<span class="line"><span style="color:#F69D50">flutter</span><span style="color:#96D0FF"> pub</span><span style="color:#96D0FF"> get</span></span>
+<span class="line"><span style="color:#F69D50">flutter</span><span style="color:#96D0FF"> test</span></span>
+<span class="line"><span style="color:#F69D50">flutter</span><span style="color:#96D0FF"> build</span><span style="color:#96D0FF"> apk</span><span style="color:#6CB6FF"> --release</span><span style="color:#6CB6FF"> --target-platform</span><span style="color:#96D0FF"> android-arm64</span></span>
+<span class="line"><span style="color:#F69D50">adb</span><span style="color:#96D0FF"> install</span><span style="color:#6CB6FF"> -r</span><span style="color:#96D0FF"> build/app/outputs/flutter-apk/app-release.apk</span></span></code></pre>
+<p>여러 장비가 연결돼 있으면 설치 명령 앞에 <code>adb -s 기기ID</code>를 사용합니다. 업데이트는 설치돼 있는 앱과 동일한 서명이 필요합니다. 배포에 사용한 서명 키는 별도로 보관합니다. 앱 목록에서 <code>출퇴근 관리</code>를 열고 Android에서 카메라 사용을 허용합니다. <a href="https://developer.android.com/tools/adb#installapk">Android APK 설치 안내</a></p>
+<p><strong>카드 리더와 카메라를 확인합니다</strong></p>
+<p>검증 장비의 내장 비접촉 카드 리더는 전용 하드웨어 브리지를 사용합니다. APK 외에 해당 장비에서 구동이 확인된 <code>sp_card_cli</code>가 필요합니다. 이 바이너리는 기기 준비 단계에서 배치하는 별도 산출물입니다. 담당자가 준비한 장비에서는 Magisk의 <code>슈퍼유저</code> 화면에서 <code>출퇴근 관리</code>에 필요한 권한을 확인합니다. 카메라로 얼굴을 인식하고 수동으로 기록하는 흐름도 각각 확인해, 카드 리더 문제와 앱 전체 문제를 구분합니다.</p>
+<ul>
+<li>카메라 화면과 얼굴 가이드가 열리는지 확인합니다.</li>
+<li>검증용 카드를 한 번 태그해 부저와 인식 반응을 확인합니다.</li>
+<li>앱 프로세스 로그의 <code>MobileFaceNet loaded</code>와 <code>RF_ON rc=0</code>는 각각 얼굴 모델과 카드 리더 초기화 신호입니다. 실제 얼굴·카드 등록 및 서버 기록은 다음 단계에서 각각 확인합니다.</li>
+<li>전원을 다시 켰을 때 자동 시작을 쓰는 장비는 Wi-Fi가 먼저 돌아오는지, 앱 전면 실행과 카드 리더 초기화까지 이어지는지 봅니다.</li>
+</ul>
+<h2 id="직원-등록부터-첫-출퇴근까지">직원 등록부터 첫 출퇴근까지</h2>
+<ol>
+<li>웹 <code>인원 관리</code>에서 검증용 직원을 먼저 등록합니다. 이름, 사번, 부서, 기본 출퇴근 시간을 넣습니다.</li>
+<li>키오스크에서 톱니바퀴를 누르고 단말기 관리자 PIN으로 들어갑니다. <code>서버 주소</code>와 <code>키오스크 API 키</code>를 입력합니다.</li>
+<li><code>저장 및 즉시 동기화</code>를 누릅니다. 관리자 웹의 인원이 단말기 직원 목록에 반영되는지 확인합니다.</li>
+<li><code>5방향 얼굴 등록</code>에서 직원을 고르고 정면, 왼쪽, 오른쪽, 위, 아래 가이드를 따릅니다. 얼굴이 프레임을 채우는 거리와 정면 조명에서 등록하면 이후 위치 안내를 따라가기 쉽습니다.</li>
+<li><code>NFC 카드 등록</code>에서도 직원을 고르고 비접촉 카드를 한 번 태그합니다. 카드 여러 장이 필요한 경우 직원에게 필요한 카드만 추가하고, 각 카드를 따로 확인합니다.</li>
+</ol>
+<p>얼굴 인식 결과와 카드 등록을 처음 확인할 때는 운영 직원 대신 검증용 인원으로 진행합니다. 배포 로그, 테스트 화면, 보고서 예시에는 직원의 실제 얼굴·카드 UID·근태 정보를 포함하지 않습니다.</p>
+<p><strong>출근·퇴근을 찍고 인증 방식을 봅니다</strong></p>
+<ul>
+<li><code>얼굴</code>은 메인 화면의 가이드에 얼굴을 비춥니다. <code>카드</code>는 내장 리더에 태그합니다. <code>수동 출퇴근</code>은 직원과 출근 또는 퇴근을 화면에서 직접 선택합니다.</li>
+<li>자동 모드는 당일 근무 상태를 기준으로 방향을 정합니다. 얼굴이나 카드로 퇴근하는 경우 확인창의 <code>퇴근하기</code>를 눌러야 기록됩니다. 예정 종료 전에는 <code>퇴근시간 이전입니다</code>가 표시됩니다. 확인하지 않으면 10초 후 창이 닫힙니다.</li>
+<li><code>출퇴근 기록</code>에서 <code>근무중</code>, <code>전체</code>, <code>개별</code>을 전환합니다. 출근·퇴근 시각 옆에 <code>얼굴</code>, <code>카드</code>, <code>수동</code>이 표시됩니다. 얼굴 타각의 유사도는 상세 로그에서 확인할 수 있습니다.</li>
+<li>연결이 끊긴 동안 확정한 타각은 앱에 저장됩니다. 다시 연결되면 타각 종류와 요청 ID를 유지해 전송합니다. 이전 버전에서 들어온 방향 미확정 기록이 있다면 키오스크에 확인 필요 건수가 표시됩니다.</li>
+<li>퇴근 확인을 포함한 현장 점검은 검증용 직원으로 출근 → 카드 퇴근 확인 취소 → 실제 퇴근 순서로 진행하면 확인창과 기록을 함께 대조할 수 있습니다.</li>
+</ul>
+<h2 id="관리자-웹에서-시간표를-바꾸고-엑셀-받기">관리자 웹에서 시간표를 바꾸고 엑셀 받기</h2>
+<table>
+<thead>
+<tr>
+<th>메뉴</th>
+<th>사용 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>오늘 현황</td>
+<td>근무중·미출근·지각과 최근 타각을 확인합니다. 예정 시간표를 클릭해 시간과 사유를 수정할 수 있습니다. 수동 기록을 추가하거나 잘못 찍힌 로그를 정정할 때 직원·날짜·타각 방향을 먼저 대조합니다.</td>
+</tr>
+<tr>
+<td>인원 관리</td>
+<td>직원 추가, 기본 근무시간과 부서 정보 관리에 사용합니다.</td>
+</tr>
+<tr>
+<td>주간 스케줄</td>
+<td><code>시간표 수동 등록</code>에서 직원, 기간, 요일, 근무/휴무, 시간, 사유를 입력합니다. 기존 시간표는 해당 날짜의 셀을 눌러 수정합니다.</td>
+</tr>
+<tr>
+<td>휴가 · 반차</td>
+<td>기간과 휴가 유형을 등록하고 일일·월간 근태에 반영되는지 확인합니다.</td>
+</tr>
+<tr>
+<td>월간 리포트 · 엑셀</td>
+<td>연월을 고르고 일별 상세에서 <code>전체 인원</code>과 <code>개인별</code>을 전환합니다. 날짜·검색·휴무일 숨기기를 쓸 수 있습니다.</td>
+</tr>
+<tr>
+<td>관리자 계정</td>
+<td>관리자 계정과 키오스크 관리자 PIN을 관리합니다.</td>
+</tr>
+</tbody>
+</table>
+<p>출근 시간이 잘못 기록된 날에는 <code>예정 시간표</code>와 <code>실제 타각</code>을 구분해 수정합니다. 예정 시간을 바꾸면 지각·조기출근 판단 기준이 달라집니다. 실제 기록을 고쳐야 한다면 날짜와 직원의 기존 로그를 먼저 확인하고 수동 등록 또는 해당 로그 정정을 사용합니다.</p>
+<p><strong>월말에 전체 또는 개인 엑셀을 받습니다</strong></p>
+<p><code>월간 리포트 · 엑셀</code>에서 <code>전체 엑셀(.xlsx)</code>을 누르면 선택 월의 전체 직원 보고서를 받습니다. 개인 자료는 직원별 행의 <code>.xlsx</code> 버튼이나 직원을 선택한 뒤 <code>개인 엑셀</code>을 사용합니다. 전체와 개인 모두 아래 네 시트로 구성됩니다.</p>
+<ol>
+<li><code>월간 요약</code>에서 직원별 집계와 합계를 확인합니다.</li>
+<li><code>월간 출근표(한눈에)</code>에서 직원과 날짜를 교차해 조회합니다.</li>
+<li><code>일별 근태 상세</code>에서 예정·실제 시각, 인증 수단, 일정 변경 사유와 휴가를 봅니다.</li>
+<li><code>출퇴근 원본 로그</code>에서 타각 시각, 인증 수단 및 상세값을 대조합니다.</li>
+</ol>
+<p>원본 로그에는 카드 UID나 얼굴 유사도처럼 제출본에 필요하지 않은 값이 있을 수 있습니다. 조직 밖에 전달하는 파일은 받는 사람에게 필요한 범위인지 먼저 확인합니다.</p>
+<h2 id="업데이트-데이터-보존과-장애-점검">업데이트, 데이터 보존과 장애 점검</h2>
+<p>관리자 웹의 <code>앱 업데이트</code>에서 같은 서명으로 빌드한 APK를 올립니다. 다음 배포는 기존 버전 코드보다 높게 잡습니다. 키오스크가 새 릴리스를 확인하면 APK의 SHA-256을 검증하고 설치합니다. 장비 구성에 따라 Magisk를 통한 설치 또는 Android 설치 확인 화면을 사용합니다. APK 설치 뒤 앱 버전과 초기화 상태를 다시 확인합니다.</p>
+<p>Compose의 <code>./data</code>는 DB와 OTA 파일을 보존하는 디렉터리입니다. 운영 DB에는 직원 정보, 근태 로그, 얼굴 등록 데이터가 들어갑니다. DB와 릴리스 파일은 접근을 제한한 백업에 보관하고, 앱을 교체하거나 운영을 재개할 때 동일한 데이터 경로를 쓰는지 확인합니다. SQLite가 실행 중인 상태에서 백업할 때는 SQLite의 백업 기능 또는 일관된 볼륨 스냅샷을 사용합니다.</p>
+<p><strong>증상별 확인 순서</strong></p>
+<table>
+<thead>
+<tr>
+<th>증상</th>
+<th>확인할 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>안드로이드 홈 전에 꺼짐</td>
+<td>전원과 OS 부팅 로그부터 확인합니다. 복구 화면과 저전력 종료를 구분합니다.</td>
+</tr>
+<tr>
+<td>ADB에 <code>offline</code> 표시</td>
+<td>실제 단말기 화면, Wi-Fi, 무선 디버깅 연결 포트를 확인합니다.</td>
+</tr>
+<tr>
+<td>웹은 열리는데 직원이 안 내려옴</td>
+<td>단말기의 서버 주소, API 키, HTTPS 접속을 점검한 뒤 즉시 동기화합니다.</td>
+</tr>
+<tr>
+<td>얼굴 또는 카드만 반응하지 않음</td>
+<td>얼굴은 카메라 권한·등록·조명을, 카드는 등록 UID·하드웨어 브리지 초기화를 확인합니다.</td>
+</tr>
+<tr>
+<td>기록이 임시저장에서 멈춤</td>
+<td>키오스크 서버 연결과 대기 건수를 확인합니다. 이전 버전의 미확정 기록은 원본 상태를 대조한 뒤 처리합니다.</td>
+</tr>
+<tr>
+<td>엑셀과 오늘 현황이 다름</td>
+<td>날짜, 전체/개인 선택, 예정 시간표와 실제 타각, 휴무 숨김 여부를 확인합니다.</td>
+</tr>
+</tbody>
+</table>
+<p>실기기에서 설치·전면 실행·얼굴 모델·카드 리더 초기화를 확인했습니다. 앱 테스트 13개에는 오프라인 재전송이 출근·퇴근의 방향과 요청 ID를 유지하는 검사, 방향이 없는 이전 기록을 전송하지 않는 검사가 포함됩니다. 한 장비에서 확인한 구성이라 다른 리비전이나 다른 하드웨어의 동작은 현장 점검이 필요합니다.</p>
+</div><p class="visually-hidden" data-astro-cid-zg7dkzxc>태그: Android, Flutter, Docker, SQLite</p><nav class="pager" aria-label="이전, 다음 글" data-pagefind-ignore data-astro-cid-zg7dkzxc><a href="/blog/preserving-offline-attendance-intent/" data-astro-cid-zg7dkzxc><span data-astro-cid-zg7dkzxc>이전 글</span>오프라인 출근이 퇴근으로 바뀌는 경로 막기</a></nav></article><aside class="side" data-astro-cid-zg7dkzxc><div class="sticky" data-astro-cid-zg7dkzxc><nav class="toc" aria-label="목차" data-astro-cid-7k3pnqyz><p data-astro-cid-7k3pnqyz>목차</p><ol data-astro-cid-7k3pnqyz><li class="d2" data-astro-cid-7k3pnqyz><a href="#단말기-백업과-android-첫-부팅" data-astro-cid-7k3pnqyz>단말기 백업과 Android 첫 부팅</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#무선-adb-연결과-서버-실행" data-astro-cid-7k3pnqyz>무선 ADB 연결과 서버 실행</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#apk-설치와-카드-리더-점검" data-astro-cid-7k3pnqyz>APK 설치와 카드 리더 점검</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#직원-등록부터-첫-출퇴근까지" data-astro-cid-7k3pnqyz>직원 등록부터 첫 출퇴근까지</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#관리자-웹에서-시간표를-바꾸고-엑셀-받기" data-astro-cid-7k3pnqyz>관리자 웹에서 시간표를 바꾸고 엑셀 받기</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#업데이트-데이터-보존과-장애-점검" data-astro-cid-7k3pnqyz>업데이트, 데이터 보존과 장애 점검</a></li></ol></nav></div></aside></div></main><footer class="site-footer" data-astro-cid-jo6i4kqk><div class="wrap row" data-astro-cid-jo6i4kqk><p data-astro-cid-jo6i4kqk>© 2026 임석현</p><ul data-astro-cid-jo6i4kqk><li data-astro-cid-jo6i4kqk><a href="https://github.com/chunwol" data-astro-cid-jo6i4kqk>GitHub</a></li><li data-astro-cid-jo6i4kqk><a href="mailto:chunwol@kakao.com" data-astro-cid-jo6i4kqk>Email</a></li><li data-astro-cid-jo6i4kqk><a href="/rss.xml" data-astro-cid-jo6i4kqk>RSS</a></li></ul></div></footer><dialog id="search" class="search" aria-label="사이트 검색" data-astro-cid-e66w4awt><div class="panel" data-astro-cid-e66w4awt><div class="field" data-astro-cid-e66w4awt><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-e66w4awt><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6" data-astro-cid-e66w4awt></circle><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" data-astro-cid-e66w4awt></path></svg><input type="search" placeholder="글, 프로젝트, 기술 이름으로 찾기" autocomplete="off" spellcheck="false" aria-label="검색어" aria-controls="search-results" data-astro-cid-e66w4awt><button type="button" class="close" data-close aria-label="검색 닫기" data-astro-cid-e66w4awt><kbd data-astro-cid-e66w4awt>Esc</kbd></button></div><div class="filters" role="group" aria-label="검색 범위" data-astro-cid-e66w4awt><button type="button" data-filter="" aria-pressed="true" data-astro-cid-e66w4awt>전체</button><button type="button" data-filter="글" aria-pressed="false" data-astro-cid-e66w4awt>글</button><button type="button" data-filter="프로젝트" aria-pressed="false" data-astro-cid-e66w4awt>프로젝트</button></div><p class="status" data-status aria-live="polite" data-astro-cid-e66w4awt></p><ol id="search-results" class="results" data-results data-astro-cid-e66w4awt></ol></div></dialog><script type="module" src="/_astro/SearchDialog.astro_astro_type_script_index_0_lang.D-lZkbaG.js"></script><dialog class="lightbox" aria-label="이미지 크게 보기" data-pagefind-ignore data-astro-cid-utnzf2kr><div class="stage" data-astro-cid-utnzf2kr><img alt="" data-lb-img data-astro-cid-utnzf2kr></div><div class="bar" data-astro-cid-utnzf2kr><p class="caption" data-lb-caption data-astro-cid-utnzf2kr></p><span class="count" data-lb-count data-astro-cid-utnzf2kr></span><div class="nav" data-astro-cid-utnzf2kr><button type="button" data-lb-prev aria-label="이전 이미지" data-astro-cid-utnzf2kr><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-utnzf2kr><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-utnzf2kr></path></svg></button><button type="button" data-lb-next aria-label="다음 이미지" data-astro-cid-utnzf2kr><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-utnzf2kr><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-utnzf2kr></path></svg></button><button type="button" data-lb-close aria-label="닫기" data-astro-cid-utnzf2kr><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-utnzf2kr><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" data-astro-cid-utnzf2kr></path></svg></button></div></div></dialog><script type="module">var e=document.querySelector(`dialog.lightbox`);if(e){let t=e.querySelector(`[data-lb-img]`),n=e.querySelector(`[data-lb-caption]`),r=e.querySelector(`[data-lb-count]`),i=e.querySelector(`[data-lb-prev]`),a=e.querySelector(`[data-lb-next]`);[...document.querySelectorAll(`.prose img`)].filter(e=>!e.closest(`a`)).forEach(e=>{e.dataset.lightbox=e.currentSrc||e.src,e.dataset.caption=e.alt,e.classList.add(`zoomable`)});let o=[...document.querySelectorAll(`[data-lightbox]`)],s=0,c=e=>{s=(e+o.length)%o.length;let c=o[s];t.src=c.dataset.lightbox,t.alt=c.dataset.caption??``,n.textContent=c.dataset.caption??``,r.textContent=o.length>1?`${s+1} / ${o.length}`:``,i.hidden=a.hidden=o.length<2};o.forEach((t,n)=>{t.addEventListener(`click`,()=>{c(n),e.showModal()})}),i.addEventListener(`click`,()=>c(s-1)),a.addEventListener(`click`,()=>c(s+1)),e.querySelector(`[data-lb-close]`).addEventListener(`click`,()=>e.close()),e.addEventListener(`click`,t=>{(t.target===e||t.target.classList.contains(`stage`))&&e.close()}),e.addEventListener(`keydown`,e=>{e.key===`ArrowLeft`&&c(s-1),e.key===`ArrowRight`&&c(s+1)}),e.addEventListener(`close`,()=>{t.removeAttribute(`src`)})}</script><script>
+      (function () {
+        var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce || !('IntersectionObserver' in window)) return;
+        var targets = document.querySelectorAll('main .hero > *, main .section .wrap > *, main .map > *');
+        if (!targets.length) return;
+        var seen = new Map();
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+        targets.forEach(function (el) {
+          var parent = el.parentElement;
+          var n = seen.get(parent) || 0;
+          seen.set(parent, n + 1);
+          el.style.setProperty('--d', Math.min(n, 6) * 70 + 'ms');
+          el.classList.add('reveal');
+          io.observe(el);
+        });
+
+        var hero = document.querySelector('main .hero');
+        if (hero && matchMedia('(hover: hover)').matches) {
+          var frame = 0;
+          addEventListener('pointermove', function (e) {
+            if (frame) return;
+            frame = requestAnimationFrame(function () {
+              frame = 0;
+              hero.style.setProperty('--px', ((e.clientX / innerWidth) * 2 - 1).toFixed(3));
+              hero.style.setProperty('--py', ((e.clientY / innerHeight) * 2 - 1).toFixed(3));
+            });
+          }, { passive: true });
+        }
+      })();
+    </script><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.DnV2CIXQ.js"></script></body></html><script type="module">var e=[...document.querySelectorAll(`.toc a`)];if(e.length){let t=e.map(e=>document.getElementById(decodeURIComponent(e.hash.slice(1)))).filter(e=>!!e),n=new IntersectionObserver(t=>{for(let n of t)n.isIntersecting&&e.forEach(e=>e.classList.toggle(`active`,decodeURIComponent(e.hash.slice(1))===n.target.id))},{rootMargin:`-80px 0px -70% 0px`});t.forEach(e=>n.observe(e))}</script>
