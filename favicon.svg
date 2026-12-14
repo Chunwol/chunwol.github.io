@@ -2,20 +2,19 @@
   <defs>
     <linearGradient id="oilBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#e0e7ff"/>
-      <stop offset="48%" stop-color="#f8fafc"/>
-      <stop offset="100%" stop-color="#ffedd5"/>
+      <stop offset="52%" stop-color="#f8fbff"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
     </linearGradient>
-    <radialGradient id="glowSky" cx="82%" cy="18%" r="55%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.38"/>
+    <radialGradient id="glowSky" cx="84%" cy="18%" r="58%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
       <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glowIndigo" cx="18%" cy="82%" r="58%">
-      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    <radialGradient id="glowIndigo" cx="16%" cy="84%" r="58%">
+      <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="edgeGrad" x1="0%" y1="100%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#4f46e5"/>
-      <stop offset="55%" stop-color="#6366f1"/>
       <stop offset="100%" stop-color="#0ea5e9"/>
     </linearGradient>
   </defs>
@@ -23,7 +22,7 @@
   <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#glowSky)"/>
   <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#glowIndigo)"/>
   <path d="M16 44 Q24 26 32 19 T48 41" fill="none" stroke="url(#edgeGrad)" stroke-width="3.6" stroke-linecap="round"/>
-  <path d="M16 44 L32 19 L48 41" fill="none" stroke="#4f46e5" stroke-opacity="0.32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 44 L32 19 L48 41" fill="none" stroke="#4f46e5" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="16" cy="44" r="6" fill="#4f46e5"/>
   <circle cx="32" cy="19" r="5" fill="#ffffff" stroke="#4f46e5" stroke-width="3"/>
   <circle cx="48" cy="41" r="5" fill="#ffffff" stroke="#0ea5e9" stroke-width="3"/>

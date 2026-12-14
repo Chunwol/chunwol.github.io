@@ -6,11 +6,9 @@ var e=document.querySelector(`[data-wave]`),t=e?.getContext(`webgl`,{antialias:!
       uniform float u_alpha;
       vec3 tint() {
         float k = clamp(v_h * 0.14 + 0.5, 0.0, 1.0);
-        vec3 deep = vec3(0.26, 0.34, 0.64);
-        vec3 mid = vec3(0.31, 0.27, 0.90);
-        vec3 crest = vec3(0.09, 0.56, 0.84);
-        vec3 c = mix(deep, mid, smoothstep(0.15, 0.65, k));
-        return mix(c, crest, smoothstep(0.65, 1.0, k));
+        vec3 deep = vec3(0.31, 0.27, 0.90);
+        vec3 crest = vec3(0.06, 0.60, 0.88);
+        return mix(deep, crest, smoothstep(0.15, 0.9, k));
       }`,o=`${a}
       void main() {
         float a = (1.0 - v_far * 0.78) * u_alpha;
