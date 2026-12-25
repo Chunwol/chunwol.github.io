@@ -23,6 +23,7 @@
     off() { lab.classList.remove('is-on'); paint('off', .03); enable('on'); say.textContent = '모두 껐습니다. 수고하셨습니다.' },
   }
   const start = (name) => {
+    const spot = box.getBoundingClientRect(); window.ripple?.(spot.left + spot.width / 2, spot.bottom)
     const ending = name === 'on' && keys.on.textContent === '시험 끝내기'
     run++; keys.on.textContent = '전체 켜기'
     if (!ending) return acts[name]()
@@ -30,4 +31,6 @@
   }
   paint('off', 0); enable('on')
   for (const n in keys) keys[n].addEventListener('click', () => start(n))
+  // 들어오면 한 번 저절로 켜진다. 먼저 누른 사람이 있으면 건너뛴다.
+  setTimeout(() => run || start('on'), 1100)
 })()

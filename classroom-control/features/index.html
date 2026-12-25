@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="features">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>기능 | 통합 강의실 관제</title>
 <meta name="description" content="통합 강의실 관제의 기능 33가지를 화면과 함께 설명하고, 체험판에서 바로 써 볼 수 있게 연결합니다.">
 <link rel="canonical" href="https://chunwol.github.io/classroom-control/features/">
-<meta name="theme-color" content="#1d2f4f">
+<meta name="theme-color" content="#eef2ff">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="기능 | 통합 강의실 관제">
@@ -17,20 +17,22 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../style.css?v=my2v6x28">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
+<link rel="stylesheet" href="../style.css?v=my2x2z2s">
 </head>
 <body>
+<div class="wash" aria-hidden="true"></div>
+<canvas class="wave" data-wave data-intensity="0.45" aria-hidden="true"></canvas>
 <a class="skip" href="#main">본문으로 가기</a>
-<header class="top"><a class="name" href="../">통합 강의실 관제</a><nav aria-label="홈페이지 메뉴"><a href="../features/" aria-current="page">기능</a><a href="../install/">도입 안내</a><a href="../qna/">Q&amp;A</a><a class="try" href="../demo/">체험판</a></nav></header>
+<header class="top"><div><a class="name" href="../"><img src="../icon.svg" width="26" height="26" alt="">통합 강의실 관제</a><nav aria-label="홈페이지 메뉴"><a href="../features/" aria-current="page">기능</a><a href="../install/">도입 안내</a><a href="../qna/">Q&amp;A</a><a class="try" href="../demo/">체험판</a></nav></div></header>
 <div class="band">
   <h1>기능</h1>
   <p class="lead">화면 사진은 실제 프로그램이고, 학생 PC와 AI 대화창은 체험판의 예시입니다. 안에 든 이름과 값은 모두 지어낸 것입니다. 기능마다 있는 버튼을 누르면 같은 화면을 체험판에서 직접 써 볼 수 있습니다.</p>
   <div class="find"><label for="find">기능 찾기</label><input id="find" type="search" placeholder="예: 시험, 설치, USB" autocomplete="off"><span id="count" role="status"></span></div>
-  <ul class="plan"><li><b>강의실과 PC</b><ul><li><a href="#classrooms">강의실 현황</a></li><li><a href="#wall">화면 모아 보기</a></li><li><a href="#remote">원격 제어</a></li><li><a href="#pcs">PC 관리</a></li><li><a href="#commands">전원과 명령 이력</a></li><li><a href="#pcwork">PC 파일 보내고 걷기</a></li><li><a href="#broken">고장 PC</a></li><li><a href="#network">네트워크</a></li></ul></li><li><b>시험</b><ul><li><a href="#exam-rooms">시험 모드</a></li><li><a href="#exam-session">시험 진행</a></li><li><a href="#student-exam">학생 PC 시험 화면</a></li><li><a href="#teacher">교수 PC 감독창</a></li><li><a href="#timeline">응시 기록</a></li><li><a href="#exam-events">AI 사용 감지</a></li></ul></li><li><b>AI 연결(MCP)</b><ul><li><a href="#ai-chat">Claude·Codex 연결</a></li><li><a href="#ai-approval">AI 요청 승인</a></li><li><a href="#ai-log">AI 작업 기록</a></li><li><a href="#ai-policy">금지 설정과 시간표</a></li></ul></li><li><b>프로그램과 복구</b><ul><li><a href="#programs">프로그램 설치</a></li><li><a href="#goals">강의실 목표</a></li><li><a href="#look">PC 상태 보고 고치기</a></li><li><a href="#scripts">스크립트 보관함</a></li><li><a href="#files">파일 배포</a></li><li><a href="#recovery">복구 프로그램 제어</a></li><li><a href="#folders">복구 예외 폴더</a></li></ul></li><li><b>문의와 분실물</b><ul><li><a href="#student-ask">학생 문의센터</a></li><li><a href="#helpdesk">문의와 고장 접수</a></li><li><a href="#student-lost">분실물 찾기</a></li><li><a href="#lost">분실물 관리</a></li></ul></li><li><b>운영 관리</b><ul><li><a href="#rooms">강의실 설정</a></li><li><a href="#users">사용자와 권한</a></li><li><a href="#tokens">PC 등록 관리</a></li><li><a href="#system">알림과 내 계정</a></li></ul></li></ul>
+  <ul class="plan glass"><li><b>강의실과 PC</b><ul><li><a href="#classrooms">강의실 현황</a></li><li><a href="#wall">화면 모아 보기</a></li><li><a href="#remote">원격 제어</a></li><li><a href="#pcs">PC 관리</a></li><li><a href="#commands">전원과 명령 이력</a></li><li><a href="#pcwork">PC 파일 보내고 걷기</a></li><li><a href="#broken">고장 PC</a></li><li><a href="#network">네트워크</a></li></ul></li><li><b>시험</b><ul><li><a href="#exam-rooms">시험 모드</a></li><li><a href="#exam-session">시험 진행</a></li><li><a href="#student-exam">학생 PC 시험 화면</a></li><li><a href="#teacher">교수 PC 감독창</a></li><li><a href="#timeline">응시 기록</a></li><li><a href="#exam-events">AI 사용 감지</a></li></ul></li><li><b>AI 연결(MCP)</b><ul><li><a href="#ai-chat">Claude·Codex 연결</a></li><li><a href="#ai-approval">AI 요청 승인</a></li><li><a href="#ai-log">AI 작업 기록</a></li><li><a href="#ai-policy">금지 설정과 시간표</a></li></ul></li><li><b>프로그램과 복구</b><ul><li><a href="#programs">프로그램 설치</a></li><li><a href="#goals">강의실 목표</a></li><li><a href="#look">PC 상태 보고 고치기</a></li><li><a href="#scripts">스크립트 보관함</a></li><li><a href="#files">파일 배포</a></li><li><a href="#recovery">복구 프로그램 제어</a></li><li><a href="#folders">복구 예외 폴더</a></li></ul></li><li><b>문의와 분실물</b><ul><li><a href="#student-ask">학생 문의센터</a></li><li><a href="#helpdesk">문의와 고장 접수</a></li><li><a href="#student-lost">분실물 찾기</a></li><li><a href="#lost">분실물 관리</a></li></ul></li><li><b>운영 관리</b><ul><li><a href="#rooms">강의실 설정</a></li><li><a href="#users">사용자와 권한</a></li><li><a href="#tokens">PC 등록 관리</a></li><li><a href="#system">알림과 내 계정</a></li></ul></li></ul>
 </div>
+<nav class="jump glass" aria-label="기능 묶음"><a href="#g-pc">강의실과 PC</a><a href="#g-exam">시험</a><a href="#g-ai">AI 연결(MCP)</a><a href="#g-software">프로그램과 복구</a><a href="#g-student">문의와 분실물</a><a href="#g-admin">운영 관리</a></nav>
 <main id="main">
 <section class="group" aria-labelledby="g-pc"><h2 id="g-pc">강의실과 PC</h2>
 <article class="feature" id="classrooms"><div>
@@ -38,49 +40,49 @@
   <p>모든 강의실을 실제 좌석 순서대로 한 화면에 보여 줍니다. 켜짐, 꺼짐, 고장, 시험 중 잠김이 색으로 구분됩니다.</p>
   <ul class="points"><li>강의실을 누르면 PC별 상태와 IP, 프로그램 버전</li><li>강의실 전체 켜기와 전체 끄기</li><li>좌석 보기와 목록 보기, 강의실 검색, 상태별로 거르기</li><li>CSV 내려받기, 인쇄, 전체 화면 현황판</li></ul>
   <div class="go"><a class="button" href="../demo/#/classrooms">직접 써 보기</a></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/classrooms.webp" aria-label="크게 보기: 강의실 여섯 곳의 좌석별 상태. 켜진 PC는 초록색, 고장은 빨간색이다."><img src="../shots/classrooms-half.webp" srcset="../shots/classrooms-half.webp 850w, ../shots/classrooms.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="강의실 여섯 곳의 좌석별 상태. 켜진 PC는 초록색, 고장은 빨간색이다."></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/classrooms.webp" aria-label="크게 보기: 강의실 여섯 곳의 좌석별 상태. 켜진 PC는 초록색, 고장은 빨간색이다."><img src="../shots/classrooms-half.webp" srcset="../shots/classrooms-half.webp 850w, ../shots/classrooms.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="강의실 여섯 곳의 좌석별 상태. 켜진 PC는 초록색, 고장은 빨간색이다."></button></div></article>
 <article class="feature" id="wall"><div>
   <h3>화면 모아 보기</h3>
   <p>강의실에 켜진 PC 화면을 한 번에 모아 봅니다. 한 자리를 누르면 크게 볼 수 있습니다.</p>
   <ul class="points"><li>교수 PC만, 학생 PC만, 둘 다 골라 보기</li><li>연결이 끊긴 화면은 다시 연결</li><li>전체 화면으로 띄우기</li></ul>
   <div class="go"><a class="button" href="../demo/#/classrooms/2">직접 써 보기</a><span>302호를 연 다음 화면 모니터링을 누르세요</span></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/wall.webp" aria-label="크게 보기: 302호 학생 PC 화면이 바둑판처럼 모여 있는 모니터링 화면"><img src="../shots/wall-half.webp" srcset="../shots/wall-half.webp 850w, ../shots/wall.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="302호 학생 PC 화면이 바둑판처럼 모여 있는 모니터링 화면"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/wall.webp" aria-label="크게 보기: 302호 학생 PC 화면이 바둑판처럼 모여 있는 모니터링 화면"><img src="../shots/wall-half.webp" srcset="../shots/wall-half.webp 850w, ../shots/wall.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="302호 학생 PC 화면이 바둑판처럼 모여 있는 모니터링 화면"></button></div></article>
 <article class="feature" id="remote"><div>
   <h3>원격 제어</h3>
   <p>브라우저에서 PC 화면을 열고 마우스와 키보드로 조작합니다. 담당자 컴퓨터에 따로 설치할 것이 없습니다.</p>
   <ul class="points"><li>보기 전용과 직접 조작 전환</li><li>클립보드 주고받기, 파일 보내기</li><li>Ctrl+Alt+Delete 보내기, 화면 맞춤과 전체 화면</li><li>지금 누가 어느 PC를 보고 있는지 표시</li></ul>
   <div class="go"><a class="button" href="../demo/#/pcs">직접 써 보기</a><span>표의 모니터 아이콘을 누르세요. 글자도 입력됩니다</span></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/remote.webp" aria-label="크게 보기: 브라우저 안에서 301-02 PC를 조작하는 화면"><img src="../shots/remote-half.webp" srcset="../shots/remote-half.webp 850w, ../shots/remote.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="브라우저 안에서 301-02 PC를 조작하는 화면"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/remote.webp" aria-label="크게 보기: 브라우저 안에서 301-02 PC를 조작하는 화면"><img src="../shots/remote-half.webp" srcset="../shots/remote-half.webp 850w, ../shots/remote.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="브라우저 안에서 301-02 PC를 조작하는 화면"></button></div></article>
 <article class="feature" id="pcs"><div>
   <h3>PC 관리</h3>
   <p>모든 PC를 표 하나에서 찾고 여러 대를 골라 한꺼번에 처리합니다.</p>
   <ul class="points"><li>이름, IP, MAC으로 찾고 강의실, 상태, 역할, 복구 모드로 거르기</li><li>검색한 PC 모두 켜기, 다시 시작, 끄기</li><li>복제 프로그램에서 쓸 PC 목록 내보내기</li></ul>
   <div class="go"><a class="button" href="../demo/#/pcs">직접 써 보기</a></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/pcs.webp" aria-label="크게 보기: PC 이름, IP, MAC, 복구 상태, 버전, 마지막 연결 시각이 있는 PC 목록"><img src="../shots/pcs-half.webp" srcset="../shots/pcs-half.webp 850w, ../shots/pcs.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="PC 이름, IP, MAC, 복구 상태, 버전, 마지막 연결 시각이 있는 PC 목록"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/pcs.webp" aria-label="크게 보기: PC 이름, IP, MAC, 복구 상태, 버전, 마지막 연결 시각이 있는 PC 목록"><img src="../shots/pcs-half.webp" srcset="../shots/pcs-half.webp 850w, ../shots/pcs.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="PC 이름, IP, MAC, 복구 상태, 버전, 마지막 연결 시각이 있는 PC 목록"></button></div></article>
 <article class="feature" id="commands"><div>
   <h3>전원과 명령 이력</h3>
   <p>켜기, 끄기, 다시 시작, 명령어를 PC 한 대나 강의실 전체에 보내고 결과를 PC별로 확인합니다.</p>
   <ul class="points"><li>교수 PC만 또는 학생 PC만 대상으로 고르기</li><li>누가 어디서 보냈는지, 전달됐는지, 끝났는지 기록</li><li>실행 결과와 오류 내용 보기</li><li>아직 전달되지 않은 명령 취소</li></ul>
   <div class="go"><a class="button" href="../demo/#/commands">직접 써 보기</a></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/commands.webp" aria-label="크게 보기: 명령마다 대상 PC, 보낸 계정, 상태, 시각이 남은 이력"><img src="../shots/commands-half.webp" srcset="../shots/commands-half.webp 850w, ../shots/commands.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="명령마다 대상 PC, 보낸 계정, 상태, 시각이 남은 이력"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/commands.webp" aria-label="크게 보기: 명령마다 대상 PC, 보낸 계정, 상태, 시각이 남은 이력"><img src="../shots/commands-half.webp" srcset="../shots/commands-half.webp 850w, ../shots/commands.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="명령마다 대상 PC, 보낸 계정, 상태, 시각이 남은 이력"></button></div></article>
 <article class="feature" id="pcwork"><div>
   <h3>PC 파일 보내고 걷기</h3>
   <p>PC 안의 폴더를 열어 보고 필요한 파일을 압축해 가져옵니다. 고른 PC에 파일을 보내거나 PowerShell을 실행할 수도 있습니다.</p>
   <ul class="points"><li>여러 PC에서 같은 폴더를 한꺼번에 수집</li><li>USB 드라이브만 골라 보기</li><li>받은 파일은 명령 이력에서 내려받기</li></ul>
   <div class="go"><a class="button" href="../demo/#/pcs">직접 써 보기</a><span>표의 공구 아이콘을 누르세요</span></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/pcwork.webp" aria-label="크게 보기: PC 안의 폴더를 열어 가져올 파일을 고르는 창"><img src="../shots/pcwork-half.webp" srcset="../shots/pcwork-half.webp 850w, ../shots/pcwork.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="PC 안의 폴더를 열어 가져올 파일을 고르는 창"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/pcwork.webp" aria-label="크게 보기: PC 안의 폴더를 열어 가져올 파일을 고르는 창"><img src="../shots/pcwork-half.webp" srcset="../shots/pcwork-half.webp 850w, ../shots/pcwork.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="PC 안의 폴더를 열어 가져올 파일을 고르는 창"></button></div></article>
 <article class="feature" id="broken"><div>
   <h3>고장 PC</h3>
   <p>고장 난 자리와 비어 있는 자리를 사유와 함께 적어 둡니다. 표시해 둔 자리는 강의실 현황에서도 구분됩니다.</p>
   <ul class="points"><li>등록된 PC 또는 빈 좌석 번호로 등록</li><li>사유 고치기와 고장 해제</li><li>학생 신고나 자동 감지에서 바로 등록</li></ul>
   <div class="go"><a class="button" href="../demo/#/broken">직접 써 보기</a></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/broken.webp" aria-label="크게 보기: 고장 난 PC와 사유가 적힌 목록"><img src="../shots/broken-half.webp" srcset="../shots/broken-half.webp 850w, ../shots/broken.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="고장 난 PC와 사유가 적힌 목록"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/broken.webp" aria-label="크게 보기: 고장 난 PC와 사유가 적힌 목록"><img src="../shots/broken-half.webp" srcset="../shots/broken-half.webp 850w, ../shots/broken.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="고장 난 PC와 사유가 적힌 목록"></button></div></article>
 <article class="feature" id="network"><div>
   <h3>네트워크</h3>
   <p>강의실과 PC가 네트워크를 얼마나 쓰는지 보여 줍니다. 사용량이 기준을 넘은 강의실은 따로 표시합니다.</p>
   <ul class="points"><li>전체와 강의실별 받기, 보내기 사용량</li><li>강의실을 고르면 PC별 사용량</li><li>CSV 내려받기, 인쇄, 전체 화면</li></ul>
   <div class="go"><a class="button" href="../demo/#/network">직접 써 보기</a></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/network.webp" aria-label="크게 보기: 시간에 따른 사용량 그래프와 강의실별 부하"><img src="../shots/network-half.webp" srcset="../shots/network-half.webp 850w, ../shots/network.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="시간에 따른 사용량 그래프와 강의실별 부하"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/network.webp" aria-label="크게 보기: 시간에 따른 사용량 그래프와 강의실별 부하"><img src="../shots/network-half.webp" srcset="../shots/network-half.webp 850w, ../shots/network.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="시간에 따른 사용량 그래프와 강의실별 부하"></button></div></article>
 </section>
 <section class="group" aria-labelledby="g-exam"><h2 id="g-exam">시험</h2>
 <article class="feature" id="exam-rooms"><div>
@@ -88,37 +90,37 @@
   <p>강의실별로 인터넷과 USB, AI 사용을 막습니다. 몇 대에 실제로 적용됐는지도 보입니다.</p>
   <ul class="points"><li>막을 AI 사이트와 프로그램 목록 관리</li><li>인터넷을 막아도 열어 둘 주소 지정</li><li>작업 관리자, 명령 프롬프트, 레지스트리 편집기, 설정 차단</li><li>경고 화면 문구 바꾸기</li></ul>
   <div class="go"><a class="button" href="../demo/#/settings/exam">직접 써 보기</a></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/exam-rooms.webp" aria-label="크게 보기: 강의실별 AI 감지, 인터넷 차단, USB 차단 스위치"><img src="../shots/exam-rooms-half.webp" srcset="../shots/exam-rooms-half.webp 850w, ../shots/exam-rooms.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="강의실별 AI 감지, 인터넷 차단, USB 차단 스위치"></button><button class="zoom" type="button" data-big="../shots/exam-policy.webp" aria-label="크게 보기: 막을 사이트와 프로그램, 허용할 주소를 적는 차단 정책"><img src="../shots/exam-policy-half.webp" srcset="../shots/exam-policy-half.webp 850w, ../shots/exam-policy.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="막을 사이트와 프로그램, 허용할 주소를 적는 차단 정책"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/exam-rooms.webp" aria-label="크게 보기: 강의실별 AI 감지, 인터넷 차단, USB 차단 스위치"><img src="../shots/exam-rooms-half.webp" srcset="../shots/exam-rooms-half.webp 850w, ../shots/exam-rooms.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="강의실별 AI 감지, 인터넷 차단, USB 차단 스위치"></button><button class="zoom" type="button" data-big="../shots/exam-policy.webp" aria-label="크게 보기: 막을 사이트와 프로그램, 허용할 주소를 적는 차단 정책"><img src="../shots/exam-policy-half.webp" srcset="../shots/exam-policy-half.webp 850w, ../shots/exam-policy.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="막을 사이트와 프로그램, 허용할 주소를 적는 차단 정책"></button></div></article>
 <article class="feature" id="exam-session"><div>
   <h3>시험 진행</h3>
   <p>시험을 만들고 시작하면 입실부터 제출까지 한 화면에서 봅니다. 시간이 끝나면 내지 않은 답안도 걷습니다.</p>
   <ul class="points"><li>학번과 이름으로 입실, 잘못 적은 학번 고치기</li><li>시험지 나눠 주기, 답안 한꺼번에 받기</li><li>10분, 30분 연장</li><li>전체 또는 한 명에게 공지, 학생 호출 확인</li><li>지난 시험 다시 보기</li></ul>
   <div class="go"><a class="button" href="../demo/#/settings/exam">직접 써 보기</a><span>시험 세션 탭을 누르세요</span></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/exam-session.webp" aria-label="크게 보기: 진행 중인 시험의 남은 시간, 입실한 학생, 제출 현황"><img src="../shots/exam-session-half.webp" srcset="../shots/exam-session-half.webp 850w, ../shots/exam-session.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="진행 중인 시험의 남은 시간, 입실한 학생, 제출 현황"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/exam-session.webp" aria-label="크게 보기: 진행 중인 시험의 남은 시간, 입실한 학생, 제출 현황"><img src="../shots/exam-session-half.webp" srcset="../shots/exam-session-half.webp 850w, ../shots/exam-session.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="진행 중인 시험의 남은 시간, 입실한 학생, 제출 현황"></button></div></article>
 <article class="feature" id="student-exam"><div>
   <h3>학생 PC 시험 화면</h3>
   <p>시험을 시작하면 학생 PC가 입실 화면으로 바뀝니다. 학번과 이름을 넣어야 PC를 쓸 수 있고, 시험지는 입실한 뒤에 내려옵니다.</p>
   <ul class="points"><li>위쪽 막대에 남은 시간과 공지, 종료 10분, 5분, 1분 전 알림</li><li>감독관 호출, 제출, 퇴실 버튼</li><li>제출하면 파일 목록과 확인 코드 표시, 시간 안에는 다시 제출</li><li>바뀐 답안은 5분마다 자동 저장</li></ul>
   <div class="go"><a class="button" href="../demo/#/student-pc">직접 써 보기</a><span>입실한 뒤 감독창에서 어떻게 보이는지도 확인해 보세요</span></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/seat-exam.webp" aria-label="크게 보기: 학생 PC 위쪽 막대에 시험 이름, 남은 시간, 공지와 감독관 호출, 제출, 퇴실 버튼이 있는 화면"><img src="../shots/seat-exam-half.webp" srcset="../shots/seat-exam-half.webp 850w, ../shots/seat-exam.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1144" loading="lazy" alt="학생 PC 위쪽 막대에 시험 이름, 남은 시간, 공지와 감독관 호출, 제출, 퇴실 버튼이 있는 화면"></button><button class="zoom" type="button" data-big="../shots/seat-enter.webp" aria-label="크게 보기: 학번과 이름을 넣어야 넘어가는 입실 화면"><img src="../shots/seat-enter-half.webp" srcset="../shots/seat-enter-half.webp 850w, ../shots/seat-enter.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1144" loading="lazy" alt="학번과 이름을 넣어야 넘어가는 입실 화면"></button><button class="zoom" type="button" data-big="../shots/seat-lock.webp" aria-label="크게 보기: AI 프로그램을 열어 잠긴 학생 화면"><img src="../shots/seat-lock-half.webp" srcset="../shots/seat-lock-half.webp 850w, ../shots/seat-lock.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1144" loading="lazy" alt="AI 프로그램을 열어 잠긴 학생 화면"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/seat-exam.webp" aria-label="크게 보기: 학생 PC 위쪽 막대에 시험 이름, 남은 시간, 공지와 감독관 호출, 제출, 퇴실 버튼이 있는 화면"><img src="../shots/seat-exam-half.webp" srcset="../shots/seat-exam-half.webp 850w, ../shots/seat-exam.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1144" loading="lazy" alt="학생 PC 위쪽 막대에 시험 이름, 남은 시간, 공지와 감독관 호출, 제출, 퇴실 버튼이 있는 화면"></button><button class="zoom" type="button" data-big="../shots/seat-enter.webp" aria-label="크게 보기: 학번과 이름을 넣어야 넘어가는 입실 화면"><img src="../shots/seat-enter-half.webp" srcset="../shots/seat-enter-half.webp 850w, ../shots/seat-enter.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1144" loading="lazy" alt="학번과 이름을 넣어야 넘어가는 입실 화면"></button><button class="zoom" type="button" data-big="../shots/seat-lock.webp" aria-label="크게 보기: AI 프로그램을 열어 잠긴 학생 화면"><img src="../shots/seat-lock-half.webp" srcset="../shots/seat-lock-half.webp 850w, ../shots/seat-lock.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1144" loading="lazy" alt="AI 프로그램을 열어 잠긴 학생 화면"></button></div></article>
 <article class="feature" id="teacher"><div>
   <h3>교수 PC 감독창</h3>
   <p>교수는 관리자 계정 없이 교수 PC 바탕화면의 아이콘으로 감독창을 엽니다. 그 강의실만 다룰 수 있고, 시험이 없는 수업 시간에도 씁니다.</p>
   <ul class="points"><li>학생 화면 한꺼번에 잠그기, 공지 띄우기</li><li>학생 화면을 모아 보고, 한 명을 골라 직접 조작</li><li>강의실 PC 켜기, 다시 시작, 끄기</li><li>AI 감지, 인터넷 차단, USB 차단 켜고 끄기</li><li>수업 중 학생이 보낸 문의에 답변</li><li>교수 PC에 로그온할 때마다 브라우저 기록과 다운로드를 비우는 설정</li></ul>
   <div class="go"><a class="button" href="../demo/#/teacher">직접 써 보기</a></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/teacher.webp" aria-label="크게 보기: 교수 PC에서 여는 시험 감독창"><img src="../shots/teacher-half.webp" srcset="../shots/teacher-half.webp 850w, ../shots/teacher.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="교수 PC에서 여는 시험 감독창"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/teacher.webp" aria-label="크게 보기: 교수 PC에서 여는 시험 감독창"><img src="../shots/teacher-half.webp" srcset="../shots/teacher-half.webp 850w, ../shots/teacher.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="교수 PC에서 여는 시험 감독창"></button></div></article>
 <article class="feature" id="timeline"><div>
   <h3>응시 기록</h3>
   <p>시험 중 창 전환, 붙여넣기, 파일 저장, 막힌 도구 실행을 학생별로 시간순으로 남깁니다. 의심되는 순간의 화면도 함께 봅니다.</p>
   <ul class="points"><li>경고만 골라 보기</li><li>화면 사진을 앞뒤로 넘겨 보기</li><li>누른 키의 내용은 저장하지 않음</li><li>시험마다 기록 여부 선택</li></ul>
   <div class="go"><a class="button" href="../demo/#/teacher">직접 써 보기</a><span>학생 이름이 있는 줄을 누르세요</span></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/timeline.webp" aria-label="크게 보기: 창 전환, 붙여넣기, 도구 차단이 시간순으로 적힌 응시 기록과 화면 사진"><img src="../shots/timeline-half.webp" srcset="../shots/timeline-half.webp 850w, ../shots/timeline.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="창 전환, 붙여넣기, 도구 차단이 시간순으로 적힌 응시 기록과 화면 사진"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/timeline.webp" aria-label="크게 보기: 창 전환, 붙여넣기, 도구 차단이 시간순으로 적힌 응시 기록과 화면 사진"><img src="../shots/timeline-half.webp" srcset="../shots/timeline-half.webp 850w, ../shots/timeline.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="창 전환, 붙여넣기, 도구 차단이 시간순으로 적힌 응시 기록과 화면 사진"></button></div></article>
 <article class="feature" id="exam-events"><div>
   <h3>AI 사용 감지</h3>
   <p>AI 사이트에 접속하거나 AI 프로그램을 실행하면 PC를 잠그고 기록합니다. 감독자가 확인한 뒤 풀어 줍니다.</p>
   <ul class="points"><li>강의실과 기간으로 찾기</li><li>한 대씩 또는 강의실 전체 잠금 해제</li><li>질문 내용이나 페이지 내용은 수집하지 않음</li></ul>
   <div class="go"><a class="button" href="../demo/#/settings/exam?tab=events">직접 써 보기</a></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/exam-events.webp" aria-label="크게 보기: AI 사이트 접속과 프로그램 실행을 감지한 기록"><img src="../shots/exam-events-half.webp" srcset="../shots/exam-events-half.webp 850w, ../shots/exam-events.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="AI 사이트 접속과 프로그램 실행을 감지한 기록"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/exam-events.webp" aria-label="크게 보기: AI 사이트 접속과 프로그램 실행을 감지한 기록"><img src="../shots/exam-events-half.webp" srcset="../shots/exam-events-half.webp 850w, ../shots/exam-events.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="AI 사이트 접속과 프로그램 실행을 감지한 기록"></button></div></article>
 </section>
 <section class="group" aria-labelledby="g-ai"><h2 id="g-ai">AI 연결(MCP)</h2>
 <article class="feature" id="ai-chat"><div>
@@ -126,25 +128,25 @@
   <p>프로그램 안에 AI가 들어 있는 것은 아닙니다. 관제 서버가 MCP를 지원해서, 쓰던 Claude나 Codex를 연결하면 그 대화창에서 강의실 PC를 다룰 수 있습니다.</p>
   <ul class="points"><li>PC 찾기와 상태 보기, 켜기, 끄기, 다시 시작</li><li>프로그램 확인과 설치, 스크립트 실행, 파일 보내기</li><li>서비스와 이벤트 로그를 읽어 느리거나 고장 난 PC 원인 찾기</li><li>복구 모드 전환, 시험 만들기와 시작, 학생 문의 답변과 분실물 정리</li><li>시험이나 수업 중인 강의실의 PC를 끄거나 바꾸는 요청은 거절</li></ul>
   <div class="go"><a class="button" href="../demo/#/ai-chat">직접 써 보기</a></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/ai-chat.webp" aria-label="크게 보기: 관제 서버를 연결한 Claude나 Codex 대화창의 예. 306호 PC에 VS Code가 있는지 묻고 승인 뒤 결과를 받았다."><img src="../shots/ai-chat-half.webp" srcset="../shots/ai-chat-half.webp 850w, ../shots/ai-chat.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="관제 서버를 연결한 Claude나 Codex 대화창의 예. 306호 PC에 VS Code가 있는지 묻고 승인 뒤 결과를 받았다."></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/ai-chat.webp" aria-label="크게 보기: 관제 서버를 연결한 Claude나 Codex 대화창의 예. 306호 PC에 VS Code가 있는지 묻고 승인 뒤 결과를 받았다."><img src="../shots/ai-chat-half.webp" srcset="../shots/ai-chat-half.webp 850w, ../shots/ai-chat.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="관제 서버를 연결한 Claude나 Codex 대화창의 예. 306호 PC에 VS Code가 있는지 묻고 승인 뒤 결과를 받았다."></button></div></article>
 <article class="feature" id="ai-approval"><div>
   <h3>AI 요청 승인</h3>
   <p>연결한 AI가 상태를 보는 일은 바로 됩니다. PC를 바꾸는 일은 요청이 웹에 올라오고, 담당자가 승인해야 실행됩니다.</p>
   <ul class="points"><li>대상 PC와 이유, 실행할 내용을 보고 승인하거나 거절</li><li>승인은 15분 안에 한 번만, 보여 준 내용 그대로 실행</li><li>AI는 연결한 계정의 권한까지만 사용</li></ul>
   <div class="go"><a class="button" href="../demo/#/settings/automation">직접 써 보기</a><span>승인 탭을 누르세요</span></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/ai-approval.webp" aria-label="크게 보기: AI가 올린 요청의 대상 PC, 이유, 실제로 실행할 내용"><img src="../shots/ai-approval-half.webp" srcset="../shots/ai-approval-half.webp 850w, ../shots/ai-approval.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="AI가 올린 요청의 대상 PC, 이유, 실제로 실행할 내용"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/ai-approval.webp" aria-label="크게 보기: AI가 올린 요청의 대상 PC, 이유, 실제로 실행할 내용"><img src="../shots/ai-approval-half.webp" srcset="../shots/ai-approval-half.webp 850w, ../shots/ai-approval.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="AI가 올린 요청의 대상 PC, 이유, 실제로 실행할 내용"></button></div></article>
 <article class="feature" id="ai-log"><div>
   <h3>AI 작업 기록</h3>
   <p>AI가 무엇을 했고 누가 승인했는지 180일 동안 남습니다.</p>
   <ul class="points"><li>계정별, 연결별로 구분</li><li>조회만 한 기록도 볼 수 있음</li><li>연결을 끊으면 바로 막힘</li></ul>
   <div class="go"><a class="button" href="../demo/#/settings/automation">직접 써 보기</a><span>작업 기록 탭을 누르세요</span></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/ai-log.webp" aria-label="크게 보기: AI가 한 일과 승인한 사람, 결과가 적힌 기록"><img src="../shots/ai-log-half.webp" srcset="../shots/ai-log-half.webp 850w, ../shots/ai-log.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="AI가 한 일과 승인한 사람, 결과가 적힌 기록"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/ai-log.webp" aria-label="크게 보기: AI가 한 일과 승인한 사람, 결과가 적힌 기록"><img src="../shots/ai-log-half.webp" srcset="../shots/ai-log-half.webp 850w, ../shots/ai-log.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="AI가 한 일과 승인한 사람, 결과가 적힌 기록"></button></div></article>
 <article class="feature" id="ai-policy"><div>
   <h3>금지 설정과 시간표</h3>
   <p>AI가 아예 요청하지 못할 동작과 건드리면 안 되는 강의실을 정합니다. 수업 시간표를 넣으면 수업 중에는 AI가 PC를 끄거나 바꾸지 못합니다.</p>
   <ul class="points"><li>동작마다 금지 여부 선택</li><li>한 번에 다룰 수 있는 PC 수 제한</li><li>시간표는 엑셀에서 붙여넣거나 CSV로 불러오기</li></ul>
   <div class="go"><a class="button" href="../demo/#/settings/automation">직접 써 보기</a><span>금지 설정 탭을 누르세요</span></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/ai-policy.webp" aria-label="크게 보기: AI가 요청할 수 없는 동작을 고르는 화면"><img src="../shots/ai-policy-half.webp" srcset="../shots/ai-policy-half.webp 850w, ../shots/ai-policy.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="AI가 요청할 수 없는 동작을 고르는 화면"></button><button class="zoom" type="button" data-big="../shots/timetable.webp" aria-label="크게 보기: 강의실별 수업 시간을 적는 시간표"><img src="../shots/timetable-half.webp" srcset="../shots/timetable-half.webp 850w, ../shots/timetable.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="강의실별 수업 시간을 적는 시간표"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/ai-policy.webp" aria-label="크게 보기: AI가 요청할 수 없는 동작을 고르는 화면"><img src="../shots/ai-policy-half.webp" srcset="../shots/ai-policy-half.webp 850w, ../shots/ai-policy.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="AI가 요청할 수 없는 동작을 고르는 화면"></button><button class="zoom" type="button" data-big="../shots/timetable.webp" aria-label="크게 보기: 강의실별 수업 시간을 적는 시간표"><img src="../shots/timetable-half.webp" srcset="../shots/timetable-half.webp 850w, ../shots/timetable.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="강의실별 수업 시간을 적는 시간표"></button></div></article>
 </section>
 <section class="group" aria-labelledby="g-software"><h2 id="g-software">프로그램과 복구</h2>
 <article class="feature" id="programs"><div>
@@ -152,43 +154,43 @@
   <p>먼저 PC마다 있는지 확인하고, 없는 PC에만 설치한 뒤 다시 확인합니다. 한 대에서 성공해야 나머지로 넘어갑니다.</p>
   <ul class="points"><li>확인, 설치, 제거, 설치 목록 수집</li><li>꺼진 PC는 하루나 일주일 안에 켜지면 이어서 처리</li><li>배경화면이나 업데이트 차단 같은 환경 설정도 같은 방식으로 적용</li><li>정해 둔 요일과 시각에 자동 확인하는 예약</li></ul>
   <div class="go"><a class="button" href="../demo/#/programs">직접 써 보기</a></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/programs.webp" aria-label="크게 보기: 7-Zip을 302호에 설치하는 작업을 시작한 화면"><img src="../shots/programs-half.webp" srcset="../shots/programs-half.webp 850w, ../shots/programs.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="7-Zip을 302호에 설치하는 작업을 시작한 화면"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/programs.webp" aria-label="크게 보기: 7-Zip을 302호에 설치하는 작업을 시작한 화면"><img src="../shots/programs-half.webp" srcset="../shots/programs-half.webp 850w, ../shots/programs.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="7-Zip을 302호에 설치하는 작업을 시작한 화면"></button></div></article>
 <article class="feature" id="goals"><div>
   <h3>강의실 목표</h3>
   <p>강의실마다 있어야 할 프로그램을 정해 둡니다. 목표와 다른 PC가 몇 대인지 바로 나옵니다.</p>
   <ul class="points"><li>맞음, 없음, 사라짐, 확인 안 함으로 구분</li><li>재부팅 뒤 복구되면서 사라진 프로그램 찾기</li><li>빠진 PC에만 설치</li></ul>
   <div class="go"><a class="button" href="../demo/#/programs">직접 써 보기</a><span>강의실 목표 탭을 누르세요</span></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/goals.webp" aria-label="크게 보기: 301호에 있어야 할 프로그램과 PC별 충족 현황"><img src="../shots/goals-half.webp" srcset="../shots/goals-half.webp 850w, ../shots/goals.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="301호에 있어야 할 프로그램과 PC별 충족 현황"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/goals.webp" aria-label="크게 보기: 301호에 있어야 할 프로그램과 PC별 충족 현황"><img src="../shots/goals-half.webp" srcset="../shots/goals-half.webp 850w, ../shots/goals.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="301호에 있어야 할 프로그램과 PC별 충족 현황"></button></div></article>
 <article class="feature" id="look"><div>
   <h3>PC 상태 보고 고치기</h3>
   <p>원격 화면을 열지 않고 PC 안의 상태를 읽어 옵니다. 문제가 있는 서비스나 프로세스는 여러 대를 한꺼번에 고칩니다.</p>
   <ul class="points"><li>PC 정보, 디스크, 서비스, 프로세스, 이벤트 로그, 레지스트리, 윈도우 업데이트</li><li>서비스 시작과 중지, 프로세스 끝내기, 레지스트리 바꾸기, 업데이트 설치</li></ul>
   <div class="go"><a class="button" href="../demo/#/programs">직접 써 보기</a><span>할 일에서 PC 상태 보기를 고르세요</span></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/look.webp" aria-label="크게 보기: 실행 중인 서비스 목록을 읽어 온 결과"><img src="../shots/look-half.webp" srcset="../shots/look-half.webp 850w, ../shots/look.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="실행 중인 서비스 목록을 읽어 온 결과"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/look.webp" aria-label="크게 보기: 실행 중인 서비스 목록을 읽어 온 결과"><img src="../shots/look-half.webp" srcset="../shots/look-half.webp 850w, ../shots/look.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="실행 중인 서비스 목록을 읽어 온 결과"></button></div></article>
 <article class="feature" id="scripts"><div>
   <h3>스크립트 보관함</h3>
   <p>자주 쓰는 PowerShell 스크립트를 등록해 두고 PC를 골라 실행합니다. 고칠 때마다 새 버전으로 남습니다.</p>
   <ul class="points"><li>위험도, 재부팅 필요 여부, 되돌리는 스크립트 표시</li><li>실행한 버전과 PC별 결과 기록</li><li>실패한 PC만 다시 실행</li></ul>
   <div class="go"><a class="button" href="../demo/#/script-library">직접 써 보기</a></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/scripts.webp" aria-label="크게 보기: 스크립트를 고르고 실행할 PC를 선택하는 화면"><img src="../shots/scripts-half.webp" srcset="../shots/scripts-half.webp 850w, ../shots/scripts.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="스크립트를 고르고 실행할 PC를 선택하는 화면"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/scripts.webp" aria-label="크게 보기: 스크립트를 고르고 실행할 PC를 선택하는 화면"><img src="../shots/scripts-half.webp" srcset="../shots/scripts-half.webp 850w, ../shots/scripts.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="스크립트를 고르고 실행할 PC를 선택하는 화면"></button></div></article>
 <article class="feature" id="files"><div>
   <h3>파일 배포</h3>
   <p>큰 자료는 PC 한 대에서 다른 PC로 바로 복사하고, 관제 프로그램 업데이트는 묶음을 나눠 차례로 보냅니다.</p>
   <ul class="points"><li>PC끼리 직접 복사해 서버와 외부 회선의 부담을 줄임</li><li>받은 파일을 하나씩 검증한 뒤 반영</li><li>첫 묶음만 먼저 배포하고, 실패한 PC만 다시 시도</li><li>업데이트가 잘못되면 이전 버전으로 복귀</li></ul>
   <div class="go"><a class="button" href="../demo/#/files">직접 써 보기</a></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/files.webp" aria-label="크게 보기: 파일을 올리고 배포 대상과 속도를 정하는 화면"><img src="../shots/files-half.webp" srcset="../shots/files-half.webp 850w, ../shots/files.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="파일을 올리고 배포 대상과 속도를 정하는 화면"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/files.webp" aria-label="크게 보기: 파일을 올리고 배포 대상과 속도를 정하는 화면"><img src="../shots/files-half.webp" srcset="../shots/files-half.webp 850w, ../shots/files.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="파일을 올리고 배포 대상과 속도를 정하는 화면"></button></div></article>
 <article class="feature" id="recovery"><div>
   <h3>복구 프로그램 제어</h3>
   <p>복구 프로그램 SCMATE의 상태를 보고 모드를 바꿉니다. PC 앞에 가지 않아도 됩니다.</p>
   <ul class="points"><li>운영자 모드와 보호 모드 전환</li><li>매 부팅, 매일 첫 부팅, 정한 요일 복구</li><li>복구 시점 저장과 되돌리기</li><li>강의실 전체 한꺼번에 처리</li></ul>
   <div class="go"><a class="button" href="../demo/#/pcs">직접 써 보기</a><span>표의 방패 아이콘을 누르세요</span></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/recovery.webp" aria-label="크게 보기: 복구 모드와 저장 시점, 복구 주기를 바꾸는 창"><img src="../shots/recovery-half.webp" srcset="../shots/recovery-half.webp 850w, ../shots/recovery.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="복구 모드와 저장 시점, 복구 주기를 바꾸는 창"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/recovery.webp" aria-label="크게 보기: 복구 모드와 저장 시점, 복구 주기를 바꾸는 창"><img src="../shots/recovery-half.webp" srcset="../shots/recovery-half.webp 850w, ../shots/recovery.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="복구 모드와 저장 시점, 복구 주기를 바꾸는 창"></button></div></article>
 <article class="feature" id="folders"><div>
   <h3>복구 예외 폴더</h3>
   <p>재부팅해도 지워지면 안 되는 폴더를 강의실별로 정합니다. 빠진 PC가 있으면 자동으로 맞춥니다.</p>
   <ul class="points"><li>PC에 이미 있는 설정 불러오기, 다른 강의실 설정 가져오기</li><li>몇 대에 적용됐는지, 어느 PC가 꺼져 있는지 표시</li><li>폴더를 보관하는 드라이버가 멈춘 PC를 찾아 수업이 없을 때 고침</li></ul>
   <div class="go"><a class="button" href="../demo/#/pcs">직접 써 보기</a><span>강의실 예외 폴더를 누르세요</span></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/folders.webp" aria-label="크게 보기: 301호에서 지우지 않을 폴더를 정하는 창"><img src="../shots/folders-half.webp" srcset="../shots/folders-half.webp 850w, ../shots/folders.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="301호에서 지우지 않을 폴더를 정하는 창"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/folders.webp" aria-label="크게 보기: 301호에서 지우지 않을 폴더를 정하는 창"><img src="../shots/folders-half.webp" srcset="../shots/folders-half.webp 850w, ../shots/folders.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="301호에서 지우지 않을 폴더를 정하는 창"></button></div></article>
 </section>
 <section class="group" aria-labelledby="g-student"><h2 id="g-student">문의와 분실물</h2>
 <article class="feature phone" id="student-ask"><div>
@@ -196,25 +198,25 @@
   <p>학생은 로그인 없이 휴대폰이나 강의실 PC에서 고장과 불편을 알립니다. 답변은 학번과 전화번호로 확인합니다.</p>
   <ul class="points"><li>고장, 불편, 기타 문의</li><li>강의실 PC에서는 지금 화면과 PC 정보를 함께 보낼지 선택</li><li>내가 낸 문의와 분실신고, 답변 확인</li></ul>
   <div class="go"><a class="button" href="../demo/#/help">직접 써 보기</a></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/student-ask.webp" aria-label="크게 보기: 휴대폰에서 고장 신고를 적는 화면"><img src="../shots/student-ask-half.webp" srcset="../shots/student-ask-half.webp 390w, ../shots/student-ask.webp 780w" sizes="(max-width: 820px) 46vw, 270px" width="780" height="1560" loading="lazy" alt="휴대폰에서 고장 신고를 적는 화면"></button><button class="zoom" type="button" data-big="../shots/student-mine.webp" aria-label="크게 보기: 학번과 전화번호로 내 문의와 답변을 확인하는 화면"><img src="../shots/student-mine-half.webp" srcset="../shots/student-mine-half.webp 390w, ../shots/student-mine.webp 780w" sizes="(max-width: 820px) 46vw, 270px" width="780" height="1560" loading="lazy" alt="학번과 전화번호로 내 문의와 답변을 확인하는 화면"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/student-ask.webp" aria-label="크게 보기: 휴대폰에서 고장 신고를 적는 화면"><img src="../shots/student-ask-half.webp" srcset="../shots/student-ask-half.webp 390w, ../shots/student-ask.webp 780w" sizes="(max-width: 820px) 46vw, 270px" width="780" height="1560" loading="lazy" alt="휴대폰에서 고장 신고를 적는 화면"></button><button class="zoom" type="button" data-big="../shots/student-mine.webp" aria-label="크게 보기: 학번과 전화번호로 내 문의와 답변을 확인하는 화면"><img src="../shots/student-mine-half.webp" srcset="../shots/student-mine-half.webp 390w, ../shots/student-mine.webp 780w" sizes="(max-width: 820px) 46vw, 270px" width="780" height="1560" loading="lazy" alt="학번과 전화번호로 내 문의와 답변을 확인하는 화면"></button></div></article>
 <article class="feature" id="helpdesk"><div>
   <h3>문의와 고장 접수</h3>
   <p>학생이 보낸 신고와 PC가 스스로 찾은 고장이 한 목록에 들어옵니다. 새 접수는 소리와 깜빡임으로 알려 줍니다.</p>
   <ul class="points"><li>블루스크린, 디스크 이상, 장치 오류, 키보드와 마우스 빠짐 자동 감지</li><li>함께 온 화면과 PC 정보 보기</li><li>답변하기, 처리 완료, 고장 PC로 등록</li><li>학기별로 보기, 장난 접수 IP 막기</li></ul>
   <div class="go"><a class="button" href="../demo/#/help-desk">직접 써 보기</a></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/helpdesk.webp" aria-label="크게 보기: 학생 신고와 PC가 스스로 찾은 고장이 함께 있는 접수 목록"><img src="../shots/helpdesk-half.webp" srcset="../shots/helpdesk-half.webp 850w, ../shots/helpdesk.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="학생 신고와 PC가 스스로 찾은 고장이 함께 있는 접수 목록"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/helpdesk.webp" aria-label="크게 보기: 학생 신고와 PC가 스스로 찾은 고장이 함께 있는 접수 목록"><img src="../shots/helpdesk-half.webp" srcset="../shots/helpdesk-half.webp 850w, ../shots/helpdesk.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="학생 신고와 PC가 스스로 찾은 고장이 함께 있는 접수 목록"></button></div></article>
 <article class="feature phone" id="student-lost"><div>
   <h3>분실물 찾기</h3>
   <p>학생이 보관 중인 물건을 사진으로 찾고, 없으면 분실신고를 남깁니다.</p>
   <ul class="points"><li>물건, 장소, 기간으로 찾기</li><li>물건마다 바로 가는 링크</li><li>사진을 붙여 분실신고</li><li>학생증 같은 신분증 사진은 가림</li></ul>
   <div class="go"><a class="button" href="../demo/#/help?tab=found">직접 써 보기</a></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/student-lost.webp" aria-label="크게 보기: 휴대폰에서 분실물을 검색하는 화면"><img src="../shots/student-lost-half.webp" srcset="../shots/student-lost-half.webp 390w, ../shots/student-lost.webp 780w" sizes="(max-width: 820px) 46vw, 270px" width="780" height="1560" loading="lazy" alt="휴대폰에서 분실물을 검색하는 화면"></button><button class="zoom" type="button" data-big="../shots/student-report.webp" aria-label="크게 보기: 잃어버린 물건을 알리는 분실신고 양식"><img src="../shots/student-report-half.webp" srcset="../shots/student-report-half.webp 390w, ../shots/student-report.webp 780w" sizes="(max-width: 820px) 46vw, 270px" width="780" height="1560" loading="lazy" alt="잃어버린 물건을 알리는 분실신고 양식"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/student-lost.webp" aria-label="크게 보기: 휴대폰에서 분실물을 검색하는 화면"><img src="../shots/student-lost-half.webp" srcset="../shots/student-lost-half.webp 390w, ../shots/student-lost.webp 780w" sizes="(max-width: 820px) 46vw, 270px" width="780" height="1560" loading="lazy" alt="휴대폰에서 분실물을 검색하는 화면"></button><button class="zoom" type="button" data-big="../shots/student-report.webp" aria-label="크게 보기: 잃어버린 물건을 알리는 분실신고 양식"><img src="../shots/student-report-half.webp" srcset="../shots/student-report-half.webp 390w, ../shots/student-report.webp 780w" sizes="(max-width: 820px) 46vw, 270px" width="780" height="1560" loading="lazy" alt="잃어버린 물건을 알리는 분실신고 양식"></button></div></article>
 <article class="feature" id="lost"><div>
   <h3>분실물 관리</h3>
   <p>주운 물건을 사진과 함께 등록하고, 누구에게 누가 돌려줬는지 남깁니다.</p>
   <ul class="points"><li>주운 장소, 수업, 시간대, 보관 장소 기록</li><li>받아 간 학생과 돌려준 담당자 기록</li><li>학생의 분실신고에 답변</li><li>끝난 지 1년이 지난 개인정보와 사진 자동 삭제</li></ul>
   <div class="go"><a class="button" href="../demo/#/lost-items">직접 써 보기</a></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/lost.webp" aria-label="크게 보기: 사진과 보관 장소가 있는 습득물 목록"><img src="../shots/lost-half.webp" srcset="../shots/lost-half.webp 850w, ../shots/lost.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="사진과 보관 장소가 있는 습득물 목록"></button><button class="zoom" type="button" data-big="../shots/handover.webp" aria-label="크게 보기: 물건을 받아 간 학생과 담당자를 적는 창"><img src="../shots/handover-half.webp" srcset="../shots/handover-half.webp 850w, ../shots/handover.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="물건을 받아 간 학생과 담당자를 적는 창"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/lost.webp" aria-label="크게 보기: 사진과 보관 장소가 있는 습득물 목록"><img src="../shots/lost-half.webp" srcset="../shots/lost-half.webp 850w, ../shots/lost.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="사진과 보관 장소가 있는 습득물 목록"></button><button class="zoom" type="button" data-big="../shots/handover.webp" aria-label="크게 보기: 물건을 받아 간 학생과 담당자를 적는 창"><img src="../shots/handover-half.webp" srcset="../shots/handover-half.webp 850w, ../shots/handover.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="물건을 받아 간 학생과 담당자를 적는 창"></button></div></article>
 </section>
 <section class="group" aria-labelledby="g-admin"><h2 id="g-admin">운영 관리</h2>
 <article class="feature" id="rooms"><div>
@@ -222,25 +224,25 @@
   <p>강의실과 IP 범위를 등록하면 PC가 접속할 때 알맞은 강의실로 들어갑니다.</p>
   <ul class="points"><li>강의실 추가, 이름과 설명 바꾸기</li><li>IP 범위와 게이트웨이, DNS 등록</li><li>IP 범위 안의 PC 한 대씩 제어</li><li>교수 PC 지정</li></ul>
   <div class="go"><a class="button" href="../demo/#/settings/classrooms">직접 써 보기</a></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/rooms.webp" aria-label="크게 보기: 강의실을 추가하고 고치는 화면"><img src="../shots/rooms-half.webp" srcset="../shots/rooms-half.webp 850w, ../shots/rooms.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="강의실을 추가하고 고치는 화면"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/rooms.webp" aria-label="크게 보기: 강의실을 추가하고 고치는 화면"><img src="../shots/rooms-half.webp" srcset="../shots/rooms-half.webp 850w, ../shots/rooms.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="강의실을 추가하고 고치는 화면"></button></div></article>
 <article class="feature" id="users"><div>
   <h3>사용자와 권한</h3>
   <p>관리자, 운영자, 조회 전용 역할로 계정을 만들고, 운영자마다 쓸 수 있는 기능을 하나씩 켭니다.</p>
   <ul class="points"><li>보기와 바꾸기를 나눈 세부 권한</li><li>지금 로그인한 사람과 접속 위치</li><li>로그인 성공과 실패 기록</li><li>학생 전화번호를 볼 수 있는 사람 제한</li></ul>
   <div class="go"><a class="button" href="../demo/#/settings/users">직접 써 보기</a></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/permissions.webp" aria-label="크게 보기: 운영자에게 줄 기능 권한을 고르는 창"><img src="../shots/permissions-half.webp" srcset="../shots/permissions-half.webp 850w, ../shots/permissions.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="운영자에게 줄 기능 권한을 고르는 창"></button><button class="zoom" type="button" data-big="../shots/users.webp" aria-label="크게 보기: 계정 목록과 로그인 기록"><img src="../shots/users-half.webp" srcset="../shots/users-half.webp 850w, ../shots/users.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="계정 목록과 로그인 기록"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/permissions.webp" aria-label="크게 보기: 운영자에게 줄 기능 권한을 고르는 창"><img src="../shots/permissions-half.webp" srcset="../shots/permissions-half.webp 850w, ../shots/permissions.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="운영자에게 줄 기능 권한을 고르는 창"></button><button class="zoom" type="button" data-big="../shots/users.webp" aria-label="크게 보기: 계정 목록과 로그인 기록"><img src="../shots/users-half.webp" srcset="../shots/users-half.webp 850w, ../shots/users.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="계정 목록과 로그인 기록"></button></div></article>
 <article class="feature" id="tokens"><div>
   <h3>PC 등록 관리</h3>
   <p>새 PC는 설치 키로 등록하고, 그 뒤에는 PC마다 다른 토큰으로 접속합니다. 필요하면 PC별로 접속을 막습니다.</p>
   <ul class="points"><li>새 PC 등록 켜고 끄기</li><li>설치 키 새로 만들기, 설치 설정 내려받기</li><li>토큰 폐기와 등록 삭제</li></ul>
   <div class="go"><a class="button" href="../demo/#/tokens">직접 써 보기</a></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/tokens.webp" aria-label="크게 보기: 등록된 PC와 인증 상태, 설치 키"><img src="../shots/tokens-half.webp" srcset="../shots/tokens-half.webp 850w, ../shots/tokens.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="등록된 PC와 인증 상태, 설치 키"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/tokens.webp" aria-label="크게 보기: 등록된 PC와 인증 상태, 설치 키"><img src="../shots/tokens-half.webp" srcset="../shots/tokens-half.webp 850w, ../shots/tokens.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="등록된 PC와 인증 상태, 설치 키"></button></div></article>
 <article class="feature" id="system"><div>
   <h3>알림과 내 계정</h3>
   <p>확인할 일이 생기면 위쪽 종 모양에 알림이 쌓입니다. 계정마다 받을 알림을 고릅니다.</p>
   <ul class="points"><li>PC 꺼짐, 전원, 네트워크 과부하, 복구 상태, 학생 문의, 고장 감지</li><li>하나씩 또는 여러 개 확인 처리</li><li>비밀번호 바꾸기</li></ul>
   <div class="go"><a class="button" href="../demo/#/settings/system">직접 써 보기</a></div>
-</div><div class="shots"><button class="zoom" type="button" data-big="../shots/system.webp" aria-label="크게 보기: 받을 알림을 고르고 비밀번호를 바꾸는 화면"><img src="../shots/system-half.webp" srcset="../shots/system-half.webp 850w, ../shots/system.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="받을 알림을 고르고 비밀번호를 바꾸는 화면"></button></div></article>
+</div><div class="mat"><button class="zoom" type="button" data-big="../shots/system.webp" aria-label="크게 보기: 받을 알림을 고르고 비밀번호를 바꾸는 화면"><img src="../shots/system-half.webp" srcset="../shots/system-half.webp 850w, ../shots/system.webp 1700w" sizes="(max-width: 820px) 94vw, 680px" width="1700" height="1062" loading="lazy" alt="받을 알림을 고르고 비밀번호를 바꾸는 화면"></button></div></article>
 </section>
 <section class="none" id="none" hidden>맞는 기능이 없습니다. 다른 말로 찾거나 <a href="../qna/#ask">질문을 남겨 주세요</a>.</section>
 </main>
@@ -254,6 +256,7 @@
     <span>© 2026 <a href="https://chunwol.github.io/">Chunwol</a></span>
   </div>
 </footer>
-<script type="module" src="../features.js?v=my2v6x28"></script>
+<script type="module" src="../wave.js?v=my2x2z2s"></script>
+<script type="module" src="../features.js?v=my2x2z2s"></script>
 </body>
 </html>

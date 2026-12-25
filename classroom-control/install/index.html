@@ -6,7 +6,7 @@
 <title>도입 안내 | 통합 강의실 관제</title>
 <meta name="description" content="통합 강의실 관제를 설치하는 데 필요한 서버와 PC 조건, 연결 구조, 설치 순서, 보안, 이용 조건을 안내합니다.">
 <link rel="canonical" href="https://chunwol.github.io/classroom-control/install/">
-<meta name="theme-color" content="#1d2f4f">
+<meta name="theme-color" content="#eef2ff">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="도입 안내 | 통합 강의실 관제">
@@ -17,14 +17,15 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../style.css?v=my2v6x28">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
+<link rel="stylesheet" href="../style.css?v=my2x2z2s">
 </head>
 <body>
+<div class="wash" aria-hidden="true"></div>
+<canvas class="wave" data-wave data-intensity="0.45" aria-hidden="true"></canvas>
 <a class="skip" href="#main">본문으로 가기</a>
-<header class="top"><a class="name" href="../">통합 강의실 관제</a><nav aria-label="홈페이지 메뉴"><a href="../features/">기능</a><a href="../install/" aria-current="page">도입 안내</a><a href="../qna/">Q&amp;A</a><a class="try" href="../demo/">체험판</a></nav></header>
+<header class="top"><div><a class="name" href="../"><img src="../icon.svg" width="26" height="26" alt="">통합 강의실 관제</a><nav aria-label="홈페이지 메뉴"><a href="../features/">기능</a><a href="../install/" aria-current="page">도입 안내</a><a href="../qna/">Q&amp;A</a><a class="try" href="../demo/">체험판</a></nav></div></header>
 <div class="band">
   <h1>도입 안내</h1>
   <p class="lead">학교 서버에 설치해 쓰는 프로그램입니다. 강의실 한 곳에서 먼저 확인한 뒤 나머지로 넓힙니다.</p>
@@ -32,7 +33,7 @@
 <main id="main">
   <section>
     <h2>준비할 것</h2>
-    <dl class="need">
+    <dl class="need glass">
       <div><dt>서버 한 대</dt><dd>Docker와 Docker Compose를 돌릴 수 있는 서버나 NAS면 됩니다. 메모리 4GB NAS에서 쓰는 설정이 들어 있습니다.</dd></div>
       <div><dt>HTTPS 주소</dt><dd>담당자와 학생, 강의실 PC가 모두 이 주소로 접속합니다. 외부에는 443 포트만 엽니다.</dd></div>
       <div><dt>강의실 PC</dt><dd>윈도우 10 또는 11이 필요합니다. 자바처럼 필요한 실행 환경은 설치 파일에 들어 있습니다.</dd></div>
@@ -45,7 +46,7 @@
   <section>
     <h2>연결 구조</h2>
     <p class="lead">강의실 PC가 서버에 먼저 접속해 상태를 알리고 할 일을 받아 갑니다. 밖에서 강의실 PC로 들어오는 포트를 열지 않습니다.</p>
-    <div class="wires">
+    <div class="wires mat">
       <div>
         <div class="box"><strong>담당자와 교수</strong><span>브라우저로 관리하고 감독합니다.</span></div>
         <div class="box"><strong>학생</strong><span>휴대폰이나 강의실 PC로 문의합니다.</span></div>
@@ -63,7 +64,7 @@
 
   <section>
     <h2>설치 순서</h2>
-    <ol class="steps">
+    <ol class="steps glass">
       <li><strong>서버에 올립니다</strong><p>서버와 데이터베이스를 컨테이너로 실행하고 HTTPS 주소를 연결합니다.</p></li>
       <li><strong>강의실을 등록합니다</strong><p>강의실 이름과 IP 범위, 교수 PC를 넣습니다. 담당자 계정을 만들고 쓸 기능을 고릅니다.</p></li>
       <li><strong>강의실 한 곳에 설치합니다</strong><p>설치 키가 든 설정과 함께 PC에 설치하면 자동으로 등록됩니다. 원본 PC에 설치한 뒤 복제해도 됩니다.</p></li>
@@ -74,7 +75,7 @@
 
   <section>
     <h2>보안과 기록</h2>
-    <dl class="need">
+    <dl class="need glass">
       <div><dt>통신</dt><dd>담당자 화면과 강의실 PC의 접속은 HTTPS로 암호화합니다.</dd></div>
       <div><dt>계정과 권한</dt><dd>역할과 기능별 권한을 나누고, 로그인 성공과 실패를 남깁니다. 한 계정은 한 곳에서만 로그인됩니다.</dd></div>
       <div><dt>PC 인증</dt><dd>PC마다 다른 토큰을 쓰고, 웹에서 하나씩 폐기할 수 있습니다.</dd></div>
@@ -100,5 +101,6 @@
     <span>© 2026 <a href="https://chunwol.github.io/">Chunwol</a></span>
   </div>
 </footer>
+<script type="module" src="../wave.js?v=my2x2z2s"></script>
 </body>
 </html>

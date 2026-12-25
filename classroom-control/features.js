@@ -26,3 +26,16 @@ for (const button of document.querySelectorAll('.zoom')) button.addEventListener
 })
 dialog.querySelector('button').addEventListener('click', () => dialog.close())
 dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close() })
+
+// 지금 보고 있는 묶음을 위쪽 띠에 표시한다.
+const jumps = [...document.querySelectorAll('.jump a')], strip = document.querySelector('.jump')
+const watch = new IntersectionObserver((entries) => {
+  for (const { isIntersecting, target } of entries) {
+    if (!isIntersecting) continue
+    for (const jump of jumps) {
+      if (jump.hash !== `#g-${target.querySelector('h2').id.slice(2)}`) { jump.removeAttribute('aria-current'); continue }
+      jump.setAttribute('aria-current', 'true'); strip.scrollLeft = jump.offsetLeft - 40
+    }
+  }
+}, { rootMargin: '-30% 0px -65% 0px' })
+document.querySelectorAll('.group').forEach((group) => watch.observe(group))
