@@ -1,0 +1,1 @@
+import{h as e}from"./client-ChvWKwEQ.js";var t=e();function n({label:e=`불러오는 중`}){return(0,t.jsxs)(`span`,{className:`spinner-wrap`,role:`status`,children:[(0,t.jsx)(`span`,{className:`spinner`,"aria-hidden":`true`}),(0,t.jsx)(`span`,{className:`sr-only`,children:e})]})}export{n as t};

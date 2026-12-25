@@ -1,0 +1,1 @@
+import{n as e}from"./client-ChvWKwEQ.js";var t={list:()=>e.get(`/dashboard/pcs/broken`),create:t=>e.post(`/dashboard/pcs/broken`,t),updateNote:(t,n)=>e.put(`/dashboard/pcs/broken/${encodeURIComponent(t)}`,{note:n}),clear:t=>e.delete(`/dashboard/pcs/broken/${encodeURIComponent(t)}`)};export{t};

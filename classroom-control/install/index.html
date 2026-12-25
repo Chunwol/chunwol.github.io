@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>도입 안내 | 통합 강의실 관제</title>
+<meta name="description" content="통합 강의실 관제를 설치하는 데 필요한 서버와 PC 조건, 연결 구조, 설치 순서, 보안, 이용 조건을 안내합니다.">
+<link rel="canonical" href="https://chunwol.github.io/classroom-control/install/">
+<meta name="theme-color" content="#1d2f4f">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="도입 안내 | 통합 강의실 관제">
+<meta property="og:description" content="통합 강의실 관제를 설치하는 데 필요한 서버와 PC 조건, 연결 구조, 설치 순서, 보안, 이용 조건을 안내합니다.">
+<meta property="og:url" content="https://chunwol.github.io/classroom-control/install/">
+<meta property="og:image" content="https://chunwol.github.io/classroom-control/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=my2uozfk">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 가기</a>
+<header class="top"><a class="name" href="../">통합 강의실 관제</a><nav aria-label="홈페이지 메뉴"><a href="../features/">기능</a><a href="../install/" aria-current="page">도입 안내</a><a href="../qna/">Q&amp;A</a><a class="try" href="../demo/">체험판</a></nav></header>
+<div class="band">
+  <h1>도입 안내</h1>
+  <p class="lead">학교 서버에 설치해 쓰는 프로그램입니다. 강의실 한 곳에서 먼저 확인한 뒤 나머지로 넓힙니다.</p>
+</div>
+<main id="main">
+  <section>
+    <h2>준비할 것</h2>
+    <dl class="need">
+      <div><dt>서버 한 대</dt><dd>Docker와 Docker Compose를 돌릴 수 있는 서버나 NAS면 됩니다. 메모리 4GB NAS에서 쓰는 설정이 들어 있습니다.</dd></div>
+      <div><dt>HTTPS 주소</dt><dd>담당자와 학생, 강의실 PC가 모두 이 주소로 접속합니다. 외부에는 443 포트만 엽니다.</dd></div>
+      <div><dt>강의실 PC</dt><dd>윈도우 10 또는 11이 필요합니다. 자바처럼 필요한 실행 환경은 설치 파일에 들어 있습니다.</dd></div>
+      <div><dt>강의실별 IP 범위</dt><dd>PC가 접속한 IP를 보고 강의실을 정합니다. 강의실마다 쓰는 IP 범위를 미리 정리해 주세요.</dd></div>
+      <div><dt>원격으로 켜려면</dt><dd>PC의 BIOS와 랜카드에서 Wake-on-LAN을 켜고 유선으로 연결합니다.</dd></div>
+      <div><dt>있으면 쓰는 것</dt><dd>복구 프로그램 SCMATE와 Claude, Codex 같은 AI는 없어도 됩니다. 있으면 연결해서 씁니다.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>연결 구조</h2>
+    <p class="lead">강의실 PC가 서버에 먼저 접속해 상태를 알리고 할 일을 받아 갑니다. 밖에서 강의실 PC로 들어오는 포트를 열지 않습니다.</p>
+    <div class="wires">
+      <div>
+        <div class="box"><strong>담당자와 교수</strong><span>브라우저로 관리하고 감독합니다.</span></div>
+        <div class="box"><strong>학생</strong><span>휴대폰이나 강의실 PC로 문의합니다.</span></div>
+        <div class="box"><strong>Claude, Codex</strong><span>요청을 올리고 승인을 기다립니다.</span></div>
+      </div>
+      <div class="wire">HTTPS로 접속</div>
+      <div class="box hub"><strong>관제 서버</strong><span>웹 화면, 명령 전달, 권한 확인, 기록을 맡습니다. 자료는 서버 안의 PostgreSQL에 저장하고 매일 백업합니다.</span></div>
+      <div class="wire">PC가 먼저 접속</div>
+      <div>
+        <div class="box"><strong>강의실 PC</strong><span>관제 프로그램이 윈도우와 함께 켜집니다.</span></div>
+        <div class="box"><strong>PC 안의 프로그램</strong><span>복구 프로그램 SCMATE와 원격 화면 UltraVNC를 대신 조작합니다.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>설치 순서</h2>
+    <ol class="steps">
+      <li><strong>서버에 올립니다</strong><p>서버와 데이터베이스를 컨테이너로 실행하고 HTTPS 주소를 연결합니다.</p></li>
+      <li><strong>강의실을 등록합니다</strong><p>강의실 이름과 IP 범위, 교수 PC를 넣습니다. 담당자 계정을 만들고 쓸 기능을 고릅니다.</p></li>
+      <li><strong>강의실 한 곳에 설치합니다</strong><p>설치 키가 든 설정과 함께 PC에 설치하면 자동으로 등록됩니다. 원본 PC에 설치한 뒤 복제해도 됩니다.</p></li>
+      <li><strong>실제 수업 환경에서 확인합니다</strong><p>전원, 원격 화면, 복구, 프로그램 설치를 한 번씩 해 봅니다. 시험을 볼 강의실이면 모의시험도 합니다.</p></li>
+      <li><strong>나머지 강의실로 넓힙니다</strong><p>이후 업데이트는 웹에서 묶음을 나눠 배포하고, 문제가 있으면 이전 버전으로 되돌립니다.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>보안과 기록</h2>
+    <dl class="need">
+      <div><dt>통신</dt><dd>담당자 화면과 강의실 PC의 접속은 HTTPS로 암호화합니다.</dd></div>
+      <div><dt>계정과 권한</dt><dd>역할과 기능별 권한을 나누고, 로그인 성공과 실패를 남깁니다. 한 계정은 한 곳에서만 로그인됩니다.</dd></div>
+      <div><dt>PC 인증</dt><dd>PC마다 다른 토큰을 쓰고, 웹에서 하나씩 폐기할 수 있습니다.</dd></div>
+      <div><dt>파일 검증</dt><dd>PC로 보내는 파일과 스크립트는 내용이 바뀌지 않았는지 확인한 뒤 실행합니다.</dd></div>
+      <div><dt>개인정보</dt><dd>학생 이름과 전화번호는 가려서 보여 주고, 전체 번호는 권한이 있는 담당자만 봅니다.</dd></div>
+      <div><dt>작업 이력</dt><dd>누가 어떤 명령을 보냈고 AI 요청을 누가 승인했는지 남깁니다.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>이용 조건</h2>
+    <p class="lead">32일 미만으로 평가해 볼 수 있습니다. 그 뒤에도 쓰려면 계약이 필요하고, 학교와 비영리 단체도 같습니다. 소스 코드는 공개하지 않으며, 받은 프로그램을 다른 사람에게 나눠 줄 수 없습니다.</p>
+    <a class="more" href="../qna/">자주 묻는 질문 보기</a>
+  </section>
+</main>
+
+<footer class="end">
+  <h2>우리 학교 실습실에도 쓰고 싶다면</h2>
+  <p class="lead">강의실 수와 PC 대수, 지금 쓰는 복구 프로그램을 적어 보내 주세요. 평가용으로 먼저 써 본 뒤 계약할 수 있습니다.</p>
+  <div class="keys"><a class="button main" href="../qna/#ask">문의하기</a><a class="button" href="../demo/">체험판 열기</a></div>
+  <div class="small">
+    <span>화면 속 이름, 학번, 강의실은 모두 지어낸 값입니다.</span>
+    <span>© 2026 <a href="https://chunwol.github.io/">Chunwol</a></span>
+  </div>
+</footer>
+</body>
+</html>

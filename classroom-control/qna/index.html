@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Q&amp;A | 통합 강의실 관제</title>
+<meta name="description" content="도입 비용, 설치 환경, 시험 모드, AI 제어, 개인정보에 대해 자주 묻는 질문과 답변입니다. 직접 질문을 보낼 수도 있습니다.">
+<link rel="canonical" href="https://chunwol.github.io/classroom-control/qna/">
+<meta name="theme-color" content="#1d2f4f">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="Q&amp;A | 통합 강의실 관제">
+<meta property="og:description" content="도입 비용, 설치 환경, 시험 모드, AI 제어, 개인정보에 대해 자주 묻는 질문과 답변입니다. 직접 질문을 보낼 수도 있습니다.">
+<meta property="og:url" content="https://chunwol.github.io/classroom-control/qna/">
+<meta property="og:image" content="https://chunwol.github.io/classroom-control/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../style.css?v=my2uozfk">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"어떤 곳에서 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"윈도우 PC가 여러 대 있는 대학 실습실에 맞춰 만들었습니다. 지금 대학 실습실 17곳의 PC 696대에서 쓰고 있습니다. PC를 여러 명이 돌려 쓰는 학교 전산실이나 교육장에도 맞습니다."}},{"@type":"Question","name":"비용은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"정해 둔 가격표는 없습니다. 강의실 수와 PC 대수, 필요한 도움의 범위를 적어 보내 주시면 답해 드립니다."}},{"@type":"Question","name":"먼저 써 볼 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"두 가지 방법이 있습니다. 체험판은 설치 없이 브라우저에서 바로 열립니다. 실제 PC에 설치해 보는 평가는 32일 미만으로 할 수 있으니 문의해 주세요."}},{"@type":"Question","name":"소스 코드를 공개하나요?","acceptedAnswer":{"@type":"Answer","text":"공개하지 않습니다. 저장소는 비공개이고, 계약한 곳에 필요한 범위로 제공합니다."}},{"@type":"Question","name":"평가가 끝난 뒤에도 계속 쓰려면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"별도 계약이 필요합니다. 학교와 비영리 단체도 같습니다."}},{"@type":"Question","name":"운영 보고서 기능은 없나요?","acceptedAnswer":{"@type":"Answer","text":"새로 만드는 중이라 기능 안내에서 뺐습니다. 강의실 현황과 네트워크 사용량은 지금도 CSV로 내려받을 수 있습니다."}},{"@type":"Question","name":"무엇을 준비해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"Docker를 돌릴 수 있는 서버나 NAS 한 대, HTTPS 주소, 윈도우 10 또는 11 PC가 필요합니다. 자세한 내용은 도입 안내에 있습니다."}},{"@type":"Question","name":"PC마다 자바를 설치해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 필요한 실행 환경이 설치 파일에 들어 있습니다."}},{"@type":"Question","name":"학교 공유기에서 강의실 PC로 들어오는 포트를 열어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"열지 않아도 됩니다. 강의실 PC가 서버에 먼저 접속해 할 일을 받아 갑니다. 원격 화면도 서버를 거쳐 연결합니다."}},{"@type":"Question","name":"꺼진 PC는 어떻게 켜나요?","acceptedAnswer":{"@type":"Answer","text":"Wake-on-LAN을 씁니다. PC의 BIOS와 랜카드에서 이 기능이 켜져 있고 유선으로 연결돼 있어야 합니다. 같은 네트워크에 켜진 PC가 한 대도 없으면 신호를 대신 보내 줄 공유기 설정이 필요합니다."}},{"@type":"Question","name":"PC를 복제해서 설치해도 되나요?","acceptedAnswer":{"@type":"Answer","text":"됩니다. 원본 PC에 설치한 뒤 복제하고, 강의실과 이름은 등록해 둔 IP 범위로 맞춥니다. 복제 프로그램에서 쓸 PC 목록도 내려받을 수 있습니다."}},{"@type":"Question","name":"SCMATE가 없어도 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"복구 제어와 예외 폴더를 뺀 나머지 기능을 쓸 수 있습니다. 다른 복구 프로그램은 아직 제어하지 못합니다."}},{"@type":"Question","name":"맥이나 리눅스 PC도 관리할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"관리 대상은 윈도우 PC만 됩니다. 담당자와 학생이 쓰는 웹 화면은 맥이나 휴대폰에서도 열립니다."}},{"@type":"Question","name":"관제 프로그램은 어떻게 업데이트하나요?","acceptedAnswer":{"@type":"Answer","text":"웹에서 업데이트 파일을 올리고 대상 PC를 고르면 묶음별로 차례로 바뀝니다. 새 버전이 정상으로 돌아오지 않으면 이전 버전으로 되돌립니다."}},{"@type":"Question","name":"시험 중에 무엇을 막나요?","acceptedAnswer":{"@type":"Answer","text":"인터넷, USB 저장장치, AI 사이트와 프로그램, 작업 관리자와 명령 프롬프트 같은 시스템 도구를 막습니다. 시험마다 항목을 골라 켜고 끌 수 있고, 꼭 필요한 주소나 도구는 열어 둘 수 있습니다."}},{"@type":"Question","name":"학생이 입력한 내용을 모두 기록하나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 누른 키의 내용은 저장하지 않고, 입력한 횟수와 붙여넣기 분량, 창 전환, 파일 저장 같은 일만 남깁니다. 사용 기록과 화면 기록은 시험을 만들 때 끌 수 있습니다."}},{"@type":"Question","name":"학생 PC에서는 무엇을 할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"시험 때는 입실하고, 남은 시간과 공지를 보고, 감독관을 부르고, 답안을 냅니다. 평소에는 바탕화면의 문의센터 아이콘으로 고장을 알리고 답변을 확인하거나 분실물을 찾습니다. 로그인은 필요 없습니다."}},{"@type":"Question","name":"교수도 관리자 계정이 필요한가요?","acceptedAnswer":{"@type":"Answer","text":"필요 없습니다. 강의실의 교수 PC에서 감독창을 열고 감독 비밀번호를 넣으면 됩니다. 감독창으로는 그 강의실만 다룰 수 있습니다."}},{"@type":"Question","name":"시간이 끝났는데 답안을 내지 않은 학생은 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"시험을 끝낼 때 시험 폴더에 있는 답안을 자동으로 걷고, 직접 낸 답안과 구분해 표시합니다."}},{"@type":"Question","name":"AI가 마음대로 PC를 끄거나 바꾸지는 않나요?","acceptedAnswer":{"@type":"Answer","text":"바꾸는 일은 담당자가 웹에서 승인해야 실행됩니다. 승인 화면에는 대상 PC와 이유, 실제로 실행할 내용이 나옵니다. 수업 시간에는 시간표에 따라 막고, 특정 동작을 아예 금지할 수도 있습니다."}},{"@type":"Question","name":"AI에게 무엇을 시킬 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"예를 들어 “301호에서 꺼진 PC를 켜 줘”, “306호에 VS Code가 없는 PC에 설치해 줘”, “느리다고 접수된 PC의 원인을 찾아 줘”처럼 부탁합니다. 강의실, PC, 프로그램, 복구, 시험, 문의, 분실물을 웹과 같은 권한으로 다룹니다."}},{"@type":"Question","name":"어떤 AI를 연결할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"Claude와 Codex, Orca의 연결 방법을 안내합니다. MCP로 연결하며, AI 이용료는 각자 쓰는 AI 서비스의 요금을 따릅니다."}},{"@type":"Question","name":"AI를 쓰지 않아도 되나요?","acceptedAnswer":{"@type":"Answer","text":"됩니다. 연결하지 않으면 AI 기능은 아무 일도 하지 않으며, 모든 기능을 웹에서 직접 쓸 수 있습니다."}},{"@type":"Question","name":"AI가 학생 개인정보를 볼 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"이름, 학번, 연락처는 가린 채로 전달합니다."}},{"@type":"Question","name":"자료는 어디에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"학교가 준비한 서버에 저장됩니다. 만든 사람에게도 보내지 않습니다."}},{"@type":"Question","name":"평소 수업 시간에도 학생 화면을 저장하나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 담당자가 원격 화면을 열면 그 순간의 화면을 볼 뿐 저장하지 않습니다. 화면 사진은 화면 기록을 켠 시험과, 학생이 문의에 함께 보내기로 한 경우에만 남습니다."}},{"@type":"Question","name":"학생이 적은 이름과 전화번호는 누가 볼 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"목록에는 가려서 나옵니다. 전체 번호는 권한을 받은 담당자만 볼 수 있습니다."}},{"@type":"Question","name":"기록은 언제 지워지나요?","acceptedAnswer":{"@type":"Answer","text":"문의에 붙은 화면은 30일, 시험 화면은 기본 90일, AI 작업 기록은 180일이 지나면 지웁니다. 분실물의 개인정보와 사진은 처리가 끝나고 1년 뒤에 지웁니다. 문의 내용은 삭제 요청이 있을 때까지 보관합니다."}},{"@type":"Question","name":"담당자마다 다른 권한을 줄 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"계정마다 기능을 하나씩 켜고 끌 수 있습니다. 예를 들어 근로 학생에게는 분실물과 문의만 맡길 수 있습니다."}},{"@type":"Question","name":"서버가 멈추면 강의실 PC도 못 쓰나요?","acceptedAnswer":{"@type":"Answer","text":"PC는 평소처럼 쓸 수 있습니다. 켜기, 설치, 감독 같은 관제 기능만 서버가 돌아올 때까지 쓰지 못합니다."}},{"@type":"Question","name":"한 계정을 여러 명이 같이 써도 되나요?","acceptedAnswer":{"@type":"Answer","text":"한 계정은 한 곳에서만 로그인됩니다. 담당자마다 계정을 만들어 주세요. 그래야 누가 한 일인지도 기록에 남습니다."}},{"@type":"Question","name":"휴대폰으로도 관리할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"관리 화면은 휴대폰 크기에도 맞춰집니다. 다만 표와 좌석표가 많아 PC에서 쓰는 편이 좋습니다. 학생 화면은 휴대폰에 맞춰 만들었습니다."}},{"@type":"Question","name":"PC가 꺼져 있을 때 보낸 설치는 사라지나요?","acceptedAnswer":{"@type":"Answer","text":"설치 작업에서 기다릴 기간을 고르면 그 안에 PC가 켜질 때 이어서 처리합니다. 고르지 않으면 꺼진 PC는 건너뜁니다."}},{"@type":"Question","name":"체험판에서 한 일이 실제 PC에 영향을 주나요?","acceptedAnswer":{"@type":"Answer","text":"주지 않습니다. 체험판은 브라우저 안에서만 돌아가며 어떤 서버에도 연결하지 않습니다. 새로고침하면 처음 상태로 돌아갑니다."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 가기</a>
+<header class="top"><a class="name" href="../">통합 강의실 관제</a><nav aria-label="홈페이지 메뉴"><a href="../features/">기능</a><a href="../install/">도입 안내</a><a href="../qna/" aria-current="page">Q&amp;A</a><a class="try" href="../demo/">체험판</a></nav></header>
+<div class="band">
+  <h1>Q&amp;A</h1>
+  <p class="lead">자주 묻는 질문을 먼저 찾아보고, 없으면 직접 물어봐 주세요.</p>
+  <div class="find"><label for="find">질문 찾기</label><input id="find" type="search" placeholder="예: 비용, 공유기, 개인정보" autocomplete="off"><a class="button" href="#ask">질문 보내기</a></div>
+</div>
+<main id="main">
+  <section class="qa">
+<section><h2>도입과 비용</h2><details id="어떤-곳에서-쓸-수-있나요"><summary>어떤 곳에서 쓸 수 있나요?</summary><div class="answer">윈도우 PC가 여러 대 있는 대학 실습실에 맞춰 만들었습니다. 지금 대학 실습실 17곳의 PC 696대에서 쓰고 있습니다. PC를 여러 명이 돌려 쓰는 학교 전산실이나 교육장에도 맞습니다.</div></details>
+<details id="비용은-얼마인가요"><summary>비용은 얼마인가요?</summary><div class="answer">정해 둔 가격표는 없습니다. 강의실 수와 PC 대수, 필요한 도움의 범위를 적어 보내 주시면 답해 드립니다.</div></details>
+<details id="먼저-써-볼-수-있나요"><summary>먼저 써 볼 수 있나요?</summary><div class="answer">두 가지 방법이 있습니다. <a href="../demo/">체험판</a>은 설치 없이 브라우저에서 바로 열립니다. 실제 PC에 설치해 보는 평가는 32일 미만으로 할 수 있으니 문의해 주세요.</div></details>
+<details id="소스-코드를-공개하나요"><summary>소스 코드를 공개하나요?</summary><div class="answer">공개하지 않습니다. 저장소는 비공개이고, 계약한 곳에 필요한 범위로 제공합니다.</div></details>
+<details id="평가가-끝난-뒤에도-계속-쓰려면-어떻게-하나요"><summary>평가가 끝난 뒤에도 계속 쓰려면 어떻게 하나요?</summary><div class="answer">별도 계약이 필요합니다. 학교와 비영리 단체도 같습니다.</div></details>
+<details id="운영-보고서-기능은-없나요"><summary>운영 보고서 기능은 없나요?</summary><div class="answer">새로 만드는 중이라 기능 안내에서 뺐습니다. 강의실 현황과 네트워크 사용량은 지금도 CSV로 내려받을 수 있습니다.</div></details></section>
+<section><h2>설치와 환경</h2><details id="무엇을-준비해야-하나요"><summary>무엇을 준비해야 하나요?</summary><div class="answer">Docker를 돌릴 수 있는 서버나 NAS 한 대, HTTPS 주소, 윈도우 10 또는 11 PC가 필요합니다. 자세한 내용은 <a href="../install/">도입 안내</a>에 있습니다.</div></details>
+<details id="PC마다-자바를-설치해야-하나요"><summary>PC마다 자바를 설치해야 하나요?</summary><div class="answer">아닙니다. 필요한 실행 환경이 설치 파일에 들어 있습니다.</div></details>
+<details id="학교-공유기에서-강의실-PC로-들어오는-포트를-열어야-하나요"><summary>학교 공유기에서 강의실 PC로 들어오는 포트를 열어야 하나요?</summary><div class="answer">열지 않아도 됩니다. 강의실 PC가 서버에 먼저 접속해 할 일을 받아 갑니다. 원격 화면도 서버를 거쳐 연결합니다.</div></details>
+<details id="꺼진-PC는-어떻게-켜나요"><summary>꺼진 PC는 어떻게 켜나요?</summary><div class="answer">Wake-on-LAN을 씁니다. PC의 BIOS와 랜카드에서 이 기능이 켜져 있고 유선으로 연결돼 있어야 합니다. 같은 네트워크에 켜진 PC가 한 대도 없으면 신호를 대신 보내 줄 공유기 설정이 필요합니다.</div></details>
+<details id="PC를-복제해서-설치해도-되나요"><summary>PC를 복제해서 설치해도 되나요?</summary><div class="answer">됩니다. 원본 PC에 설치한 뒤 복제하고, 강의실과 이름은 등록해 둔 IP 범위로 맞춥니다. 복제 프로그램에서 쓸 PC 목록도 내려받을 수 있습니다.</div></details>
+<details id="SCMATE가-없어도-쓸-수-있나요"><summary>SCMATE가 없어도 쓸 수 있나요?</summary><div class="answer">복구 제어와 예외 폴더를 뺀 나머지 기능을 쓸 수 있습니다. 다른 복구 프로그램은 아직 제어하지 못합니다.</div></details>
+<details id="맥이나-리눅스-PC도-관리할-수-있나요"><summary>맥이나 리눅스 PC도 관리할 수 있나요?</summary><div class="answer">관리 대상은 윈도우 PC만 됩니다. 담당자와 학생이 쓰는 웹 화면은 맥이나 휴대폰에서도 열립니다.</div></details>
+<details id="관제-프로그램은-어떻게-업데이트하나요"><summary>관제 프로그램은 어떻게 업데이트하나요?</summary><div class="answer">웹에서 업데이트 파일을 올리고 대상 PC를 고르면 묶음별로 차례로 바뀝니다. 새 버전이 정상으로 돌아오지 않으면 이전 버전으로 되돌립니다.</div></details></section>
+<section><h2>시험</h2><details id="시험-중에-무엇을-막나요"><summary>시험 중에 무엇을 막나요?</summary><div class="answer">인터넷, USB 저장장치, AI 사이트와 프로그램, 작업 관리자와 명령 프롬프트 같은 시스템 도구를 막습니다. 시험마다 항목을 골라 켜고 끌 수 있고, 꼭 필요한 주소나 도구는 열어 둘 수 있습니다.</div></details>
+<details id="학생이-입력한-내용을-모두-기록하나요"><summary>학생이 입력한 내용을 모두 기록하나요?</summary><div class="answer">아닙니다. 누른 키의 내용은 저장하지 않고, 입력한 횟수와 붙여넣기 분량, 창 전환, 파일 저장 같은 일만 남깁니다. 사용 기록과 화면 기록은 시험을 만들 때 끌 수 있습니다.</div></details>
+<details id="학생-PC에서는-무엇을-할-수-있나요"><summary>학생 PC에서는 무엇을 할 수 있나요?</summary><div class="answer">시험 때는 입실하고, 남은 시간과 공지를 보고, 감독관을 부르고, 답안을 냅니다. 평소에는 바탕화면의 문의센터 아이콘으로 고장을 알리고 답변을 확인하거나 분실물을 찾습니다. 로그인은 필요 없습니다.</div></details>
+<details id="교수도-관리자-계정이-필요한가요"><summary>교수도 관리자 계정이 필요한가요?</summary><div class="answer">필요 없습니다. 강의실의 교수 PC에서 감독창을 열고 감독 비밀번호를 넣으면 됩니다. 감독창으로는 그 강의실만 다룰 수 있습니다.</div></details>
+<details id="시간이-끝났는데-답안을-내지-않은-학생은-어떻게-되나요"><summary>시간이 끝났는데 답안을 내지 않은 학생은 어떻게 되나요?</summary><div class="answer">시험을 끝낼 때 시험 폴더에 있는 답안을 자동으로 걷고, 직접 낸 답안과 구분해 표시합니다.</div></details></section>
+<section><h2>AI 제어</h2><details id="AI가-마음대로-PC를-끄거나-바꾸지는-않나요"><summary>AI가 마음대로 PC를 끄거나 바꾸지는 않나요?</summary><div class="answer">바꾸는 일은 담당자가 웹에서 승인해야 실행됩니다. 승인 화면에는 대상 PC와 이유, 실제로 실행할 내용이 나옵니다. 수업 시간에는 시간표에 따라 막고, 특정 동작을 아예 금지할 수도 있습니다.</div></details>
+<details id="AI에게-무엇을-시킬-수-있나요"><summary>AI에게 무엇을 시킬 수 있나요?</summary><div class="answer">예를 들어 “301호에서 꺼진 PC를 켜 줘”, “306호에 VS Code가 없는 PC에 설치해 줘”, “느리다고 접수된 PC의 원인을 찾아 줘”처럼 부탁합니다. 강의실, PC, 프로그램, 복구, 시험, 문의, 분실물을 웹과 같은 권한으로 다룹니다.</div></details>
+<details id="어떤-AI를-연결할-수-있나요"><summary>어떤 AI를 연결할 수 있나요?</summary><div class="answer">Claude와 Codex, Orca의 연결 방법을 안내합니다. MCP로 연결하며, AI 이용료는 각자 쓰는 AI 서비스의 요금을 따릅니다.</div></details>
+<details id="AI를-쓰지-않아도-되나요"><summary>AI를 쓰지 않아도 되나요?</summary><div class="answer">됩니다. 연결하지 않으면 AI 기능은 아무 일도 하지 않으며, 모든 기능을 웹에서 직접 쓸 수 있습니다.</div></details>
+<details id="AI가-학생-개인정보를-볼-수-있나요"><summary>AI가 학생 개인정보를 볼 수 있나요?</summary><div class="answer">이름, 학번, 연락처는 가린 채로 전달합니다.</div></details></section>
+<section><h2>보안과 개인정보</h2><details id="자료는-어디에-저장되나요"><summary>자료는 어디에 저장되나요?</summary><div class="answer">학교가 준비한 서버에 저장됩니다. 만든 사람에게도 보내지 않습니다.</div></details>
+<details id="평소-수업-시간에도-학생-화면을-저장하나요"><summary>평소 수업 시간에도 학생 화면을 저장하나요?</summary><div class="answer">아닙니다. 담당자가 원격 화면을 열면 그 순간의 화면을 볼 뿐 저장하지 않습니다. 화면 사진은 화면 기록을 켠 시험과, 학생이 문의에 함께 보내기로 한 경우에만 남습니다.</div></details>
+<details id="학생이-적은-이름과-전화번호는-누가-볼-수-있나요"><summary>학생이 적은 이름과 전화번호는 누가 볼 수 있나요?</summary><div class="answer">목록에는 가려서 나옵니다. 전체 번호는 권한을 받은 담당자만 볼 수 있습니다.</div></details>
+<details id="기록은-언제-지워지나요"><summary>기록은 언제 지워지나요?</summary><div class="answer">문의에 붙은 화면은 30일, 시험 화면은 기본 90일, AI 작업 기록은 180일이 지나면 지웁니다. 분실물의 개인정보와 사진은 처리가 끝나고 1년 뒤에 지웁니다. 문의 내용은 삭제 요청이 있을 때까지 보관합니다.</div></details>
+<details id="담당자마다-다른-권한을-줄-수-있나요"><summary>담당자마다 다른 권한을 줄 수 있나요?</summary><div class="answer">계정마다 기능을 하나씩 켜고 끌 수 있습니다. 예를 들어 근로 학생에게는 분실물과 문의만 맡길 수 있습니다.</div></details></section>
+<section><h2>사용 중 궁금한 점</h2><details id="서버가-멈추면-강의실-PC도-못-쓰나요"><summary>서버가 멈추면 강의실 PC도 못 쓰나요?</summary><div class="answer">PC는 평소처럼 쓸 수 있습니다. 켜기, 설치, 감독 같은 관제 기능만 서버가 돌아올 때까지 쓰지 못합니다.</div></details>
+<details id="한-계정을-여러-명이-같이-써도-되나요"><summary>한 계정을 여러 명이 같이 써도 되나요?</summary><div class="answer">한 계정은 한 곳에서만 로그인됩니다. 담당자마다 계정을 만들어 주세요. 그래야 누가 한 일인지도 기록에 남습니다.</div></details>
+<details id="휴대폰으로도-관리할-수-있나요"><summary>휴대폰으로도 관리할 수 있나요?</summary><div class="answer">관리 화면은 휴대폰 크기에도 맞춰집니다. 다만 표와 좌석표가 많아 PC에서 쓰는 편이 좋습니다. 학생 화면은 휴대폰에 맞춰 만들었습니다.</div></details>
+<details id="PC가-꺼져-있을-때-보낸-설치는-사라지나요"><summary>PC가 꺼져 있을 때 보낸 설치는 사라지나요?</summary><div class="answer">설치 작업에서 기다릴 기간을 고르면 그 안에 PC가 켜질 때 이어서 처리합니다. 고르지 않으면 꺼진 PC는 건너뜁니다.</div></details>
+<details id="체험판에서-한-일이-실제-PC에-영향을-주나요"><summary>체험판에서 한 일이 실제 PC에 영향을 주나요?</summary><div class="answer">주지 않습니다. 체험판은 브라우저 안에서만 돌아가며 어떤 서버에도 연결하지 않습니다. 새로고침하면 처음 상태로 돌아갑니다.</div></details></section>
+    <p id="none" role="status" hidden>맞는 질문이 없습니다. 아래에서 직접 물어봐 주세요.</p>
+  </section>
+
+  <section>
+    <h2>공개 질문과 답변</h2>
+    <p class="lead" id="public-state" role="status">불러오는 중입니다.</p>
+    <div id="public" style="margin-top:20px"></div>
+  </section>
+
+  <section class="write">
+    <div>
+      <h2>질문 보내기</h2>
+      <p class="lead">도입을 생각하고 있다면 강의실 수와 PC 대수, 지금 쓰는 복구 프로그램을 함께 적어 주세요.</p>
+      <p class="note" style="margin-top:18px">메일로 보내면 만든 사람만 봅니다. 공개로 물으면 GitHub 계정이 필요하고, 누구나 볼 수 있습니다. 공개 질문에는 이름이나 연락처를 적지 마세요.</p>
+    </div>
+    <form id="ask" novalidate>
+      <label>종류<select name="kind"><option>도입 문의</option><option>기능 질문</option><option>설치 질문</option><option>그 밖의 질문</option></select></label>
+      <label><span>사용할 곳 <small>(선택)</small></span><input name="place" maxlength="80" autocomplete="organization" placeholder="예: 대학 실습실 5곳, PC 200대"></label>
+      <label>질문<textarea name="text" required maxlength="1500" aria-describedby="ask-error"></textarea></label>
+      <p class="error" id="ask-error" role="alert" hidden>질문을 다섯 글자 이상 적어 주세요.</p>
+      <div class="keys"><button class="main" type="submit">메일로 보내기</button><button type="button" id="ask-public">GitHub에 공개로 묻기</button><button type="button" id="ask-copy">내용 복사</button></div>
+      <p class="note" id="ask-done" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="end">
+  <h2>우리 학교 실습실에도 쓰고 싶다면</h2>
+  <p class="lead">강의실 수와 PC 대수, 지금 쓰는 복구 프로그램을 적어 보내 주세요. 평가용으로 먼저 써 본 뒤 계약할 수 있습니다.</p>
+  <div class="keys"><a class="button main" href="#ask">문의하기</a><a class="button" href="../demo/">체험판 열기</a></div>
+  <div class="small">
+    <span>화면 속 이름, 학번, 강의실은 모두 지어낸 값입니다.</span>
+    <span>© 2026 <a href="https://chunwol.github.io/">Chunwol</a></span>
+  </div>
+</footer>
+<script type="module" src="../qna.js?v=my2uozfk"></script>
+</body>
+</html>
