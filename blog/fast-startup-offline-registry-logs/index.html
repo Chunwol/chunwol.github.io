@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="ko" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>정상 종료한 Windows 디스크에서 레지스트리 수정이 되돌아갔다 | 임석현</title><meta name="description" content="꺼진 Windows 디스크의 레지스트리를 Linux에서 고쳤는데 부팅하니 옛값으로 돌아가 블루스크린이 났습니다. 빠른 시작이 남긴 레지스트리 로그와 절전 파일, 자동 복구를 부른 디스크 검사 예약을 차례로 만난 기록입니다."><meta name="author" content="임석현"><link rel="canonical" href="https://chunwol.github.io/blog/fast-startup-offline-registry-logs/"><meta name="theme-color" content="#f4f6ff"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="alternate" type="application/rss+xml" title="임석현 Chunwol" href="/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><meta property="og:type" content="article"><meta property="og:site_name" content="임석현 Chunwol"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="정상 종료한 Windows 디스크에서 레지스트리 수정이 되돌아갔다"><meta property="og:description" content="꺼진 Windows 디스크의 레지스트리를 Linux에서 고쳤는데 부팅하니 옛값으로 돌아가 블루스크린이 났습니다. 빠른 시작이 남긴 레지스트리 로그와 절전 파일, 자동 복구를 부른 디스크 검사 예약을 차례로 만난 기록입니다."><meta property="og:url" content="https://chunwol.github.io/blog/fast-startup-offline-registry-logs/"><meta property="og:image" content="https://chunwol.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-26T00:00:00.000Z"><meta property="article:modified_time" content="2026-12-26T00:00:00.000Z"><meta property="article:tag" content="Windows"><meta property="article:tag" content="NTFS"><meta property="article:tag" content="레지스트리"><meta property="article:tag" content="리눅스"><meta property="article:tag" content="Python"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"정상 종료한 Windows 디스크에서 레지스트리 수정이 되돌아갔다","description":"꺼진 Windows 디스크의 레지스트리를 Linux에서 고쳤는데 부팅하니 옛값으로 돌아가 블루스크린이 났습니다. 빠른 시작이 남긴 레지스트리 로그와 절전 파일, 자동 복구를 부른 디스크 검사 예약을 차례로 만난 기록입니다.","datePublished":"2026-12-26T00:00:00.000Z","dateModified":"2026-12-26T00:00:00.000Z","author":{"@type":"Person","name":"임석현","url":"https://chunwol.github.io/"},"mainEntityOfPage":"https://chunwol.github.io/blog/fast-startup-offline-registry-logs/","keywords":"Windows, NTFS, 레지스트리, 리눅스, Python"}</script><script>document.documentElement.classList.add('js');</script><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="/_astro/Base.B21-u0em.css"><style>.toc[data-astro-cid-7k3pnqyz]{font-size:var(--step--1);line-height:1.55}p[data-astro-cid-7k3pnqyz]{color:var(--text-3);margin-bottom:10px}ol[data-astro-cid-7k3pnqyz]{border-left:1px solid var(--line);margin:0;padding:0;list-style:none}li[data-astro-cid-7k3pnqyz]{padding:4px 0 4px 14px}li[data-astro-cid-7k3pnqyz].d3{padding-left:28px}a[data-astro-cid-7k3pnqyz]{color:var(--text-2);text-decoration:none}a[data-astro-cid-7k3pnqyz]:hover,a[data-astro-cid-7k3pnqyz].active{color:var(--amber)}.layout[data-astro-cid-zg7dkzxc]{grid-template-columns:minmax(0, var(--prose)) minmax(0, 1fr);gap:72px;padding-block:clamp(40px,7vw,80px);display:grid}.head[data-astro-cid-zg7dkzxc]{margin-bottom:48px}.back[data-astro-cid-zg7dkzxc]{font-size:var(--step--1);color:var(--text-3);text-decoration:none}.back[data-astro-cid-zg7dkzxc]:hover{color:var(--amber)}h1[data-astro-cid-zg7dkzxc]{letter-spacing:-.035em;margin-top:20px;font-size:clamp(1.875rem,4.5vw,2.625rem);line-height:1.25}.meta[data-astro-cid-zg7dkzxc]{font-size:var(--step--1);color:var(--text-3);font-variant-numeric:tabular-nums;flex-wrap:wrap;gap:16px;margin-top:18px;display:flex}.chips[data-astro-cid-zg7dkzxc]{margin-top:16px}.side[data-astro-cid-zg7dkzxc]{padding-top:150px}.sticky[data-astro-cid-zg7dkzxc]{top:calc(var(--header-h) + 32px);position:sticky}.backlinks[data-astro-cid-zg7dkzxc]{border:1px solid var(--line);border-radius:8px;margin-top:72px;padding:20px 22px}.backlinks[data-astro-cid-zg7dkzxc] h2[data-astro-cid-zg7dkzxc]{font-size:var(--step-0);color:var(--text-2);margin-bottom:10px;font-weight:500}.backlinks[data-astro-cid-zg7dkzxc] ul[data-astro-cid-zg7dkzxc]{margin:0;padding-left:1.2em}.pager[data-astro-cid-zg7dkzxc]{border-top:1px solid var(--line);grid-template-columns:1fr 1fr;gap:16px;margin-top:56px;padding-top:24px;display:grid}.pager[data-astro-cid-zg7dkzxc] a[data-astro-cid-zg7dkzxc]{flex-direction:column;gap:4px;font-weight:500;text-decoration:none;display:flex}.pager[data-astro-cid-zg7dkzxc] a[data-astro-cid-zg7dkzxc]:hover{color:var(--amber)}.pager[data-astro-cid-zg7dkzxc] span[data-astro-cid-zg7dkzxc]{font-size:var(--step--1);color:var(--text-3);font-weight:400}.pager[data-astro-cid-zg7dkzxc] .newer[data-astro-cid-zg7dkzxc]{text-align:right}@media (width<=1080px){.layout[data-astro-cid-zg7dkzxc]{grid-template-columns:minmax(0,1fr);gap:0}.side[data-astro-cid-zg7dkzxc]{display:none}}@media (width<=720px){.layout[data-astro-cid-zg7dkzxc]{padding-block:22px 44px}.head[data-astro-cid-zg7dkzxc]{margin-bottom:26px}h1[data-astro-cid-zg7dkzxc]{margin-top:12px;font-size:1.375rem;line-height:1.35}.meta[data-astro-cid-zg7dkzxc]{gap:6px 12px;margin-top:12px}.chips[data-astro-cid-zg7dkzxc]{margin-top:12px}.backlinks[data-astro-cid-zg7dkzxc]{margin-top:40px;padding:14px;font-size:.875rem}.pager[data-astro-cid-zg7dkzxc]{grid-template-columns:1fr;gap:10px;margin-top:36px}.pager[data-astro-cid-zg7dkzxc] a[data-astro-cid-zg7dkzxc]{border:1px solid var(--line);background:var(--bg-raised);border-radius:10px;padding:11px 13px;font-size:.90625rem}.pager[data-astro-cid-zg7dkzxc] .newer[data-astro-cid-zg7dkzxc]{text-align:left}}
+</style></head><body data-astro-cid-hkbrpulz><canvas class="wave-bg" data-wave data-intensity="0.45" aria-hidden="true" data-astro-cid-q2427xuc></canvas><script type="module" src="/_astro/WaveBackground.astro_astro_type_script_index_0_lang.FeYUiUtD.js"></script><a class="skip" href="#main" data-astro-cid-hkbrpulz>본문으로 건너뛰기</a><header class="site-header" data-astro-cid-nen7h5rs><div class="bar" data-astro-cid-nen7h5rs><a class="brand" href="/" data-astro-cid-nen7h5rs><span class="brand-name" data-astro-cid-nen7h5rs>임석현</span><span class="brand-handle" data-astro-cid-nen7h5rs>Chunwol</span></a><nav aria-label="주요 메뉴" data-astro-cid-nen7h5rs><ul data-astro-cid-nen7h5rs><li data-astro-cid-nen7h5rs><a href="/projects/" data-astro-cid-nen7h5rs>프로젝트</a></li><li data-astro-cid-nen7h5rs><a href="/blog/" aria-current="page" data-astro-cid-nen7h5rs>글</a></li><li data-astro-cid-nen7h5rs><a href="/#about" data-astro-cid-nen7h5rs>소개</a></li></ul><button class="search-trigger" type="button" data-open-search aria-label="검색 열기" data-astro-cid-nen7h5rs><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-nen7h5rs><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6" data-astro-cid-nen7h5rs></circle><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" data-astro-cid-nen7h5rs></path></svg><span class="search-label" data-astro-cid-nen7h5rs>검색</span><kbd class="search-kbd" data-kbd data-astro-cid-nen7h5rs>Ctrl K</kbd></button></nav></div></header><main id="main" data-astro-cid-hkbrpulz><div class="wrap layout" data-astro-cid-zg7dkzxc><article data-pagefind-body data-pagefind-filter="type:글" data-astro-cid-zg7dkzxc><header class="head" data-astro-cid-zg7dkzxc><a class="back" href="/blog/" data-pagefind-ignore data-astro-cid-zg7dkzxc>글 목록</a><h1 data-astro-cid-zg7dkzxc>정상 종료한 Windows 디스크에서 레지스트리 수정이 되돌아갔다</h1><p class="meta" data-pagefind-ignore data-astro-cid-zg7dkzxc><time datetime="2026-12-26T00:00:00.000Z" data-astro-cid-zg7dkzxc>2026.12.26</time><span data-astro-cid-zg7dkzxc>수정 2026.12.26</span><span data-astro-cid-zg7dkzxc>6분 분량</span></p><ul class="chips" data-pagefind-ignore data-astro-cid-zg7dkzxc><li data-astro-cid-zg7dkzxc><a class="chip" href="/tags/windows/" data-astro-cid-zg7dkzxc>Windows</a></li><li data-astro-cid-zg7dkzxc><a class="chip" href="/tags/ntfs/" data-astro-cid-zg7dkzxc>NTFS</a></li><li data-astro-cid-zg7dkzxc><a class="chip" href="/tags/레지스트리/" data-astro-cid-zg7dkzxc>레지스트리</a></li><li data-astro-cid-zg7dkzxc><a class="chip" href="/tags/리눅스/" data-astro-cid-zg7dkzxc>리눅스</a></li><li data-astro-cid-zg7dkzxc><a class="chip" href="/tags/python/" data-astro-cid-zg7dkzxc>Python</a></li></ul></header><div class="prose" data-astro-cid-zg7dkzxc><p>복제한 디스크에 NVMe 드라이버를 넣었고 오류는 없었습니다. 그 디스크로 처음 켠 Windows는 이 화면에서 멈췄습니다.</p>
+<p><img src="/notes-assets/post/fast-startup-offline-registry-logs/fast-startup-offline-registry-logs-01-stop.png" alt="중지 코드 INACCESSIBLE BOOT DEVICE가 표시된 Windows 블루스크린"></p>
+<p>강의실 PC에 디스크를 한꺼번에 복제하는 USB <a href="https://chunwol.github.io/labclone/">랩클론</a>을 AI 에이전트와 만들고 있습니다. 복제가 끝나면 PC마다 이름, IP, 저장 장치 드라이버가 달라야 합니다. 그래서 Windows가 켜지기 전에 Linux에서 대상 디스크의 레지스트리 파일을 직접 고칩니다. 그 수정이 부팅하면서 사라진 것입니다.</p>
+<h2 id="시험용-pc는-늘-완전히-꺼지고-있었다">시험용 PC는 늘 완전히 꺼지고 있었다</h2>
+<p>이 기능은 이미 여러 번 통과했습니다. 원본은 모두 VMware 가상 PC였습니다. 이번에는 저장 장치가 바뀌는 경우를 보려고 QEMU에서 Windows를 켰다가 전원 버튼으로 껐습니다. 그 디스크에 설정을 넣으니 이런 말이 나왔습니다.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Windows가 없는 디스크라 PC 설정(이름, IP, 정품 인증)은 넣지 않았습니다.</span></span></code></pre>
+<p>방금까지 Windows가 돌던 디스크입니다. 파티션을 손으로 열어 보니 이유가 따로 있었습니다.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Metadata kept in Windows cache, refused to mount.</span></span></code></pre>
+<p>Windows의 ’빠른 시작’은 기본으로 켜져 있습니다. 시스템 종료를 눌러도 커널은 절전 파일 <code>hiberfil.sys</code>에 저장되고, 파일 시스템에는 아직 반영하지 않은 내용이 남습니다. Linux의 NTFS 드라이버는 이런 파티션을 쓰기용으로 열지 않습니다. 제가 쓰던 VMware 가상 PC는 이 절전 상태를 지원하지 않아서 언제나 완전히 꺼졌습니다. 시험이 통과한 이유가 거기 있었습니다.</p>
+<p>파티션을 열지 못한 것과 Windows가 없는 것을 같은 문구로 알린 것도 잘못이었습니다. 두 경우를 나눴습니다.</p>
+<h2 id="파일에는-없는-값이-로그에-있었다">파일에는 없는 값이 로그에 있었다</h2>
+<p>처음에는 <code>ntfsfix</code>로 저널을 비우고 다시 열었습니다. 설정과 드라이버가 들어갔다고 나왔고, 켜 보니 블루스크린이었습니다. 맨 위 화면은 바로 앞 시험에서 같은 중지 코드로 멈췄을 때 찍은 것입니다.</p>
+<p>Windows는 쓰지 않는 저장 장치 드라이버를 부팅 목록에서 빼 두는데, 그 표시가 <code>StartOverride</code>입니다. 값이 3이면 부팅할 때 올리지 않습니다. 값의 이름은 그 Windows가 켜졌던 PC의 번호입니다. 여기서 0은 Windows를 설치한 VMware PC, 1은 QEMU PC였습니다. 우리 코드는 보이는 값을 모두 0으로 바꿉니다. 그런데 보이지 않는 값이 있었습니다.</p>
+<table>
+<thead>
+<tr>
+<th>읽은 곳</th>
+<th>NVMe 드라이버의 <code>StartOverride</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SYSTEM</code> 파일만</td>
+<td><code>"0"=3</code></td>
+</tr>
+<tr>
+<td><code>SYSTEM.LOG1</code>까지 합쳐서</td>
+<td><code>"0"=3</code>, <code>"1"=3</code></td>
+</tr>
+</tbody>
+</table>
+<p>레지스트리도 데이터베이스처럼 변경을 로그에 먼저 적습니다. 이 디스크의 <code>SYSTEM.LOG1</code>에는 275번부터 281번까지 일곱 건이 파일에 합쳐지지 않은 채 남아 있었습니다. Windows는 켜지면서 이 로그를 파일에 다시 적용합니다. 로그를 보지 않고 고친 파일은 그때 옛 내용으로 덮입니다.</p>
+<p>그래서 고치기 전에 로그를 먼저 합치기로 했습니다. 형식은 <a href="https://github.com/msuhanov/regf">공개된 명세</a>를 따랐습니다. 로그 한 건마다 Marvin32 해시가 붙어 있어서, 해시가 맞는 것만 번호 순서대로 합칩니다. 첫 실행에서는 맞는 로그가 0건이었습니다. 해시 씨앗값의 앞뒤를 바꿔 넣은 탓이었고, 고치자 Windows가 남긴 해시와 똑같은 값이 나왔습니다. 그 값 하나는 단위 테스트에 넣어 두었습니다.</p>
+<p>로그를 합친 뒤 고친 디스크는 NVMe에서 켜졌습니다.</p>
+<h2 id="정전된-디스크는-자동-복구로-넘어갔다">정전된 디스크는 자동 복구로 넘어갔다</h2>
+<p>켜져 있던 가상 PC의 전원을 끊어 만든 디스크로도 해 봤습니다. 이번에는 “자동 복구 준비 중”이 뜨더니 “디스크 오류를 복구하는 중입니다. 이 작업을 완료하는 데 1시간 이상 걸릴 수 있습니다”로 넘어갔습니다. 손대지 않은 같은 디스크는 원래 연결 방식에서 멀쩡히 켜졌습니다. 우리 쪽에서 망가뜨린 것입니다.</p>
+<p><code>ntfsfix</code>는 저널을 반영하지 않고 비웁니다. 그래서 저널에만 있던 변경을 잃은 탓이라고 봤습니다. 같은 패키지의 <code>ntfsrecover</code>는 저널에 적힌 변경을 디스크에 적용합니다. 이쪽으로 바꾸니 빠른 시작 디스크와 정전된 디스크가 모두 켜졌고, 원인을 찾은 줄 알았습니다.</p>
+<p>다음으로 빠른 시작 원본을 가상 PC 두 대에 네트워크로 보냈습니다. 원본 디스크는 64GB이고 받는 디스크는 40GB와 64GB입니다. 작은 디스크에 맞추려면 보내기 전에 파티션을 줄여야 하는데, 그 단계가 이렇게 끝났습니다.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Windows is hibernated, refused to mount.</span></span></code></pre>
+<p>저널은 반영했지만 <code>hiberfil.sys</code>가 그대로 있었습니다. 원본은 읽기만 하고 줄이기는 메모리 위의 사본에서 하므로, 그 사본에서 파일을 지운 다음 줄이도록 바꿨습니다. 보낼 양도 13.1GB에서 9.9GB로 줄었습니다.</p>
+<p>다시 보낸 두 대는 목록에 적은 이름 <code>LAB1-07</code>과 <code>LAB1-08</code>로 켜졌습니다.</p>
+<h2 id="배포한-뒤에-같은-화면을-또-봤다">배포한 뒤에 같은 화면을 또 봤다</h2>
+<p>1.1.0을 공개하고 나서 남은 경우를 하나 더 돌렸습니다. 빠른 시작 원본을 이미지로 저장했다가 30GB 디스크에 복원하는 것입니다. 검사 화면이 잠깐 지나가고 다시 시작하더니 자동 복구가 떴습니다. 공개한 버전을 바로 내리고 디스크에 남은 <code>SrtTrail.txt</code>를 읽었습니다.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>발견된 근본 원인:</span></span>
+<span class="line"><span>설치를 진행하는 동안 오류가 발생했습니다.</span></span></code></pre>
+<p>디스크 검사 기록에는 문제가 없다고 적혀 있었습니다. 걸리는 말은 ’설치’였습니다. 로그인 화면보다 먼저 설정 스크립트를 돌리려고, 복제한 Windows가 첫 부팅을 설치 중인 상태로 시작하게 해 두었기 때문입니다. 그리고 파티션 크기를 바꾸는 <code>ntfsresize</code>는 다음 부팅에 디스크를 검사하라는 표시를 남깁니다. 검사가 끝나고 PC가 다시 시작하면, Windows에는 설치하다가 중간에 꺼진 것으로 보입니다.</p>
+<p><code>ntfsfix</code>도 옵션 없이 쓰면 같은 표시를 남깁니다. 그렇다면 정전된 디스크도 저널이 아니라 이 표시 때문이었을 수 있습니다. 저널은 전처럼 <code>ntfsfix</code>로 비우고, 설정을 넣은 뒤 표시만 지워서 켜 봤습니다.</p>
+<table>
+<thead>
+<tr>
+<th>정전된 디스크를 다룬 방법</th>
+<th>검사 표시</th>
+<th>첫 부팅</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ntfsfix</code></td>
+<td>남음</td>
+<td>자동 복구</td>
+</tr>
+<tr>
+<td><code>ntfsfix</code>, 끝에 표시 지움</td>
+<td>없음</td>
+<td>켜짐</td>
+</tr>
+<tr>
+<td><code>ntfsrecover -k</code></td>
+<td>없음</td>
+<td>켜짐</td>
+</tr>
+</tbody>
+</table>
+<p>앞에서 찾았다고 생각한 원인이 틀렸습니다. <code>ntfsrecover</code>의 출력을 다시 보니 정전된 디스크에서 되살린 변경은 0건이었습니다. 빠른 시작 디스크는 3,119건입니다. 정전된 디스크가 나은 것은 저널을 살려서가 아니라 검사 표시를 남기지 않아서였습니다. 빠른 시작으로 끈 디스크는 <code>ntfsfix</code>만 썼을 때도 켜졌는데, 그때는 왜 넘어갔는지 확인하지 못했습니다.</p>
+<p>변경을 버리지 않는 쪽이 맞으니 <code>ntfsrecover</code>는 그대로 쓰고, 설정을 다 넣은 뒤 <code>ntfsfix -d</code>로 표시를 지우는 한 줄을 더했습니다.</p>
+<p>30GB 디스크 두 개를 하나는 이미지에서, 하나는 원본 디스크에서 바로 만들어 켰습니다. 둘 다 검사 화면 없이 켜지고 이름도 바뀌었습니다. 그것을 보고 1.1.0을 다시 공개했습니다. 실제 강의실 PC가 아니라 가상 PC에서 본 결과입니다.</p>
+</div><p class="visually-hidden" data-astro-cid-zg7dkzxc>태그: Windows, NTFS, 레지스트리, 리눅스, Python</p><nav class="pager" aria-label="이전, 다음 글" data-pagefind-ignore data-astro-cid-zg7dkzxc><a href="/blog/clonezilla-write-error-reported-success/" data-astro-cid-zg7dkzxc><span data-astro-cid-zg7dkzxc>이전 글</span>디스크에 쓰지 못했는데 복제 명령은 success로 끝났다</a></nav></article><aside class="side" data-astro-cid-zg7dkzxc><div class="sticky" data-astro-cid-zg7dkzxc><nav class="toc" aria-label="목차" data-astro-cid-7k3pnqyz><p data-astro-cid-7k3pnqyz>목차</p><ol data-astro-cid-7k3pnqyz><li class="d2" data-astro-cid-7k3pnqyz><a href="#시험용-pc는-늘-완전히-꺼지고-있었다" data-astro-cid-7k3pnqyz>시험용 PC는 늘 완전히 꺼지고 있었다</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#파일에는-없는-값이-로그에-있었다" data-astro-cid-7k3pnqyz>파일에는 없는 값이 로그에 있었다</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#정전된-디스크는-자동-복구로-넘어갔다" data-astro-cid-7k3pnqyz>정전된 디스크는 자동 복구로 넘어갔다</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#배포한-뒤에-같은-화면을-또-봤다" data-astro-cid-7k3pnqyz>배포한 뒤에 같은 화면을 또 봤다</a></li></ol></nav></div></aside></div></main><footer class="site-footer" data-astro-cid-jo6i4kqk><div class="wrap row" data-astro-cid-jo6i4kqk><p data-astro-cid-jo6i4kqk>© 2026 임석현</p><ul data-astro-cid-jo6i4kqk><li data-astro-cid-jo6i4kqk><a href="https://github.com/chunwol" data-astro-cid-jo6i4kqk>GitHub</a></li><li data-astro-cid-jo6i4kqk><a href="mailto:chunwol@kakao.com" data-astro-cid-jo6i4kqk>Email</a></li><li data-astro-cid-jo6i4kqk><a href="/rss.xml" data-astro-cid-jo6i4kqk>RSS</a></li></ul></div></footer><dialog id="search" class="search" aria-label="사이트 검색" data-astro-cid-e66w4awt><div class="panel" data-astro-cid-e66w4awt><div class="field" data-astro-cid-e66w4awt><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-e66w4awt><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6" data-astro-cid-e66w4awt></circle><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" data-astro-cid-e66w4awt></path></svg><input type="search" placeholder="글, 프로젝트, 기술 이름으로 찾기" autocomplete="off" spellcheck="false" aria-label="검색어" aria-controls="search-results" data-astro-cid-e66w4awt><button type="button" class="close" data-close aria-label="검색 닫기" data-astro-cid-e66w4awt><kbd data-astro-cid-e66w4awt>Esc</kbd></button></div><div class="filters" role="group" aria-label="검색 범위" data-astro-cid-e66w4awt><button type="button" data-filter="" aria-pressed="true" data-astro-cid-e66w4awt>전체</button><button type="button" data-filter="글" aria-pressed="false" data-astro-cid-e66w4awt>글</button><button type="button" data-filter="프로젝트" aria-pressed="false" data-astro-cid-e66w4awt>프로젝트</button></div><p class="status" data-status aria-live="polite" data-astro-cid-e66w4awt></p><ol id="search-results" class="results" data-results data-astro-cid-e66w4awt></ol></div></dialog><script type="module" src="/_astro/SearchDialog.astro_astro_type_script_index_0_lang.D-lZkbaG.js"></script><dialog class="lightbox" aria-label="이미지 크게 보기" data-pagefind-ignore data-astro-cid-utnzf2kr><div class="stage" data-astro-cid-utnzf2kr><img alt="" data-lb-img data-astro-cid-utnzf2kr></div><div class="bar" data-astro-cid-utnzf2kr><p class="caption" data-lb-caption data-astro-cid-utnzf2kr></p><span class="count" data-lb-count data-astro-cid-utnzf2kr></span><div class="nav" data-astro-cid-utnzf2kr><button type="button" data-lb-prev aria-label="이전 이미지" data-astro-cid-utnzf2kr><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-utnzf2kr><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-utnzf2kr></path></svg></button><button type="button" data-lb-next aria-label="다음 이미지" data-astro-cid-utnzf2kr><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-utnzf2kr><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-utnzf2kr></path></svg></button><button type="button" data-lb-close aria-label="닫기" data-astro-cid-utnzf2kr><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-utnzf2kr><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" data-astro-cid-utnzf2kr></path></svg></button></div></div></dialog><script type="module">var e=document.querySelector(`dialog.lightbox`);if(e){let t=e.querySelector(`[data-lb-img]`),n=e.querySelector(`[data-lb-caption]`),r=e.querySelector(`[data-lb-count]`),i=e.querySelector(`[data-lb-prev]`),a=e.querySelector(`[data-lb-next]`);[...document.querySelectorAll(`.prose img`)].filter(e=>!e.closest(`a`)).forEach(e=>{e.dataset.lightbox=e.currentSrc||e.src,e.dataset.caption=e.alt,e.classList.add(`zoomable`)});let o=[...document.querySelectorAll(`[data-lightbox]`)],s=0,c=e=>{s=(e+o.length)%o.length;let c=o[s];t.src=c.dataset.lightbox,t.alt=c.dataset.caption??``,n.textContent=c.dataset.caption??``,r.textContent=o.length>1?`${s+1} / ${o.length}`:``,i.hidden=a.hidden=o.length<2};o.forEach((t,n)=>{t.addEventListener(`click`,()=>{c(n),e.showModal()})}),i.addEventListener(`click`,()=>c(s-1)),a.addEventListener(`click`,()=>c(s+1)),e.querySelector(`[data-lb-close]`).addEventListener(`click`,()=>e.close()),e.addEventListener(`click`,t=>{(t.target===e||t.target.classList.contains(`stage`))&&e.close()}),e.addEventListener(`keydown`,e=>{e.key===`ArrowLeft`&&c(s-1),e.key===`ArrowRight`&&c(s+1)}),e.addEventListener(`close`,()=>{t.removeAttribute(`src`)})}</script><script>
+      (function () {
+        var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce || !('IntersectionObserver' in window)) return;
+        var targets = document.querySelectorAll('main .hero > *, main .section .wrap > *');
+        if (!targets.length) return;
+        var seen = new Map();
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          });
+        }, { threshold: 0.01, rootMargin: '0px 0px 8% 0px' });
+        targets.forEach(function (el) {
+          var parent = el.parentElement;
+          var n = seen.get(parent) || 0;
+          seen.set(parent, n + 1);
+          el.style.setProperty('--d', Math.min(n, 6) * 70 + 'ms');
+          el.classList.add('reveal');
+          io.observe(el);
+        });
+
+        var hero = document.querySelector('main .hero');
+        if (hero && matchMedia('(hover: hover)').matches) {
+          var frame = 0;
+          addEventListener('pointermove', function (e) {
+            if (frame) return;
+            frame = requestAnimationFrame(function () {
+              frame = 0;
+              hero.style.setProperty('--px', ((e.clientX / innerWidth) * 2 - 1).toFixed(3));
+              hero.style.setProperty('--py', ((e.clientY / innerHeight) * 2 - 1).toFixed(3));
+            });
+          }, { passive: true });
+        }
+      })();
+    </script><script>
+      (function () {
+        var tables = document.querySelectorAll('.prose table');
+        if (!tables.length) return;
+        var wraps = [];
+        tables.forEach(function (table) {
+          var wrap = table.closest('.table-scroll');
+          if (!wrap) {
+            wrap = document.createElement('div');
+            wrap.className = 'table-scroll';
+            table.parentNode.insertBefore(wrap, table);
+            wrap.appendChild(table);
+          }
+          var firstRow = table.querySelector('thead tr') || table.querySelector('tr');
+          var cols = firstRow ? firstRow.children.length : 0;
+          if (cols) wrap.setAttribute('data-cols', String(cols));
+          if (cols >= 4) wrap.setAttribute('data-wide', 'true');
+          wraps.push(wrap);
+        });
+        function updateScrollState() {
+          wraps.forEach(function (w) {
+            if (w.scrollWidth > w.clientWidth + 2) {
+              w.setAttribute('data-scrollable', 'true');
+            } else {
+              w.removeAttribute('data-scrollable');
+            }
+          });
+        }
+        updateScrollState();
+        addEventListener('resize', updateScrollState, { passive: true });
+      })();
+    </script><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.DYTYaYY_.js"></script></body></html><script type="module">var e=[...document.querySelectorAll(`.toc a`)];if(e.length){let t=e.map(e=>document.getElementById(decodeURIComponent(e.hash.slice(1)))).filter(e=>!!e),n=new IntersectionObserver(t=>{for(let n of t)n.isIntersecting&&e.forEach(e=>e.classList.toggle(`active`,decodeURIComponent(e.hash.slice(1))===n.target.id))},{rootMargin:`-80px 0px -70% 0px`});t.forEach(e=>n.observe(e))}</script>
