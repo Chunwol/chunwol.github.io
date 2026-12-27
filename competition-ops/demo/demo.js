@@ -193,7 +193,7 @@ function renderJudge() {
     list.append(b)
   })
   document.getElementById('j-recheck').hidden = !team.recheck
-  document.getElementById('j-team-title').textContent = `${team.name} — ${team.title}`
+  document.getElementById('j-team-title').textContent = `${team.name} · ${team.title}`
   document.getElementById('j-team-code').textContent = team.code
   document.getElementById('j-submission').innerHTML = `
     <div><dt>작품명</dt><dd>${team.title}</dd></div>

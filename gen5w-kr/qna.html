@@ -12,21 +12,22 @@
 <meta property="og:url" content="https://chunwol.github.io/gen5w-kr/qna.html">
 <meta property="og:image" content="https://chunwol.github.io/gen5w-kr/og.png">
 <link rel="canonical" href="https://chunwol.github.io/gen5w-kr/qna.html">
-<meta name="theme-color" content="#eef2ff">
+<meta name="theme-color" content="#0B0D11">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"내 차에 설치할 수 있는지 어떻게 확인하나요?","acceptedAnswer":{"@type":"Answer","text":"차량 설정 → 일반 → SW 정보/업데이트에서 소프트웨어 버전에 S5W_M이 들어가는 한국 내수용 Android Gen5W인지 확인합니다. 펌웨어는 V039.001.260902가 기준입니다. S5W_L이나 ccNC·ccIC 차량은 대상이 아닙니다."}},{"@type":"Question","name":"설치할 때 부트로더나 커널도 바뀌나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 부트로더, 커널, boot/recovery 파티션, zygote(app_process), 공식 업데이트 경로, MICOM·CAN은 건드리지 않습니다. 정해진 /system 앱·라이브러리·선언 파일, build.prop의 wrap.* 줄, qb_runtime.sh의 부팅 감시기 한 줄만 바꾸며 원본을 차 안에 보관합니다."}},{"@type":"Question","name":"네이버 지도, 카카오내비, 티맵 모두 계기판과 HUD에 나오나요?","acceptedAnswer":{"@type":"Answer","text":"네. 기준 차량(2020 코나 하이브리드, V039)에서 CarPlay 네이버 지도, 카카오내비, 티맵 길안내가 계기판과 HUD에 표시되는 것을 실차 확인했습니다. 지도만 띄워 둔 상태가 아니라 실제 길안내를 시작해야 표시됩니다."}},{"@type":"Question","name":"무선 Android Auto는 지금 되나요?","acceptedAnswer":{"@type":"Answer","text":"아직 시험 중입니다. 폰이 차에 처음 붙는 단계까지 확인했고 화면 연결은 아직 성공 기록이 없습니다. 데이터 USB 케이블을 꽂으면 순정 유선 Android Auto는 그대로 쓸 수 있습니다."}},{"@type":"Question","name":"제거하고 순정으로 되돌릴 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"NEMESIS Manager → My Packages → Gen5W KR - CarPlay HUD → Uninstall에서 제거 훅이 설정을 되돌리고 보관해 둔 순정 원본으로 복원한 뒤 재부팅합니다. 제거와 비상 복구 USB는 아직 실차에서 확인하지 않았으므로 설치 전 복구 준비를 함께 읽어 두세요."}},{"@type":"Question","name":"USB 주행 로그는 어떻게 끄나요?","acceptedAnswer":{"@type":"Answer","text":"USB 맨 바깥에 확장자 없는 빈 파일 GEN5W-LOG-OFF를 두면 주행 로그를 쓰지 않습니다. 로그에는 길 이름처럼 위치를 짐작할 수 있는 내용이 들어갈 수 있으므로 이슈에 올리기 전에 꼭 확인하세요."}}]}</script>
 </head>
 <body>
-<div class="wash" aria-hidden="true"></div>
-<canvas class="wave" data-wave data-intensity="0.45" aria-hidden="true"></canvas>
 <a class="skip" href="#main">본문으로 가기</a>
 
-<header class="top">
+<header class="top" data-scrolled="0">
   <div>
-    <a class="name" href="./"><img src="icon.svg" width="26" height="26" alt="">Gen5W KR</a>
+    <a class="name" href="./"><img src="icon.svg" width="28" height="28" alt="">Gen5W KR</a>
     <nav aria-label="홈페이지 메뉴">
       <a href="tour.html">기능</a>
       <a href="install.html">설치 가이드</a>
@@ -113,7 +114,6 @@
   <p class="lead">성공이든 실패든 <code>RESULT.txt</code>와 함께 남겨 주시면 호환성 표와 설치기를 개선하는 데 바로 반영합니다.</p>
   <div class="keys">
     <a class="button main" href="https://github.com/Chunwol/gen5w-kr/issues/new?template=result.yml" target="_blank" rel="noopener">설치 결과 제보 ↗</a>
-    <a class="button" href="install.html">설치 가이드 보기</a>
   </div>
   <div class="small">
     <nav aria-label="문서와 저장소">
@@ -128,7 +128,7 @@
     <span>현대자동차·기아·제네시스·Apple·Google과 무관한 비공식 오픈소스 프로젝트입니다.</span>
   </div>
 </footer>
-<script type="module" src="wave.js"></script>
+<script type="module" src="cockpit.js"></script>
 <script type="module" src="qna.js"></script>
 </body>
 </html>

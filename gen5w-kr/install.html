@@ -12,20 +12,21 @@
 <meta property="og:url" content="https://chunwol.github.io/gen5w-kr/install.html">
 <meta property="og:image" content="https://chunwol.github.io/gen5w-kr/og.png">
 <link rel="canonical" href="https://chunwol.github.io/gen5w-kr/install.html">
-<meta name="theme-color" content="#eef2ff">
+<meta name="theme-color" content="#0B0D11">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wash" aria-hidden="true"></div>
-<canvas class="wave" data-wave data-intensity="0.45" aria-hidden="true"></canvas>
 <a class="skip" href="#main">본문으로 가기</a>
 
-<header class="top">
+<header class="top" data-scrolled="0">
   <div>
-    <a class="name" href="./"><img src="icon.svg" width="26" height="26" alt="">Gen5W KR</a>
+    <a class="name" href="./"><img src="icon.svg" width="28" height="28" alt="">Gen5W KR</a>
     <nav aria-label="홈페이지 메뉴">
       <a href="tour.html">기능</a>
       <a href="install.html" aria-current="page">설치 가이드</a>
@@ -36,6 +37,7 @@
   </div>
 </header>
 
+<div class="doc-wrap">
 <main id="main" class="doc glass">
   <h1 id="설치-가이드">처음부터 설치 가이드</h1>
   <p>엔지니어링 모드 진입부터 NEMESIS 설치, <strong>Gen5W KR 범용판(v0.3.186 기준)</strong> 설치·업데이트·제거·복구까지의 전체 순서입니다. 차량에서 NEMESIS Manager가 이미 열린다면 <a href="#nemesis-버전-확인">5단계부터</a> 시작하면 됩니다.</p>
@@ -144,7 +146,7 @@ compat=gen5w</code></pre>
   <p>지금은 차 안 순정 파일을 그 자리에서 검사해 준비하는 <strong>범용판 하나(<code>gen5w-kr-usb.zip</code>)</strong>만 배포합니다.</p>
   <div class="keys">
     <a class="button main" href="https://github.com/Chunwol/gen5w-kr/releases/latest/download/gen5w-kr-usb.zip">gen5w-kr-usb.zip 내려받기 (v0.3.186)</a>
-    <a class="button" href="https://github.com/Chunwol/gen5w-kr/releases/latest" target="_blank" rel="noopener">GitHub 릴리스 · 체크섬 보기 ↗</a>
+    <a class="text-link" href="https://github.com/Chunwol/gen5w-kr/releases/latest" target="_blank" rel="noopener">GitHub 릴리스 · 체크섬 보기 ↗</a>
   </div>
   <ol>
     <li>위에서 <strong><code>gen5w-kr-usb.zip</code></strong>을 받습니다. (선택: 같은 릴리스의 <code>RELEASE-SHA256SUMS</code>와 아래 명령 결과를 대조합니다.)</li>
@@ -226,7 +228,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\gen5w-kr-usb.zip'</code></pre>
       <tbody>
         <tr><td>UI가 잠깐 떴다가 꺼짐</td><td>비상 복구 USB(<code>GEN5W-PORTABLE-RESCUE</code>) 또는 같은 세대 제거 훅으로 순정 복원</td></tr>
         <tr><td>로고 후 꺼짐 반복 (UI 전)</td><td>부트가드가 일정 횟수 후 자동 복구 시도 → 안 되면 <strong>공식 SW 업데이트 USB</strong> → fastboot/UART 확인</td></tr>
-        <tr><td>로고도 안 뜸</td><td>소프트웨어 복구 불가 가능성 — fastboot/UART 또는 정비 점검 필요</td></tr>
+        <tr><td>로고도 안 뜸</td><td>소프트웨어 복구 불가 가능성: fastboot/UART 또는 정비 점검 필요</td></tr>
       </tbody>
     </table>
   </div>
@@ -248,14 +250,13 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\gen5w-kr-usb.zip'</code></pre>
   </div>
   <p>설치나 시험을 마치셨다면 결과가 좋든 나쁘든 <a href="https://github.com/Chunwol/gen5w-kr/issues/new?template=result.yml" target="_blank" rel="noopener">설치 결과 공유 이슈</a>로 알려 주세요. <code>GEN5W-PORTABLE-REPORT/RESULT.txt</code>와 <code>LOG.txt</code>를 함께 올려 주시면 원인 파악과 지원 차종 확대에 큰 도움이 됩니다. <strong>VIN, 전화번호, MAC 주소, Wi-Fi 이름/비밀번호, 제조사 파일은 절대 올리지 마세요.</strong></p>
 </main>
+</div>
 
 <footer class="end">
   <h2>설치 전에 내 차종과 확인 상태도 함께 보세요</h2>
   <p class="lead">국내 현대·기아·제네시스 Gen5W 적용 차종 참고표와 ccNC 차이점을 정리해 두었습니다.</p>
   <div class="keys">
     <a class="button main" href="vehicles.html">지원 차량 확인</a>
-    <a class="button" href="tour.html">기능 24가지 보기</a>
-    <a class="button" href="qna.html">자주 묻는 질문</a>
   </div>
   <div class="small">
     <nav aria-label="문서와 저장소">
@@ -270,6 +271,6 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\gen5w-kr-usb.zip'</code></pre>
     <span>현대자동차·기아·제네시스·Apple·Google과 무관한 비공식 오픈소스 프로젝트입니다.</span>
   </div>
 </footer>
-<script type="module" src="wave.js"></script>
+<script type="module" src="cockpit.js"></script>
 </body>
 </html>

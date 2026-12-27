@@ -12,20 +12,21 @@
 <meta property="og:url" content="https://chunwol.github.io/gen5w-kr/tour.html">
 <meta property="og:image" content="https://chunwol.github.io/gen5w-kr/og.png">
 <link rel="canonical" href="https://chunwol.github.io/gen5w-kr/tour.html">
-<meta name="theme-color" content="#eef2ff">
+<meta name="theme-color" content="#0B0D11">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wash" aria-hidden="true"></div>
-<canvas class="wave" data-wave data-intensity="0.45" aria-hidden="true"></canvas>
 <a class="skip" href="#main">본문으로 가기</a>
 
-<header class="top">
+<header class="top" data-scrolled="0">
   <div>
-    <a class="name" href="./"><img src="icon.svg" width="26" height="26" alt="">Gen5W KR</a>
+    <a class="name" href="./"><img src="icon.svg" width="28" height="28" alt="">Gen5W KR</a>
     <nav aria-label="홈페이지 메뉴">
       <a href="tour.html" aria-current="page">기능</a>
       <a href="install.html">설치 가이드</a>
@@ -40,7 +41,7 @@
   <h1>기능</h1>
   <p class="lead">Gen5W KR 범용판(v0.3.186 기준)이 제공하는 기능 24가지입니다. 차 안 관리 앱 화면은 실제 앱을 캡처한 이미지이며, 누르면 크게 볼 수 있습니다. 실차 확인 여부와 미확인 항목을 기능마다 함께 적었습니다.</p>
   <div class="find" hidden><label for="find">기능 찾기</label><input id="find" type="search" placeholder="예: HUD, 지하차도, 카메라, 차선, 별 버튼, 복구" autocomplete="off"><span id="count" role="status"></span></div>
-  <ul class="plan glass">
+  <ul class="plan">
     <li><b>무선 연결</b><ul>
       <li><a href="#wireless-cp">무선 CarPlay 자동 연결</a></li>
       <li><a href="#ap-broker">순정 Wi-Fi AP 브로커와 가드</a></li>
@@ -80,7 +81,7 @@
   </ul>
 </div>
 
-<nav class="jump glass" aria-label="기능 묶음">
+<nav class="jump" aria-label="기능 묶음">
   <a href="#g-wireless">무선 연결</a>
   <a href="#g-hud">계기판 · HUD</a>
   <a href="#g-map">순정 지도 분석</a>
@@ -97,7 +98,8 @@
 
   <article class="feature" id="wireless-cp">
     <div>
-      <h3>무선 CarPlay 자동 연결 <span class="badge ok">실차 확인</span></h3>
+      <h3>무선 CarPlay 자동 연결</h3>
+      <p class="status-note ok">실차 확인</p>
       <p>차량 안의 순정 블루투스(BTCM), iAP2 서버, DiPO, 내장 5GHz Wi-Fi AP를 순서대로 이어 별도 무선 동글 없이 iPhone CarPlay를 자동으로 띄웁니다.</p>
       <ul class="points">
         <li>시동 후 iPhone이 블루투스로 붙으면 SPP(10초) → iAP2 BT 인증(component 4, 15초) → 5GHz AP(30초) → Wi-Fi 핸드오버(component 5) 순서로 진행합니다</li>
@@ -123,7 +125,8 @@
 
   <article class="feature" id="ap-broker">
     <div>
-      <h3>순정 Wi-Fi AP 브로커와 재시작 보호 가드 <span class="badge ok">실차 확인</span></h3>
+      <h3>순정 Wi-Fi AP 브로커와 재시작 보호 가드</h3>
+      <p class="status-note ok">실차 확인</p>
       <p>부팅 직후부터 AP를 상시로 켜 두지 않습니다. 프로젝션이 실제로 필요한 순간에만 브로커 한 곳에서 순정 <code>ConnectivitySSID</code>·<code>ConnectivityPSK</code> 쌍으로 AP를 켜고 끕니다.</p>
       <ul class="points">
         <li>모든 비동기 요청에 세대(generation) 번호를 붙여 후보가 바뀌면 늦게 온 요청을 버립니다</li>
@@ -142,7 +145,8 @@
 
   <article class="feature" id="wireless-aa">
     <div>
-      <h3>무선 Android Auto <span class="badge beta">시험 중</span></h3>
+      <h3>무선 Android Auto</h3>
+      <p class="status-note beta">시험 중</p>
       <p>국내 V039는 Android 폰의 무선 프로필을 등록하지 않으므로, Apple(76)이 아닌 블루투스 제조사 번호나 AA SDP를 확인해 순정 <code>HKMC_GPM</code>과 5GHz AP(mode 2) 연결을 보조합니다.</p>
       <ul class="points">
         <li>현재 기준 차량에서는 폰이 차의 AA RFCOMM 채널에 처음 붙는 단계까지 확인했고, 화면 연결은 아직 성공 기록이 없습니다</li>
@@ -168,7 +172,8 @@
 
   <article class="feature" id="usb-dongle">
     <div>
-      <h3>USB Wi-Fi 외장 동글 지원 <span class="badge wait">실차 미확인</span></h3>
+      <h3>USB Wi-Fi 외장 동글 지원</h3>
+      <p class="status-note wait">실차 미확인</p>
       <p>내장 Wi-Fi 모듈이 없는 Gen5W 기본 트림을 위해 5GHz(149번 채널)를 지원하는 USB Wi-Fi 동글 경로를 범용판 안에 함께 담았습니다.</p>
       <ul class="points">
         <li>내장 Wi-Fi가 없는 차에 동글을 꽂아 두면 순정 <code>bcmdhd.ko</code> 자리에 대리 모듈을 올려 순정 Wi-Fi 경로와 연결합니다</li>
@@ -196,7 +201,8 @@
 
   <article class="feature" id="hud-apps">
     <div>
-      <h3>네이버 지도 · 카카오내비 · 티맵 HUD 연동 <span class="badge ok">실차 확인</span></h3>
+      <h3>네이버 지도 · 카카오내비 · 티맵 HUD 연동</h3>
+      <p class="status-note ok">실차 확인</p>
       <p>CarPlay iAP2 RouteGuidance 알림(<code>0x78</code> 상태, <code>0x79</code> 회전, <code>0x7a</code> 차선)을 받아 순정 <code>NavigationCluster</code> API로 전달합니다. 자체 CAN 패킷을 만들지 않습니다.</p>
       <ul class="points">
         <li>2020 코나 하이브리드 기준 차량에서 네이버 지도, 카카오내비, 티맵 길안내의 계기판·HUD 표시를 실차 확인했습니다</li>
@@ -221,7 +227,8 @@
 
   <article class="feature" id="hud-turn">
     <div>
-      <h3>순정 회전 아이콘 · 300m 접근 막대 · 회전 목록(0xF2) <span class="badge ok">실차 확인</span></h3>
+      <h3>순정 회전 아이콘 · 300m 접근 막대 · 회전 목록(0xF2)</h3>
+      <p class="status-note ok">실차 확인</p>
       <p>V039 순정 <code>HKMC_DiPO</code>와 <code>ClusterService</code>의 아이콘 코드 표와 거리 규격을 그대로 옮겨 계기판·HUD에 이질감 없이 표시합니다.</p>
       <ul class="points">
         <li>1,000m 미만은 미터(정수), 1km 이상은 소수 첫째 자리 km로 순정 내비와 동일한 단위 형식을 보냅니다</li>
@@ -246,7 +253,8 @@
 
   <article class="feature" id="hud-lane">
     <div>
-      <h3>차선 안내 (81바이트 0xF1)와 추천 차선 <span class="badge part">일부 확인</span></h3>
+      <h3>차선 안내 (81바이트 0xF1)와 추천 차선</h3>
+      <p class="status-note part">일부 확인</p>
       <p>순정 계기판이 읽는 81바이트 <code>0xF1</code> 차선 프레임을 구성해 최대 8개 차선과 차선당 최대 3개 방향 화살표를 표시합니다.</p>
       <ul class="points">
         <li>폰이 보낸 일반 방향과 추천 방향을 합치고, 겹치는 방향은 추천 차선으로 강조합니다</li>
@@ -264,7 +272,8 @@
 
   <article class="feature" id="hud-dest">
     <div>
-      <h3>목적지 남은 거리 · 도착 예정 시각 · 목적지명 <span class="badge ok">실차 확인</span></h3>
+      <h3>목적지 남은 거리 · 도착 예정 시각 · 목적지명</h3>
+      <p class="status-note ok">실차 확인</p>
       <p>CarPlay 상태 알림의 남은 거리(<code>id 7</code>), 남은 시간(<code>id 6</code>), 목적지명(<code>id 4</code>)을 순정 <code>updateTBTSubInfo</code>와 <code>updateTPFlexibleDestinationName</code>으로 전달합니다.</p>
       <ul class="points">
         <li>남은 시간(초)을 현재 시각에 더해 24시간제 도착 예정 시각(시·분)으로 계산해 보냅니다</li>
@@ -285,7 +294,8 @@ updateTPFlexibleDestinationName()
 
   <article class="feature" id="hud-owner">
     <div>
-      <h3>순정 내비와 HUD 소유권 조정 (폰 안내 우선) <span class="badge ok">실차 확인</span></h3>
+      <h3>순정 내비와 HUD 소유권 조정 (폰 안내 우선)</h3>
+      <p class="status-note ok">실차 확인</p>
       <p>순정 내비게이션과 휴대폰 길안내가 동시에 계기판에 쓰려 할 때 화면이 깜빡이지 않도록 소유권 리스(<code>PHONE_GUIDING</code>)로 정리합니다.</p>
       <ul class="points">
         <li>기본값으로 폰 길안내가 시작되면 순정 내비 안내가 켜져 있어도 폰 안내를 우선 표시합니다</li>
@@ -312,7 +322,8 @@ updateTPFlexibleDestinationName()
 
   <article class="feature" id="haf-reader">
     <div>
-      <h3>차 안 순정 HAF v4 지도 직접 읽기 <span class="badge part">일부 확인</span></h3>
+      <h3>차 안 순정 HAF v4 지도 직접 읽기</h3>
+      <p class="status-note part">일부 확인</p>
       <p>차량 내부 저장소에 이미 설치된 순정 내비 지도(<code>VIT_KOR_LE_3D.hafp*</code>, <code>VIT_KOR_LE_TP.hafaip</code>)를 자체 순수 Java 파서(<code>HafMapReader</code>)로 읽기 전용으로 직접 분석합니다.</p>
       <ul class="points">
         <li>별도 지도 파일을 다운로드하거나 저장소에 포함하지 않고 차량 안 순정 지도를 그대로 활용합니다</li>
@@ -331,7 +342,8 @@ updateTPFlexibleDestinationName()
 
   <article class="feature" id="junction-score">
     <div>
-      <h3>교차로 채점 · 표지판 대조 · 3회전 연쇄 확인 <span class="badge part">일부 확인</span></h3>
+      <h3>교차로 채점 · 표지판 대조 · 3회전 연쇄 확인</h3>
+      <p class="status-note part">일부 확인</p>
       <p>가까운 교차로 하나만 단순 대조하면 옆길이나 인접 사거리를 잘못 잡을 수 있습니다. <code>HudMapMatcher.matchScored</code>가 갈 수 있는 모든 교차로 후보를 점수화해 90% 이상 확실할 때만 채택합니다.</p>
       <ul class="points">
         <li>거리 오차, 순정 안내 코드·각도 일치 여부, 표지판 이름(<code>과천,서울</code> 등) 일치를 함께 채점합니다</li>
@@ -355,7 +367,8 @@ updateTPFlexibleDestinationName()
 
   <article class="feature" id="angle-fix">
     <div>
-      <h3>나란히 갈라지는 길의 순정 각도 보정 <span class="badge beta">v0.3.186 신규 · 실차 전</span></h3>
+      <h3>나란히 갈라지는 길의 순정 각도 보정</h3>
+      <p class="status-note beta">v0.3.186 신규 · 실차 전</p>
       <p>계기판 갈래 그림은 22.5° 칸 단위로 그려집니다. 완만하게 갈라지는 길 두 개가 같은 칸에 겹쳐 직진 화살표로만 나오던 문제를 순정 <code>CorrectMainAngle</code> 계산으로 해결했습니다.</p>
       <ul class="points">
         <li>V039 순정 <code>libExSLNavi.so</code>의 <code>CorrectMainAngle</code> 규칙을 <code>StockTurn.correctedAngles</code>에 이식했습니다</li>
@@ -374,7 +387,8 @@ updateTPFlexibleDestinationName()
 
   <article class="feature" id="special-icons">
     <div>
-      <h3>지하차도 · 고가차도 · 요금소 · 휴게소 · 비보호 좌회전 <span class="badge part">일부 확인</span></h3>
+      <h3>지하차도 · 고가차도 · 요금소 · 휴게소 · 비보호 좌회전</h3>
+      <p class="status-note part">일부 확인</p>
       <p>단순 화살표뿐 아니라 지하차도·고가차도 진입과 옆길, 요금소, 휴게소, 비보호 좌회전까지 V039 순정 아이콘 표에 맞춰 보냅니다.</p>
       <ul class="points">
         <li>순정 HAF 지도에서 출구의 지하차도·고가차도 속성이 확인되면 진입(<code>5A</code>/<code>5B</code>, <code>57</code>/<code>58</code>)과 옆길(<code>54</code>/<code>55</code>, <code>51</code>/<code>52</code>) 아이콘과 차선 강조 마스크를 함께 보냅니다</li>
@@ -389,8 +403,8 @@ updateTPFlexibleDestinationName()
         <tbody>
           <tr><td>지하차도</td><td><code>5A</code> / <code>5B</code></td><td><code>54</code> / <code>55</code></td></tr>
           <tr><td>고가차도</td><td><code>57</code> / <code>58</code></td><td><code>51</code> / <code>52</code></td></tr>
-          <tr><td>요금소 · 휴게소</td><td><code>B2</code> / <code>B7</code></td><td>—</td></tr>
-          <tr><td>비보호 좌회전</td><td><code>4C</code></td><td>—</td></tr>
+          <tr><td>요금소 · 휴게소</td><td><code>B2</code> / <code>B7</code></td><td>-</td></tr>
+          <tr><td>비보호 좌회전</td><td><code>4C</code></td><td>-</td></tr>
         </tbody>
       </table>
     </div>
@@ -398,7 +412,8 @@ updateTPFlexibleDestinationName()
 
   <article class="feature" id="camera-zone">
     <div>
-      <h3>단속 카메라 · 구간 단속 · 어린이 보호구역 · 방지턱 <span class="badge part">일부 확인</span></h3>
+      <h3>단속 카메라 · 구간 단속 · 어린이 보호구역 · 방지턱</h3>
+      <p class="status-note part">일부 확인</p>
       <p>순정 <code>VIT_KOR_LE_TP.hafaip</code> 데이터를 읽어 고정식·구간단속·이동식 카메라와 어린이 보호구역, 과속방지턱을 계기판·HUD에 보강합니다.</p>
       <ul class="points">
         <li>순정 내비가 이미 경고를 띄우고 있을 때는 덮어쓰지 않고 순정 경고를 우선합니다</li>
@@ -421,7 +436,8 @@ updateTPFlexibleDestinationName()
 
   <article class="feature" id="tunnel-pe00">
     <div>
-      <h3>터널 진입 PE_00 연동 <span class="badge part">일부 확인</span></h3>
+      <h3>터널 진입 PE_00 연동</h3>
+      <p class="status-note part">일부 확인</p>
       <p>차 안 순정 지도(<code>ATTR_TUNNEL</code>)를 우선 확인해 터널 진입 전후에 순정 <code>PE_00</code>(<code>TunnelExist</code>) 보조 신호를 전달합니다.</p>
       <ul class="points">
         <li>지도 매칭이 확정되면 문구에 “터널”이 없어도 터널 신호를 켜고, “OO터널 방면” 같은 단순 방면명 오탐을 줄입니다</li>
@@ -444,7 +460,8 @@ updateTPFlexibleDestinationName()
 
   <article class="feature" id="dynamic-display">
     <div>
-      <h3>분할 · 전체 화면 동적 전환 (1280 ↔ 1920) <span class="badge part">실차 시험 중</span></h3>
+      <h3>분할 · 전체 화면 동적 전환 (1280 ↔ 1920)</h3>
+      <p class="status-note part">실차 시험 중</p>
       <p>10.25인치 와이드 Gen5W 화면에서 오른쪽 INFO 분할 패널을 열면 1280×720, 닫으면 1920×720 전체 화면으로 CarPlay 세션을 끊지 않고 전환하는 경로를 제공합니다.</p>
       <ul class="points">
         <li>AirPlay <code>viewAreas</code>(1920×720 / 1280×720) 협상과 네이티브 크롭, 터치 좌표 범위를 동기화합니다</li>
@@ -467,7 +484,8 @@ updateTPFlexibleDestinationName()
 
   <article class="feature" id="boot-timer">
     <div>
-      <h3>시동 주의 안내창 빠른 전환 <span class="badge ok">실차 확인</span></h3>
+      <h3>시동 주의 안내창 빠른 전환</h3>
+      <p class="status-note ok">실차 확인</p>
       <p>시동을 켤 때마다 10초 동안 기다려야 하는 순정 주의 안내 화면에서 확인 버튼이 활성화되면 순정 조건을 확인한 뒤 자동으로 넘깁니다.</p>
       <ul class="points">
         <li>차 안 앱 <b>켜기/끄기 → 시동 안내창 자동 닫기</b>로 언제든 켜고 끌 수 있습니다</li>
@@ -483,7 +501,8 @@ updateTPFlexibleDestinationName()
 
   <article class="feature" id="cp-consent">
     <div>
-      <h3>CarPlay 동의 팝업 닫기 · 자동 화면 진입 <span class="badge ok">실차 확인</span></h3>
+      <h3>CarPlay 동의 팝업 닫기 · 자동 화면 진입</h3>
+      <p class="status-note ok">실차 확인</p>
       <p>연결할 때마다 뜨는 Apple CarPlay 주의 안내 팝업을 자동으로 닫고, 연결이 완료되면 CarPlay 화면으로 바로 들어갑니다.</p>
       <ul class="points">
         <li>V039 순정 <code>AlertDialogActivity</code>(<code>INIT_POPUP</code>)의 포커스와 버튼을 확인해 안전하게 닫습니다</li>
@@ -504,7 +523,8 @@ updateTPFlexibleDestinationName()
 
   <article class="feature" id="bluelink-hide">
     <div>
-      <h3>블루링크 월간 가입 안내 숨기기 <span class="badge ok">실차 확인</span></h3>
+      <h3>블루링크 월간 가입 안내 숨기기</h3>
+      <p class="status-note ok">실차 확인</p>
       <p>블루링크 미가입 차량에서 매달 반복해서 뜨는 가입 안내 팝업을 다시 띄우지 않도록 순정 안내 시각 값을 조정합니다.</p>
       <ul class="points">
         <li>설치 시 차량에 저장돼 있던 원래 블루링크 안내 값을 백업해 둡니다</li>
@@ -520,7 +540,8 @@ updateTPFlexibleDestinationName()
 
   <article class="feature" id="star-key">
     <div>
-      <h3>별(★) 버튼으로 Gen5W KR 바로 열기 <span class="badge wait">실차 확인 중</span></h3>
+      <h3>별(★) 버튼으로 Gen5W KR 바로 열기</h3>
+      <p class="status-note wait">실차 확인 중</p>
       <p>대시보드 사용자 버튼(★)을 짧게 눌러 어느 화면에서나 Gen5W KR 관리 앱을 바로 열 수 있는 ON/OFF 설정입니다.</p>
       <ul class="points">
         <li>시스템 프로세스를 후킹하지 않고 V039 순정 <code>persist.sys.key.custom</code> 프로퍼티를 그대로 사용합니다</li>
@@ -541,7 +562,8 @@ updateTPFlexibleDestinationName()
 
   <article class="feature" id="ui-info">
     <div>
-      <h3>정보 탭 — 무선 · HUD · 보호 상태 한눈에 <span class="badge ok">실차 확인</span></h3>
+      <h3>정보 탭: 무선 · HUD · 보호 상태 한눈에</h3>
+      <p class="status-note ok">실차 확인</p>
       <p>차량 안에서 Gen5W KR 앱을 열면 무선 호스트 실행 여부, CarPlay 무선 중계, 차 Wi-Fi, 유선 전용 모드, 재시작 보호, HUD 소유권 상태를 바로 확인할 수 있습니다.</p>
       <ul class="points">
         <li>한국어(기본)와 영어를 오른쪽 위 버튼으로 즉시 전환합니다</li>
@@ -558,7 +580,8 @@ updateTPFlexibleDestinationName()
 
   <article class="feature" id="ui-switches">
     <div>
-      <h3>켜기/끄기 탭 — 기능마다 독립 스위치 <span class="badge ok">실차 확인</span></h3>
+      <h3>켜기/끄기 탭: 기능마다 독립 스위치</h3>
+      <p class="status-note ok">실차 확인</p>
       <p>패키지를 지우지 않고도 무선, 안내창, 동의 팝업, 블루링크, HUD, 순정 지도 보강, 차선, 카메라 항목을 하나씩 켜고 끌 수 있습니다.</p>
       <ul class="points">
         <li>스위치를 누르면 정해진 요청 파일만 루트 서비스가 검증해 표식 파일을 바꿉니다(약 2초 내 반영)</li>
@@ -578,7 +601,8 @@ updateTPFlexibleDestinationName()
 
   <article class="feature" id="ui-log">
     <div>
-      <h3>기록 · 관리 탭 — 한국어 로그, 진단 저장, 복구와 제거 <span class="badge ok">실차 확인</span></h3>
+      <h3>기록 · 관리 탭: 한국어 로그, 진단 저장, 복구와 제거</h3>
+      <p class="status-note ok">실차 확인</p>
       <p>최근 동작 기록을 <code>전체 / 오류 / 무선 / 설치</code>와 출처별로 걸러 보고, 관리 탭에서 USB 진단 저장, 복구, 제거를 실행합니다.</p>
       <ul class="points">
         <li>원본 영어 상태 코드를 화면에서만 한국어 설명으로 함께 보여 줍니다</li>
@@ -637,8 +661,6 @@ updateTPFlexibleDestinationName()
   <p class="lead">엔지니어링 모드 진입, NEMESIS 1.16.7 설치, Gen5W KR USB 제작과 복구 준비까지 한 페이지에 순서대로 정리했습니다.</p>
   <div class="keys">
     <a class="button main" href="install.html">설치 가이드 보기</a>
-    <a class="button" href="vehicles.html">지원 차량 확인</a>
-    <a class="button" href="https://github.com/Chunwol/gen5w-kr/releases/latest/download/gen5w-kr-usb.zip">v0.3.186 USB 묶음 받기</a>
   </div>
   <div class="small">
     <nav aria-label="문서와 저장소">
@@ -654,6 +676,6 @@ updateTPFlexibleDestinationName()
   </div>
 </footer>
 <script type="module" src="features.js"></script>
-<script type="module" src="wave.js"></script>
+<script type="module" src="cockpit.js"></script>
 </body>
 </html>

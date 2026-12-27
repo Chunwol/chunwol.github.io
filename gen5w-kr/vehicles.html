@@ -12,20 +12,21 @@
 <meta property="og:url" content="https://chunwol.github.io/gen5w-kr/vehicles.html">
 <meta property="og:image" content="https://chunwol.github.io/gen5w-kr/og.png">
 <link rel="canonical" href="https://chunwol.github.io/gen5w-kr/vehicles.html">
-<meta name="theme-color" content="#eef2ff">
+<meta name="theme-color" content="#0B0D11">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wash" aria-hidden="true"></div>
-<canvas class="wave" data-wave data-intensity="0.45" aria-hidden="true"></canvas>
 <a class="skip" href="#main">본문으로 가기</a>
 
-<header class="top">
+<header class="top" data-scrolled="0">
   <div>
-    <a class="name" href="./"><img src="icon.svg" width="26" height="26" alt="">Gen5W KR</a>
+    <a class="name" href="./"><img src="icon.svg" width="28" height="28" alt="">Gen5W KR</a>
     <nav aria-label="홈페이지 메뉴">
       <a href="tour.html">기능</a>
       <a href="install.html">설치 가이드</a>
@@ -64,9 +65,9 @@
     <h2>국내 Gen5W 적용 참고 차종</h2>
     <p class="lead">공식 국내 내비게이션 업데이트 목록과 공개 자료를 대조한 Gen5W 탑재 참고표입니다(2026-10-27 확인). 같은 기간이라도 연식·트림에 따라 장치가 다를 수 있으니 반드시 차량 <b>SW 정보</b>에서 <code>S5W_M</code>을 확인하세요. HUD가 없는 사양에는 HUD 표시를 추가할 수 없습니다.</p>
 
-    <div class="car-group" style="margin-top:28px">
-      <h3>현대 (20종)</h3>
-      <div class="mat" style="margin-top:14px">
+    <div class="car-group">
+      <h3>현대 참고 차종</h3>
+      <div class="table-scroll">
         <table class="sheet car-table">
           <thead><tr><th scope="col">차종 · 세대</th><th scope="col">참고 적용 기간</th><th scope="col">내장 Wi-Fi</th><th scope="col">USB Wi-Fi 동글</th></tr></thead>
           <tbody>
@@ -95,9 +96,9 @@
       </div>
     </div>
 
-    <div class="car-group" style="margin-top:36px">
-      <h3>기아 (19종)</h3>
-      <div class="mat" style="margin-top:14px">
+    <div class="car-group">
+      <h3>기아 참고 차종</h3>
+      <div class="table-scroll">
         <table class="sheet car-table">
           <thead><tr><th scope="col">차종 · 세대</th><th scope="col">참고 적용 기간</th><th scope="col">내장 Wi-Fi</th><th scope="col">USB Wi-Fi 동글</th></tr></thead>
           <tbody>
@@ -125,9 +126,9 @@
       </div>
     </div>
 
-    <div class="car-group" style="margin-top:36px">
-      <h3>제네시스 (2종)</h3>
-      <div class="mat" style="margin-top:14px">
+    <div class="car-group">
+      <h3>제네시스 참고 차종</h3>
+      <div class="table-scroll">
         <table class="sheet car-table">
           <thead><tr><th scope="col">차종 · 세대</th><th scope="col">참고 적용 기간</th><th scope="col">내장 Wi-Fi</th><th scope="col">USB Wi-Fi 동글</th></tr></thead>
           <tbody>
@@ -143,7 +144,7 @@
   <section id="ccnc">
     <h2>Gen5W와 ccNC의 차이 (미지원 세대)</h2>
     <p class="lead"><code>S5W_L</code>(리눅스 기반), ccNC, ccIC, 고급형 6세대 등 다른 세대는 운영체제와 구조가 완전히 달라 Gen5W KR 대상이 아닙니다.</p>
-    <div class="mat" style="margin-top:24px">
+    <div class="table-scroll" style="margin-top:24px">
       <table class="sheet">
         <thead><tr><th scope="col">항목</th><th scope="col">표준형 Gen5W (대상)</th><th scope="col">ccNC (미지원 · 순정 탑재)</th></tr></thead>
         <tbody>
@@ -160,7 +161,6 @@
     <p class="lead">내장 Wi-Fi 모듈이 없는 Gen5W 트림은 <strong>5GHz(149번 채널)를 지원하는 USB Wi-Fi 동글</strong>이 필요합니다. 2.4GHz 전용 동글로는 무선 CarPlay·AA를 켤 수 없습니다. 범용판에는 RTL8821CU(<code>8821cu.ko</code>), RTL8188EU(<code>8188eu.ko</code>), AR9271(<code>ath9k_htc.ko</code>) 드라이버가 포함돼 있으며, 실제 차량에서의 동글 시험은 아직 미수행 상태입니다.</p>
     <div class="keys">
       <a class="button main" href="https://github.com/Chunwol/gen5w-kr/issues/new?template=result.yml" target="_blank" rel="noopener">내 차 설치 결과 제보하기 ↗</a>
-      <a class="button" href="install.html">설치 가이드로 이동</a>
     </div>
   </section>
 </main>
@@ -169,8 +169,7 @@
   <h2>설치 결과를 공유해 주시면 지원 차량 표에 반영합니다</h2>
   <p class="lead">성공이든 거절(<code>refused</code>)이든 차량 모델·연식·전체 SW 버전과 <code>GEN5W-PORTABLE-REPORT/RESULT.txt</code>를 남겨 주시면 차종별 호환성 확인에 큰 도움이 됩니다.</p>
   <div class="keys">
-    <a class="button main" href="https://github.com/Chunwol/gen5w-kr/issues/new?template=result.yml" target="_blank" rel="noopener">설치 결과 공유 ↗</a>
-    <a class="button" href="install.html">설치 가이드 보기</a>
+    <a class="button main" href="install.html">설치 가이드 보기</a>
   </div>
   <div class="small">
     <nav aria-label="문서와 저장소">
@@ -205,6 +204,6 @@ const update = () => {
 input.addEventListener('input', update)
 update()
 </script>
-<script type="module" src="wave.js"></script>
+<script type="module" src="cockpit.js"></script>
 </body>
 </html>

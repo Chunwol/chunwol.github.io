@@ -15,20 +15,21 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chunwol.github.io/gen5w-kr/">
-<meta name="theme-color" content="#eef2ff">
+<meta name="theme-color" content="#0B0D11">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wash" aria-hidden="true"></div>
-<canvas class="wave" data-wave data-intensity="1" aria-hidden="true"></canvas>
 <a class="skip" href="#main">본문으로 가기</a>
 
-<header class="top">
+<header class="top" data-scrolled="0">
   <div>
-    <a class="name" href="./"><img src="icon.svg" width="26" height="26" alt="">Gen5W KR</a>
+    <a class="name" href="./"><img src="icon.svg" width="28" height="28" alt="">Gen5W KR</a>
     <nav aria-label="홈페이지 메뉴">
       <a href="tour.html">기능</a>
       <a href="install.html">설치 가이드</a>
@@ -39,79 +40,149 @@
   </div>
 </header>
 
-<div class="hero">
-  <div class="intro">
-    <h1>국내 Gen5W에서<br>무선 CarPlay와 HUD를</h1>
-    <p>한국 내수용 현대·기아·제네시스 Gen5W(V039) 내비게이션의 순정 무선 경로를 켜고, 네이버 지도·카카오내비·티맵 길안내를 계기판과 HUD에 띄웁니다. 차 안 순정 지도(HAF)를 직접 읽어 갈래길·차선·단속 카메라·터널 정보까지 보완합니다.</p>
-    <div class="keys">
+<section class="hero-stage" id="hero-stage" aria-label="Gen5W KR 소개">
+  <!-- Plane 1: Far night highway horizon & windshield optical HUD projection -->
+  <div class="hero-layer z-scene" aria-hidden="true">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="900" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#0B0D11"/>
+          <stop offset="0.62" stop-color="#0F141E"/>
+          <stop offset="0.72" stop-color="#141C2B"/>
+          <stop offset="1" stop-color="#0B0D11"/>
+        </linearGradient>
+        <radialGradient id="horizon-optic" cx="800" cy="610" r="560" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#38BDF8" stop-opacity="0.16"/>
+          <stop offset="0.48" stop-color="#38BDF8" stop-opacity="0.04"/>
+          <stop offset="1" stop-color="#0B0D11" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="lane-fade" x1="800" y1="590" x2="800" y2="900" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#38BDF8" stop-opacity="0.05"/>
+          <stop offset="0.45" stop-color="#38BDF8" stop-opacity="0.32"/>
+          <stop offset="1" stop-color="#38BDF8" stop-opacity="0.08"/>
+        </linearGradient>
+      </defs>
+      <rect width="1600" height="900" fill="url(#sky-grad)"/>
+      <rect width="1600" height="900" fill="url(#horizon-optic)"/>
+
+      <!-- Distant terrain ridge & night horizon line -->
+      <path d="M0 605 L240 594 L490 602 L720 596 L800 598 L980 595 L1260 603 L1600 592 L1600 618 L0 618 Z" fill="#111724"/>
+      <line x1="0" y1="608" x2="1600" y2="608" stroke="#242C3D" stroke-width="1"/>
+
+      <!-- Highway perspective lanes converging to vanishing point -->
+      <g stroke="url(#lane-fade)" stroke-width="1.5">
+        <line x1="800" y1="608" x2="180" y2="900"/>
+        <line x1="800" y1="608" x2="540" y2="900"/>
+        <line x1="800" y1="608" x2="1060" y2="900"/>
+        <line x1="800" y1="608" x2="1420" y2="900"/>
+      </g>
+      <line x1="800" y1="616" x2="800" y2="900" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="10 18"/>
+
+      <!-- Calibrated windshield HUD optical reticle (driver sightline, subtle framing) -->
+      <g stroke="#242C3D" stroke-width="1" opacity="0.85">
+        <line x1="160" y1="140" x2="160" y2="520" stroke-dasharray="3 9"/>
+        <line x1="1440" y1="140" x2="1440" y2="520" stroke-dasharray="3 9"/>
+        <path d="M220 568 H1380" stroke-opacity="0.5"/>
+        <path d="M360 562 V574 M580 562 V574 M800 556 V580 M1020 562 V574 M1240 562 V574"/>
+      </g>
+      <g stroke="#38BDF8" stroke-opacity="0.34" stroke-width="1.25">
+        <path d="M232 232 H204 V260"/>
+        <path d="M1368 232 H1396 V260"/>
+        <path d="M232 524 H204 V496"/>
+        <path d="M1368 524 H1396 V496"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Plane 2: Z-sandwiched monumental display title & primary action -->
+  <div class="hero-copy">
+    <h1>국내 Gen5W에서 무선 CarPlay와 순정 HUD를</h1>
+    <p>현대·기아·제네시스 Gen5W의 순정 무선 경로를 켜고, 네이버·카카오·티맵 길안내와 차 안 지도를 계기판·HUD에 띄웁니다.</p>
+    <div class="hero-cta">
       <a class="button main" href="install.html">처음부터 설치 가이드</a>
-      <a class="button" href="tour.html">기능 24가지 보기</a>
     </div>
   </div>
 
-  <div class="lab glass" id="cockpit">
-    <div class="cockpit" role="region" aria-label="Gen5W KR 무선 연결과 HUD 동작 시뮬레이터">
-      <div class="cockpit-bar">
-        <span>Gen5W KR 동작 흐름 (기준 차량: 2020 코나 HEV · V039)</span>
-        <span>v0.3.186</span>
-      </div>
-      <div class="pipe" aria-label="연결 파이프라인 단계">
-        <span>1. BT 연결</span>
-        <span>2. iAP2 인증</span>
-        <span>3. 5GHz AP</span>
-        <span>4. CarPlay</span>
-        <span>5. HAF 지도 HUD</span>
-      </div>
-      <div class="dash-grid">
-        <div class="screen-box">
-          <div class="box-cap"><strong>내비게이션 화면</strong><span id="cp-res">대기 중</span></div>
-          <div class="cp-canvas" id="cp-canvas" data-wide="0">
-            <div class="cp-main">
-              <b id="cp-title">순정 홈 화면</b>
-              <small id="cp-sub">시동 후 블루투스 연결을 기다리는 상태입니다.</small>
-            </div>
-            <div class="cp-info">INFO<br>분할 패널<br>640 px</div>
-          </div>
-        </div>
-        <div class="hud-box">
-          <div class="box-cap"><strong>계기판 · HUD</strong><span>NavigationCluster</span></div>
-          <div class="hud-view">
-            <div class="hud-top">
-              <div class="hud-icon" id="hud-icon">—</div>
-              <div class="hud-meta">
-                <b id="hud-dist">순정 계기판</b>
-                <span id="hud-road">길안내 없음</span>
-              </div>
-            </div>
-            <div class="hud-tags" id="hud-tags"><i>부트가드 정상</i><i>원본 백업 보존</i></div>
-          </div>
-        </div>
-      </div>
+  <!-- Plane 3: Foreground Kona Gen5W instrument cowl & HUD combiner hood silhouette -->
+  <div class="hero-layer z-near" aria-hidden="true">
+    <svg viewBox="0 0 1600 220" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Outer dash top contour & dual-binnacle Kona cockpit cowl -->
+      <path d="M-20 220 L-20 144 C120 128 240 76 420 68 C580 61 680 76 760 112 L860 118 C1020 112 1220 96 1440 120 L1620 142 L1620 220 Z" fill="#0E121A"/>
+      <path d="M-20 144 C120 128 240 76 420 68 C580 61 680 76 760 112 L860 118 C1020 112 1220 96 1440 120 L1620 142" stroke="#242C3D" stroke-width="1.5"/>
+      <!-- Driver-side HUD combiner projection recess -->
+      <path d="M310 108 L530 108 L565 138 L275 138 Z" fill="#090C11" stroke="#242C3D" stroke-width="1.2"/>
+      <line x1="336" y1="122" x2="504" y2="122" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round"/>
+      <!-- 10.25-inch wide Gen5W center display housing upper bezel -->
+      <path d="M892 146 L1288 146 C1300 146 1308 154 1308 166 L1308 220 L872 220 L872 166 C872 154 880 146 892 146 Z" fill="#131822" stroke="#242C3D" stroke-width="1.5"/>
+      <line x1="904" y1="168" x2="1276" y2="168" stroke="#1E2738" stroke-width="1"/>
+    </svg>
+  </div>
+</section>
+
+<section class="workbench-sec" id="workbench" aria-labelledby="workbench-heading">
+  <div class="workbench-head">
+    <div>
+      <h2 id="workbench-heading">차 안 실제 화면과 계기판 동작 흐름</h2>
+      <p>모드를 전환해 2020 코나 하이브리드(V039.001.260902)에서 캡처한 관리 앱 화면과 계기판·HUD 신호 구성을 확인합니다.</p>
     </div>
-    <div class="panel">
-      <div class="keys">
-        <button class="main" type="button" data-do="connect">무선 CarPlay 연결</button>
-        <button type="button" data-do="guide" disabled>길안내 + 순정 지도</button>
-        <button type="button" data-do="wide" disabled>INFO 패널 닫기 (전체)</button>
-        <button type="button" data-do="reset" disabled>처음부터</button>
-      </div>
-      <p class="say" id="say" role="status">설명용 시뮬레이터입니다. 버튼을 눌러 무선 CarPlay 연결과 HUD 동작 흐름을 확인해 보세요.</p>
+    <div class="segmented" role="tablist" aria-label="실차 동작 화면 전환">
+      <button type="button" role="tab" aria-selected="true" data-mode="wireless">무선 연결</button>
+      <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="hud">HUD · 지도</button>
+      <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="display">화면 · 편의</button>
+      <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="diag">기록 · 복구</button>
     </div>
   </div>
 
-  <dl class="facts glass">
-    <div><dt>대상 시스템</dt><dd>국내 Gen5W (<code>S5W_M</code> · V039.001.260902)</dd></div>
-    <div><dt>실차 확인 범위</dt><dd>2020 코나 HEV · 무선 CarPlay + 3사 HUD</dd></div>
-    <div><dt>설치 전제</dt><dd>NEMESIS 1.16.7 이상 · 데이터 USB</dd></div>
-    <div><dt>최신 공개판</dt><dd>v0.3.186 · GPL-3.0-only (제조사 파일 없음)</dd></div>
-  </dl>
-</div>
+  <div class="workbench-grid">
+    <figure class="hu-frame">
+      <div class="hu-screen">
+        <img id="wb-img" src="img/01-info.jpg" width="1280" height="744" alt="Gen5W KR 정보 화면. 무선 호스트 실행 중, CarPlay 무선 중계 활성, 차 Wi-Fi, 재시작 보호 정상 상태가 표시된다">
+      </div>
+      <figcaption class="hu-caption">
+        <strong id="wb-cap-title">차 안 관리 앱: 정보 탭</strong>
+        <code id="wb-cap-meta">BTCM -> iAP2 -> 5GHz AP</code>
+      </figcaption>
+    </figure>
+
+    <div class="hud-readout" aria-live="polite">
+      <div>
+        <div class="hud-primary">
+          <div class="hud-glyph" aria-hidden="true">
+            <svg id="wb-glyph" viewBox="0 0 32 32" fill="none"></svg>
+          </div>
+          <div class="hud-primary-text">
+            <strong id="wb-headline">무선 호스트 실행 중</strong>
+            <span id="wb-sub">순정 블루투스 연결 뒤 5GHz AP로 자동 전환</span>
+          </div>
+        </div>
+
+        <dl class="hud-metrics" style="margin-top:18px">
+          <div><dt>신호 경로</dt><dd><code id="wb-path">BT -> iAP2 (comp 4) -> 5GHz AP</code></dd></div>
+          <div><dt>CarPlay 화면 폭</dt><dd id="wb-res">1920 × 720 전체 (INFO 닫힘)</dd></div>
+          <div><dt>계기판 · HUD 상태</dt><dd id="wb-bus">HUD 소유권 대기 (부트가드 정상)</dd></div>
+          <div><dt>확인 범위 (v0.3.186)</dt><dd id="wb-verify" class="accent">실차 확인 (2020 코나 HEV)</dd></div>
+        </dl>
+      </div>
+
+      <div>
+        <div class="hud-switch-row">
+          <label class="switch-label" for="wb-wide">
+            <input id="wb-wide" type="checkbox" checked>
+            <span>INFO 분할 패널 닫기 (1920 × 720)</span>
+          </label>
+          <span>S5W_M · V039</span>
+        </div>
+        <p class="hud-status-line" id="wb-say" style="margin-top:14px">별도 무선 동글 없이 차량 내부의 순정 블루투스와 5GHz AP 브로커로 iPhone CarPlay를 자동 연결합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <main id="main">
   <section id="status">
     <div class="words">
-      <h2>확인된 기능과 시험 중인 기능을<br>구분해 공개합니다</h2>
-      <p class="lead">기준 차량 한 대(2020 코나 하이브리드, V039.001.260902)에서 확인한 현재 상태입니다. 다른 차종은 아직 실차 제보가 없으며, v0.3.186에 들어간 갈림길 각도 보정은 호스트 대조 후 실차 확인 전입니다.</p>
+      <h2>확인된 기능과 시험 중인 기능을 구분해 공개합니다</h2>
+      <p class="lead">기준 차량 한 대(2020 코나 하이브리드, <code>S5W_M</code> · <code>V039.001.260902</code>, NEMESIS 1.16.7 이상, GPL-3.0-only)에서 확인한 v0.3.186 현재 상태입니다. 다른 차종은 아직 실차 제보가 없으며, v0.3.186 갈림길 각도 보정은 호스트 20,000건 대조 후 실차 확인 전입니다. <a href="https://github.com/Chunwol/gen5w-kr/issues/new?template=result.yml" target="_blank" rel="noopener">실차 결과 제보하기 ↗</a></p>
     </div>
     <table class="turns wide-first glass">
       <thead><tr><th scope="col">항목</th><th scope="col">상태와 확인 범위 (v0.3.186)</th></tr></thead>
@@ -123,68 +194,225 @@
         <tr><th scope="row">USB Wi-Fi 동글 · NEMESIS 제거</th><td><span class="badge wait">실차 미확인</span> 내장 Wi-Fi가 없는 차용 동글 경로와 NEMESIS 제거 훅, 비상 복구 USB는 에뮬레이터·호스트 검증만 마친 상태입니다.</td></tr>
       </tbody>
     </table>
-    <div class="keys"><a class="button main" href="vehicles.html">지원 차량과 펌웨어 확인</a><a class="button" href="https://github.com/Chunwol/gen5w-kr/issues/new?template=result.yml" target="_blank" rel="noopener">실차 결과 제보하기 ↗</a></div>
+    <div class="keys"><a class="button main" href="vehicles.html">지원 차량과 펌웨어 확인</a></div>
   </section>
 
   <section id="wireless-hud">
     <div class="words">
-      <h2>별도 어댑터 없이 순정 경로로 붙고,<br>폰 길안내를 계기판·HUD로 보냅니다</h2>
+      <h2>별도 어댑터 없이 순정 경로로 붙고 폰 길안내를 계기판·HUD로 보냅니다</h2>
       <p class="lead">외부 무선 동글이나 임의 CAN 송신 대신, 차량 안에 이미 있는 순정 BTCM·iAP2·Wi-Fi AP·NavigationCluster 경로를 그대로 씁니다. 차 안 관리 앱에서 연결 상태와 각 기능을 바로 켜고 끌 수 있습니다.</p>
     </div>
-    <div class="pair mat">
-      <figure><figcaption>차 안 Gen5W KR 앱 — 정보 탭</figcaption><img class="shot" src="img/01-info.jpg" width="1280" height="744" alt="Gen5W KR 정보 화면. 무선 호스트 실행 중, CarPlay 무선 중계 활성, 차 Wi-Fi, 재시작 보호 정상, HUD 소유권 상태가 표시된다" loading="lazy"></figure>
-      <figure><figcaption>켜기/끄기 탭 — 무선·안내창·CarPlay 설정</figcaption><img class="shot" src="img/02-switches-carplay.jpg" width="1280" height="744" alt="Gen5W KR 켜기/끄기 화면. 무선 CarPlay/AA, 시동 안내창 자동 닫기, CarPlay 동의 팝업 자동 닫기, 블루링크 월간 안내 숨기기 스위치가 표시된다" loading="lazy"></figure>
+
+    <!-- Research-Visuals Schematic 1: CarPlay -> iAP2 -> HAF v4 -> Native Cluster HUD Signal Path -->
+    <div class="schematic" aria-labelledby="sch-signal-title">
+      <h3 class="schematic-title" id="sch-signal-title">CarPlay · iAP2 · HAF v4 순정 계기판 HUD 신호 경로</h3>
+      <div class="schematic-scroll">
+        <svg viewBox="0 0 1040 384" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="iPhone CarPlay와 차 안 순정 HAF v4 지도가 Gen5W KR 코어 브리지를 거쳐 순정 계기판 HUD의 0xF1 차선, 0xF2 회전 목록, PE_00 터널 신호 및 1280에서 1920 동적 화면 전환으로 이어지는 신호 경로도">
+          <defs>
+            <marker id="arr-cyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M1 1.5 L8.5 5 L1 8.5" stroke="#38BDF8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M1 1.5 L8.5 5 L1 8.5" stroke="#94A3B8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+
+          <!-- Background matte keynote ground -->
+          <rect width="1040" height="384" fill="#0B0D11"/>
+
+          <!-- Stage guide hairlines -->
+          <line x1="276" y1="24" x2="276" y2="360" stroke="#242C3D" stroke-width="1" stroke-dasharray="3 6"/>
+          <line x1="600" y1="24" x2="600" y2="360" stroke="#242C3D" stroke-width="1" stroke-dasharray="3 6"/>
+
+          <!-- Column direct headers (sentence case, muted ink) -->
+          <text x="16" y="34" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" font-weight="600">입력 소스</text>
+          <text x="296" y="34" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" font-weight="600">차량 내 중계 및 매칭</text>
+          <text x="620" y="34" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" font-weight="600">순정 출력 대상</text>
+
+          <!-- Input 1: iPhone CarPlay -->
+          <rect x="16" y="60" width="240" height="122" rx="8" fill="#131822" stroke="#38BDF8" stroke-width="1.25"/>
+          <text x="32" y="90" fill="#F1F5F9" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="16" font-weight="700">iPhone CarPlay</text>
+          <text x="32" y="114" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">네이버 · 카카오내비 · 티맵</text>
+          <text x="32" y="142" fill="#38BDF8" font-family="IBM Plex Mono, monospace" font-size="14">iAP2 0x78~0x7A</text>
+          <text x="32" y="164" fill="#94A3B8" font-family="IBM Plex Mono, monospace" font-size="14">BTCM · 5GHz AP</text>
+
+          <!-- Input 2: Stock On-device HAF v4 Map -->
+          <rect x="16" y="210" width="240" height="128" rx="8" fill="#131822" stroke="#242C3D" stroke-width="1.25"/>
+          <text x="32" y="240" fill="#F1F5F9" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="16" font-weight="700">순정 지도 HAF v4</text>
+          <text x="32" y="264" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">차 안 저장소 읽기 전용 + 5Hz GPS</text>
+          <text x="32" y="294" fill="#94A3B8" font-family="IBM Plex Mono, monospace" font-size="14">VIT_KOR_LE_3D.hafp*</text>
+          <text x="32" y="316" fill="#94A3B8" font-family="IBM Plex Mono, monospace" font-size="14">VIT_KOR_LE_TP.hafaip</text>
+
+          <!-- Connectors: Inputs -> Core Bridge -->
+          <path d="M256 121 H310" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arr-cyan)"/>
+          <path d="M256 274 H310" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+
+          <!-- Center Node: Gen5W KR Core Bridge -->
+          <rect x="316" y="76" width="262" height="244" rx="8" fill="#131822" stroke="#38BDF8" stroke-width="1.5"/>
+          <text x="336" y="108" fill="#F1F5F9" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="16" font-weight="700">Gen5W KR 코어 브리지</text>
+          <text x="336" y="132" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">BTCM · 순정 AP 브로커 · HUD 리스</text>
+          <line x1="336" y1="150" x2="558" y2="150" stroke="#242C3D" stroke-width="1"/>
+
+          <text x="336" y="176" fill="#F1F5F9" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" font-weight="600">교차로 채점 및 순정 각도 보정</text>
+          <text x="336" y="198" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">3회전 연쇄 · 표지판 대조 · 22.5° 보정</text>
+
+          <!-- Fail-Closed guard callout inside center node (amber semantic) -->
+          <rect x="336" y="218" width="222" height="82" rx="6" fill="#1A2230" stroke="#F59E0B" stroke-width="1"/>
+          <text x="350" y="242" fill="#FCD34D" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" font-weight="600">90% 미만 자동 차단 (Fail-Closed)</text>
+          <text x="350" y="264" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">불확실 시 폰 안내 유지</text>
+          <text x="350" y="286" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">15초 리스 만료 시 순정 내비 복귀</text>
+
+          <!-- Connectors: Core Bridge -> Outputs -->
+          <path d="M578 144 H622" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arr-cyan)"/>
+          <path d="M578 292 H622" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arr-cyan)"/>
+
+          <!-- Output 1: Native Cluster / HUD (NavigationCluster IPC) -->
+          <rect x="628" y="58" width="396" height="176" rx="8" fill="#131822" stroke="#38BDF8" stroke-width="1.25"/>
+          <text x="648" y="88" fill="#F1F5F9" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="16" font-weight="700">순정 계기판 · HUD</text>
+          <text x="796" y="88" fill="#38BDF8" font-family="IBM Plex Mono, monospace" font-size="14">NavigationCluster IPC</text>
+          <line x1="648" y1="104" x2="1004" y2="104" stroke="#242C3D" stroke-width="1"/>
+
+          <text x="648" y="132" fill="#38BDF8" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600">0xF1</text>
+          <text x="708" y="132" fill="#F1F5F9" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">81B 차선 화살표 (최대 8차선 · 추천 강조)</text>
+
+          <text x="648" y="162" fill="#38BDF8" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600">0xF2</text>
+          <text x="708" y="162" fill="#F1F5F9" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">다음 회전 3단 목록 · 300m 10단계 막대</text>
+
+          <text x="648" y="192" fill="#38BDF8" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600">PE_00</text>
+          <text x="708" y="192" fill="#F1F5F9" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">터널 진입 · 카메라 · 지하/고가차도 아이콘</text>
+
+          <text x="648" y="218" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">자체 CAN 송신 없음 · 순정 서비스 경유</text>
+
+          <!-- Output 2: Dynamic Display 1280 -> 1920 -->
+          <rect x="628" y="252" width="396" height="88" rx="8" fill="#131822" stroke="#242C3D" stroke-width="1.25"/>
+          <text x="648" y="282" fill="#F1F5F9" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="16" font-weight="700">동적 화면 전환</text>
+          <text x="774" y="282" fill="#94A3B8" font-family="IBM Plex Mono, monospace" font-size="14">AirPlay viewAreas</text>
+          <text x="648" y="314" fill="#38BDF8" font-family="IBM Plex Mono, monospace" font-size="14">1280 × 720 (분할) &lt;-&gt; 1920 × 720 (전체)</text>
+        </svg>
+      </div>
     </div>
+
+    <div class="pair" style="margin-top:36px">
+      <figure><figcaption>차 안 Gen5W KR 앱: 정보 탭</figcaption><img class="shot" src="img/01-info.jpg" width="1280" height="744" alt="Gen5W KR 정보 화면. 무선 호스트 실행 중, CarPlay 무선 중계 활성, 차 Wi-Fi, 재시작 보호 정상, HUD 소유권 상태가 표시된다" loading="lazy"></figure>
+      <figure><figcaption>켜기/끄기 탭: 무선·안내창·CarPlay 설정</figcaption><img class="shot" src="img/02-switches-carplay.jpg" width="1280" height="744" alt="Gen5W KR 켜기/끄기 화면. 무선 CarPlay/AA, 시동 안내창 자동 닫기, CarPlay 동의 팝업 자동 닫기, 블루링크 월간 안내 숨기기 스위치가 표시된다" loading="lazy"></figure>
+    </div>
+
     <table class="turns glass">
       <thead><tr><td></td><th scope="col">휴대폰에서</th><th scope="col">차량 · 계기판에서</th></tr></thead>
       <tbody>
         <tr><th scope="row">무선 연결</th><td data-l="휴대폰에서">블루투스와 Wi-Fi를 켜 두고 한 번 페어링하면 시동 후 자동으로 붙습니다.</td><td data-l="차량 · 계기판에서">순정 블루투스 연결을 감지해 iAP2 인증 후 필요할 때만 5GHz AP를 켭니다. 유선을 꽂으면 무선을 즉시 취소합니다.</td></tr>
-        <tr><th scope="row">길안내 시작</th><td data-l="휴대폰에서">네이버 지도, 카카오내비, 티맵에서 목적지 길안내를 시작합니다.</td><td data-l="차량 · 계기판에서">iAP2 RouteGuidance 알림(0x78~0x7a)을 받아 순정 아이콘, 300m 접근 막대, 다음 회전 목록(0xF2), 도착 시각을 보냅니다.</td></tr>
-        <tr><th scope="row">순정 지도 보강</th><td data-l="휴대폰에서">폰 앱이 각도나 지하·고가·단속 카메라 정보를 생략해도 상관없습니다.</td><td data-l="차량 · 계기판에서">차 안 순정 HAF v4 지도를 직접 읽어 교차로 채점, 표지판 이름 대조, 차선 화살표(0xF1), 단속 카메라와 터널 신호를 보완합니다.</td></tr>
+        <tr><th scope="row">길안내 시작</th><td data-l="휴대폰에서">네이버 지도, 카카오내비, 티맵에서 목적지 길안내를 시작합니다.</td><td data-l="차량 · 계기판에서">iAP2 RouteGuidance 알림(<code>0x78~0x7a</code>)을 받아 순정 아이콘, 300m 접근 막대, 다음 회전 목록(<code>0xF2</code>), 도착 시각을 보냅니다.</td></tr>
+        <tr><th scope="row">순정 지도 보강</th><td data-l="휴대폰에서">폰 앱이 각도나 지하·고가·단속 카메라 정보를 생략해도 상관없습니다.</td><td data-l="차량 · 계기판에서">차 안 순정 HAF v4 지도를 직접 읽어 교차로 채점, 표지판 이름 대조, 차선 화살표(<code>0xF1</code>), 단속 카메라와 터널 신호를 보완합니다.</td></tr>
         <tr><th scope="row">안전과 제어</th><td data-l="휴대폰에서">유선 케이블을 꽂으면 언제든 순정 유선 경로로 돌아갑니다.</td><td data-l="차량 · 계기판에서">차 안 앱에서 무선·HUD·지도 보강·안내창 스위치를 독립적으로 끄거나 켤 수 있고, USB 주행 로그로 원인을 확인합니다.</td></tr>
       </tbody>
     </table>
-    <div class="keys"><a class="button main" href="tour.html#g-wireless">무선 연결 기능 보기</a><a class="button" href="tour.html#g-hud">HUD 길안내 기능 보기</a></div>
+    <div class="keys"><a class="button main" href="tour.html#g-wireless">무선 · HUD 기능 자세히 보기</a></div>
   </section>
 
   <section id="map">
     <div class="talk">
       <div>
-        <h2>차 안 순정 지도(HAF v4)를<br>직접 읽어 HUD를 채웁니다</h2>
+        <h2>차 안 순정 지도(HAF v4)를 직접 읽어 HUD를 채웁니다</h2>
         <p class="lead">폰 내비 앱은 갈림길 형상, 단속 카메라, 지하·고가차도, 터널 진입을 전부 보내지 않습니다. Gen5W KR은 차 안에 이미 들어 있는 순정 HAF 지도 자료를 온디바이스에서 직접 분석해 폰 안내와 90% 이상 일치할 때만 보완합니다.</p>
         <ul class="points">
           <li>폰이 보내는 회전 세 개와 거리, 표지판 이름을 교차로마다 채점해 엉뚱한 옆 교차로를 걸러 냅니다</li>
           <li>나란히 갈라지는 길은 순정 <code>CorrectMainAngle</code> 계산을 그대로 옮겨 겹치지 않게 그립니다</li>
-          <li>순정 내비 유휴 차선(0xF1)과 HAF 개별 차선(RGFrame)으로 차선 화살표를 보강합니다</li>
+          <li>순정 내비 유휴 차선(<code>0xF1</code>)과 HAF 개별 차선(RGFrame)으로 차선 화살표를 보강합니다</li>
           <li>오래된 지도나 새 도로는 자동 차단(Fail-Closed)하고 폰 안내를 그대로 유지합니다</li>
         </ul>
         <a class="more" href="tour.html#g-map">순정 지도 분석 기능 더 보기</a>
       </div>
-      <div class="mat">
-        <figure><figcaption>HUD · 순정 지도 보강 스위치 (차 안 앱)</figcaption><img class="shot" src="img/03-switches-hud.jpg" width="1280" height="744" alt="Gen5W KR 켜기/끄기 화면의 HUD 섹션. CarPlay/AA HUD 연동, 지도 매칭 갈래길/차선 보강, 순정 내비 유휴 차선 패스스루, 순정 지도 차선 화살표 보강, 3km 밖 원거리 회전 숨기기 스위치가 표시된다" loading="lazy"></figure>
-      </div>
+      <figure>
+        <figcaption>HUD · 순정 지도 보강 스위치 (차 안 앱)</figcaption>
+        <img class="shot" src="img/03-switches-hud.jpg" width="1280" height="744" alt="Gen5W KR 켜기/끄기 화면의 HUD 섹션. CarPlay/AA HUD 연동, 지도 매칭 갈래길/차선 보강, 순정 내비 유휴 차선 패스스루, 순정 지도 차선 화살표 보강, 3km 밖 원거리 회전 숨기기 스위치가 표시된다" loading="lazy">
+      </figure>
     </div>
-    <div class="halves glass">
-      <div>
+
+    <div style="margin-top:48px; padding-top:40px; border-top:1px solid var(--line)">
+      <div class="words" style="margin-bottom:24px">
         <h3>차 안 앱에서 기록과 진단을 바로 봅니다</h3>
-        <p>무선이 왜 안 붙었는지, HAF 지도가 어떤 교차로와 카메라를 매칭했는지 <code>기록</code> 탭에서 한국어 설명과 원문으로 확인합니다. USB를 꽂아 <code>진단 저장</code>을 누르면 MAC·VIN·비밀번호를 거른 보고서가 저장됩니다.</p>
-        <a class="more" href="tour.html#g-app">차 안 관리 앱 더 보기</a>
+        <p class="lead">무선이 왜 안 붙었는지, HAF 지도가 어떤 교차로와 카메라를 매칭했는지 <code>기록</code> 탭에서 한국어 설명과 원문으로 확인합니다. USB를 꽂아 <code>진단 저장</code>을 누르면 MAC·VIN·비밀번호를 거른 보고서가 저장됩니다. <a href="tour.html#g-app">차 안 관리 앱 더 보기</a></p>
       </div>
-      <div>
-        <h3>실제 화면 — 기록 · 관리 탭</h3>
-        <div class="shots" style="margin-top:12px">
-          <figure><img class="shot" src="img/04-log.jpg" width="1280" height="744" alt="Gen5W KR 기록 탭. core, wireless, bridge 출처별 동작 로그가 한국어 상태와 함께 표시된다" loading="lazy"><figcaption>기록 탭 (출처별 필터)</figcaption></figure>
-          <figure><img class="shot" src="img/05-manage.jpg" width="1280" height="744" alt="Gen5W KR 관리 탭. 상세 디버깅, 설치 복구, 이전 상태로 복구, 전체 제거 버튼이 표시된다" loading="lazy"><figcaption>관리 탭 (복구 · 제거)</figcaption></figure>
-        </div>
+      <div class="pair">
+        <figure><figcaption>실제 화면: 기록 탭 (출처별 필터)</figcaption><img class="shot" src="img/04-log.jpg" width="1280" height="744" alt="Gen5W KR 기록 탭. core, wireless, bridge 출처별 동작 로그가 한국어 상태와 함께 표시된다" loading="lazy"></figure>
+        <figure><figcaption>실제 화면: 관리 탭 (복구 · 제거)</figcaption><img class="shot" src="img/05-manage.jpg" width="1280" height="744" alt="Gen5W KR 관리 탭. 상세 디버깅, 설치 복구, 이전 상태로 복구, 전체 제거 버튼이 표시된다" loading="lazy"></figure>
       </div>
     </div>
   </section>
 
   <section id="safety">
     <div class="words">
-      <h2>바꾸는 파일과 안 건드리는 영역을<br>분명히 나눴습니다</h2>
+      <h2>바꾸는 파일과 안 건드리는 영역을 분명히 나눴습니다</h2>
       <p class="lead">제조사 펌웨어나 바이너리를 배포하지 않습니다. 설치기가 차 안의 순정 파일을 검사해 정해진 파일만 바꾸고, 원본을 차 안에 보관해 제거 시 되돌립니다. 알아보지 못하는 파일이면 아무것도 바꾸지 않고 멈춥니다.</p>
     </div>
+
+    <!-- Research-Visuals Schematic 2: Non-invasive /system patch vs untouched stock partitions safety boundary -->
+    <div class="schematic" aria-labelledby="sch-safety-title">
+      <h3 class="schematic-title" id="sch-safety-title">/system 비침습 패치 범위와 순정 보존 파티션 안전 경계도</h3>
+      <div class="schematic-scroll">
+        <svg viewBox="0 0 1040 364" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="부트로더, 커널, boot와 recovery 파티션, zygote, MICOM과 CAN은 건드리지 않고 안전 경계선 너머의 /system 지정 파일 8종과 /data 백업 영역만 원본 보존 후 변경하는 구조도">
+          <defs>
+            <marker id="arr-restore" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M1 1.5 L8.5 5 L1 8.5" stroke="#38BDF8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+
+          <!-- Background matte keynote ground -->
+          <rect width="1040" height="364" fill="#0B0D11"/>
+
+          <!-- Left Zone: Untouched Stock Partitions -->
+          <text x="16" y="34" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" font-weight="600">순정 보존 영역 (절대 미변경)</text>
+
+          <g fill="#131822" stroke="#242C3D" stroke-width="1.25">
+            <rect x="16" y="54" width="388" height="58" rx="8"/>
+            <rect x="16" y="126" width="388" height="58" rx="8"/>
+            <rect x="16" y="198" width="388" height="58" rx="8"/>
+            <rect x="16" y="270" width="388" height="58" rx="8"/>
+          </g>
+
+          <text x="34" y="88" fill="#F1F5F9" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="15" font-weight="600">Bootloader · Kernel</text>
+          <text x="320" y="88" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">변경 없음</text>
+
+          <text x="34" y="160" fill="#F1F5F9" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600">boot / recovery</text>
+          <text x="192" y="160" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">블록 장치 직접 쓰기 금지</text>
+
+          <text x="34" y="232" fill="#F1F5F9" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600">zygote (app_process)</text>
+          <text x="320" y="232" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">순정 유지</text>
+
+          <text x="34" y="304" fill="#F1F5F9" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="15" font-weight="600">MICOM · CAN 버스 · 공식 SW 업데이트</text>
+
+          <!-- Center Amber Safety Boundary Line -->
+          <line x1="464" y1="22" x2="464" y2="342" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6 5"/>
+          <rect x="414" y="144" width="100" height="62" rx="6" fill="#0B0D11" stroke="#F59E0B" stroke-width="1.25"/>
+          <text x="464" y="170" text-anchor="middle" fill="#FCD34D" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" font-weight="700">안전 경계</text>
+          <text x="464" y="192" text-anchor="middle" fill="#94A3B8" font-family="IBM Plex Mono, monospace" font-size="14">refused</text>
+
+          <!-- Right Zone: Inspected /system Patch & /data Backup -->
+          <text x="532" y="34" fill="#38BDF8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" font-weight="600">원본 해시 검사 후 변경 및 백업 영역</text>
+
+          <!-- /system box -->
+          <rect x="532" y="54" width="492" height="162" rx="8" fill="#131822" stroke="#38BDF8" stroke-width="1.25"/>
+          <text x="552" y="84" fill="#F1F5F9" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600">/system</text>
+          <text x="630" y="84" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">지정 파일만 교체 (원본 미일치 시 중단)</text>
+          <line x1="552" y1="98" x2="1004" y2="98" stroke="#242C3D" stroke-width="1"/>
+          <text x="552" y="124" fill="#F1F5F9" font-family="IBM Plex Mono, monospace" font-size="14">Iap2ServerApp.odex · libiap2session.so</text>
+          <text x="552" y="148" fill="#F1F5F9" font-family="IBM Plex Mono, monospace" font-size="14">HKMC_DiPO / GPM / WifiSettings.odex</text>
+          <text x="552" y="172" fill="#F1F5F9" font-family="IBM Plex Mono, monospace" font-size="14">libautoreceiver_infobank.so · libCarPlayAudio.so</text>
+          <text x="552" y="196" fill="#94A3B8" font-family="IBM Plex Mono, monospace" font-size="14">permissions/*.xml · build.prop · qb_runtime.sh</text>
+
+          <!-- /data backup & restore box -->
+          <rect x="532" y="238" width="492" height="90" rx="8" fill="#131822" stroke="#242C3D" stroke-width="1.25"/>
+          <text x="552" y="268" fill="#F1F5F9" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600">/data/local/gen5w-portable</text>
+          <text x="812" y="268" fill="#38BDF8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" font-weight="600">순정 원본 보관</text>
+          <text x="552" y="294" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">부트가드 감시 · NEMESIS Uninstall 및 비상 복구 USB로 복원</text>
+          <text x="552" y="316" fill="#FCD34D" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">참고: 제거 훅 및 비상 복구 USB는 호스트 검증 (실차 미확인)</text>
+
+          <!-- Bidirectional backup / restore arrow between /system and /data -->
+          <path d="M976 216 V238" stroke="#38BDF8" stroke-width="1.6" marker-start="url(#arr-restore)" marker-end="url(#arr-restore)"/>
+        </svg>
+      </div>
+    </div>
+
     <div class="halves glass">
       <div>
         <h3>건드리지 않는 영역</h3>
@@ -196,7 +424,7 @@
         </ul>
       </div>
       <div>
-        <h3>설치기가 검사 후 바꾸는 `/system` 파일</h3>
+        <h3>설치기가 검사 후 바꾸는 <code>/system</code> 파일</h3>
         <ul class="points">
           <li><code>Iap2ServerApp.odex</code> · <code>libiap2session.so</code> (BT 시작 · 차선 수신)</li>
           <li><code>HKMC_DiPO.odex</code> · <code>HKMC_GPM.odex</code> · <code>HKMC_WifiSettings.odex</code></li>
@@ -205,7 +433,7 @@
         </ul>
       </div>
     </div>
-    <div class="keys"><a class="button main" href="tour.html#g-safe">안전장치와 복구 보기</a><a class="button" href="install.html#복구-준비">설치 전 복구 준비 체크리스트</a></div>
+    <div class="keys"><a class="button main" href="install.html#복구-준비">설치 전 복구 준비 체크리스트</a></div>
   </section>
 
   <section id="steps">
@@ -215,17 +443,17 @@
       <li><strong>대상 차량과 펌웨어 확인</strong><p>차량 <b>설정 → 일반 → SW 정보/업데이트</b>에서 <code>S5W_M</code>(Android Gen5W)과 <code>V039.001.260902</code>를 확인하고, 설치 전 복구 준비를 마칩니다.</p></li>
       <li><strong>엔지니어링 모드 진입</strong><p>FM 라디오 볼륨 2 → SW 정보/업데이트 → 업데이트 버튼 왼쪽 5회 · 오른쪽 1회 → PIN 입력으로 <code>USB Copy → Update OTA</code> 메뉴를 확인합니다.</p></li>
       <li><strong>NEMESIS 1.16.7 이상 설치</strong><p><a href="https://github.com/xwtk/hmg_nemesis" target="_blank" rel="noopener">NEMESIS 공식 저장소</a>의 <code>ota_package.tar</code>를 압축 풀지 않고 USB 맨 바깥에 넣어 설치하고, Manager가 열리는지 확인합니다.</p></li>
-      <li><strong>Gen5W KR USB 묶음 준비</strong><p><a href="https://github.com/Chunwol/gen5w-kr/releases/latest">최신 릴리스</a>의 <code>gen5w-kr-usb.zip</code>을 풀어 파일 5개를 USB 맨 바깥에 복사합니다(<code>gen5w.kr.portable.zip</code>은 풀지 않습니다).</p></li>
+      <li><strong>Gen5W KR USB 묶음 준비</strong><p><a href="https://github.com/Chunwol/gen5w-kr/releases/latest/download/gen5w-kr-usb.zip">gen5w-kr-usb.zip</a>을 받아 압축을 풀고 파일 5개를 USB 맨 바깥에 복사합니다(<code>gen5w.kr.portable.zip</code>은 풀지 않습니다).</p></li>
       <li><strong>정차 상태에서 USB 꽂고 설치</strong><p>차가 완전히 켜진 뒤 USB를 꽂고 실행 확인에서 <b>예</b>를 누릅니다. 설치가 끝나면 차가 한 번 자동 재부팅하고 USB의 <code>GEN5W-PORTABLE-REPORT/RESULT.txt</code>에 결과가 남습니다.</p></li>
       <li><strong>블루투스 연결과 HUD 확인</strong><p>iPhone을 블루투스로 연결해 무선 CarPlay가 켜지는지 보고, 네이버 지도·카카오내비·티맵에서 길안내를 시작해 계기판·HUD 표시를 확인합니다.</p></li>
     </ol>
-    <div class="keys"><a class="button main" href="install.html">단계별 설치 가이드 전체 보기</a><a class="button" href="https://github.com/Chunwol/gen5w-kr/releases/latest/download/gen5w-kr-usb.zip">gen5w-kr-usb.zip 내려받기</a></div>
+    <div class="keys"><a class="button main" href="install.html">단계별 설치 가이드 전체 보기</a></div>
   </section>
 
   <section id="all">
-    <h2>기능 24가지 전체 보기</h2>
-    <p class="lead">이름을 누르면 해당 기능의 상세 설명과 실제 화면·구조 표로 바로 이동합니다.</p>
-    <ul class="plan glass">
+    <h2>무선 연결부터 복구까지 전체 기능 살펴보기</h2>
+    <p class="lead">항목을 누르면 해당 기능의 상세 설명과 실제 화면·구조 표로 바로 이동합니다.</p>
+    <ul class="plan">
       <li><b>무선 연결</b><ul>
         <li><a href="tour.html#wireless-cp">무선 CarPlay 자동 연결</a></li>
         <li><a href="tour.html#ap-broker">순정 Wi-Fi AP 브로커와 가드</a></li>
@@ -288,11 +516,9 @@
 
 <footer class="end">
   <h2>설치 전에 가이드와 복구 준비부터 확인하세요</h2>
-  <p class="lead">차량 시스템 파일을 다루는 비공식 프로젝트입니다. 정차 상태에서 순서를 확인하며 진행하고, 설치 결과는 좋든 나쁘든 이슈로 공유해 주시면 지원 차량을 넓히는 데 큰 도움이 됩니다.</p>
+  <p class="lead">차량 시스템 파일을 다루는 비공식 프로젝트입니다. 정차 상태에서 순서를 확인하며 진행하고, 설치 결과는 좋든 나쁘든 <a href="https://github.com/Chunwol/gen5w-kr/issues/new?template=result.yml" target="_blank" rel="noopener">GitHub 이슈</a>로 공유해 주시면 지원 차량을 넓히는 데 큰 도움이 됩니다.</p>
   <div class="keys">
     <a class="button main" href="install.html">설치 가이드 열기</a>
-    <a class="button" href="tour.html">기능 24가지 보기</a>
-    <a class="button" href="https://github.com/Chunwol/gen5w-kr/issues/new?template=result.yml" target="_blank" rel="noopener">설치 결과 제보 ↗</a>
   </div>
   <div class="small">
     <nav aria-label="문서와 저장소">
@@ -309,6 +535,5 @@
   </div>
 </footer>
 <script type="module" src="cockpit.js"></script>
-<script type="module" src="wave.js"></script>
 </body>
 </html>
