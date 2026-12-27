@@ -34,24 +34,17 @@
     <div class="keys"><a class="button main" href="demo/">체험판 열기</a><a class="button" href="features/">기능 보기</a></div>
   </div>
   <div class="lab glass" id="lab">
-    <div class="room" role="img" aria-label="참가 팀 20개 팀의 서약·심사·정산 진행 보드">
-      <div class="desk">대회 진행 보드 · 참가팀 20팀</div>
-      <div class="teams" id="teams"></div>
+    <div class="stage-bar" role="tablist" aria-label="경진대회 주요 단계 미리보기">
+      <button type="button" role="tab" aria-selected="true" data-stage="apply">접수·A4 서명</button>
+      <button type="button" role="tab" aria-selected="false" data-stage="judge">심사·재확인</button>
+      <button type="button" role="tab" aria-selected="false" data-stage="award">60초 정산</button>
+      <button type="button" role="tab" aria-selected="false" data-stage="showcase">수상작 전시</button>
+      <button type="button" role="tab" aria-selected="false" data-stage="ai">AI 승인</button>
     </div>
+    <div class="stage-box" id="stage-box" aria-live="polite"></div>
     <div class="panel">
-      <div class="keys">
-        <button class="main" type="button" data-do="apply">참가 접수·서명</button>
-        <button type="button" data-do="judge" disabled>예선 심사</button>
-        <button type="button" data-do="award" disabled>상금 서류</button>
-        <button type="button" data-do="publish" disabled>전시·파기</button>
-      </div>
-      <div class="legend" aria-hidden="true">
-        <span><i data-c="on"></i>완료·통과</span>
-        <span><i data-c="busy"></i>서명·확인 대기</span>
-        <span><i data-c="exam"></i>심사·정산 진행</span>
-        <span><i data-c="fault"></i>수정 재확인</span>
-      </div>
-      <p class="say" id="say" role="status">대회 개설을 마쳤습니다. 참가 접수·서명 버튼을 눌러 흐름을 확인해 보세요.</p>
+      <p class="say" id="say" role="status">팀원 모두가 A4 서약서에 서명해야 신청 버튼이 열립니다.</p>
+      <button type="button" class="step-next" id="stage-next">다음 단계</button>
     </div>
   </div>
   <dl class="facts glass">
