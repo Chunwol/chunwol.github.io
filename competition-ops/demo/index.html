@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>체험판 | 경진대회 운영 플랫폼</title>
+<meta name="description" content="설치 없이 브라우저에서 바로 눌러 보는 경진대회 운영 플랫폼 체험판입니다. 참가자 전자서명, 심사 채점, AI 승인, 60초 정산 열람을 직접 확인해 보세요.">
+<link rel="canonical" href="https://chunwol.github.io/competition-ops/demo/">
+<meta name="theme-color" content="#eef2ff">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
+<link rel="stylesheet" href="./demo.css">
+</head>
+<body>
+<div class="wash" aria-hidden="true"></div>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="../"><img src="../icon.svg" width="24" height="24" alt=""><span>경진대회 체험판</span></a>
+    <nav aria-label="체험할 역할">
+      <button type="button" data-tab="participant" aria-current="page">참가자 (팀·서명)</button>
+      <button type="button" data-tab="judge">심사위원 (채점표)</button>
+      <button type="button" data-tab="operator">운영자 (양식·AI)</button>
+      <button type="button" data-tab="settlement">정산 담당 (60초 열람)</button>
+    </nav>
+    <div class="actions">
+      <button type="button" id="reset-demo">처음 상태로</button>
+      <a class="link" href="https://umc.kro.kr" target="_blank" rel="noopener">실제 예시 사이트 ↗</a>
+      <a class="link strong" href="../features/">기능 안내</a>
+    </div>
+  </div>
+  <p class="banner" role="note">모든 데이터(학교, 팀, 학번, 010101-3000018 등)는 브라우저 안에서만 동작하는 가상 예시입니다.</p>
+</header>
+
+<main id="app" tabindex="-1">
+  <!-- 1. 참가자 (팀·전자서명) -->
+  <section id="pane-participant" class="pane">
+    <div class="head">
+      <div><h1>참가자 · 팀 신청과 A4 전자서명</h1><p class="muted">승인된 팀원 전원이 각자의 서약서에 서명해야 조장의 팀 신청 버튼이 열립니다.</p></div>
+      <span class="pill live" id="p-gate-pill">팀원 서명 1 / 2 완료</span>
+    </div>
+    <div class="grid two">
+      <article class="card">
+        <div class="card-top">
+          <h2>해달랩 <small>코드 HL26A9</small></h2>
+          <span class="pill">참가 모집 및 서약</span>
+        </div>
+        <p class="muted">팀원 서명이 빠진 채 접수되는 일을 막기 위해 멤버별 제출 상태를 먼저 확인합니다.</p>
+        <ul class="members" id="p-members"></ul>
+        <div class="box-note" id="p-leader-box"></div>
+        <div class="row-actions">
+          <button type="button" id="p-toggle-m2">팀원 오민준 서명 상태 전환</button>
+          <button type="button" class="primary" id="p-submit-team" disabled>팀 최종 신청 제출</button>
+        </div>
+        <p class="status-msg" id="p-team-msg" role="status"></p>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h2>A4 PDF 전자서명</h2>
+          <span class="pill">좌표 합성 + 서류함 보관</span>
+        </div>
+        <div class="a4-preview" aria-label="A4 서약서 서명 위치 미리보기">
+          <div class="a4-sheet">
+            <strong>2026 가온 소프트웨어 경진대회 참가 서약서 (A4)</strong>
+            <p>1. 출품작은 팀이 직접 기획·개발한 결과물이며 타인의 저작권을 침해하지 않습니다.</p>
+            <p>2. 수상 시 상금 정산 및 전시 아카이브 절차를 준수합니다.</p>
+            <div class="sig-slot">
+              <span>서명 칸 (Page 1 · 58.8%, 80.2%)</span>
+              <img id="p-sig-preview" alt="서약서에 들어갈 서명 미리보기" hidden>
+              <em id="p-sig-empty">아래에서 서명을 그려 주세요</em>
+            </div>
+          </div>
+        </div>
+        <div class="sig-pad-wrap">
+          <label for="sig-canvas">손글씨 서명 칸</label>
+          <canvas id="sig-canvas" width="520" height="150" aria-label="마우스 또는 터치로 서명 그리기"></canvas>
+          <div class="row-actions">
+            <button type="button" id="p-sig-sample">예시 서명 채우기</button>
+            <button type="button" id="p-sig-clear">지우기</button>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="p-confirm-doc"> 원본 A4 서약서 내용을 확인했고 전자서명에 동의합니다.</label>
+        <div class="row-actions">
+          <button type="button" class="primary" id="p-sign-btn">서약서 서명 제출</button>
+        </div>
+        <p class="status-msg" id="p-sign-msg" role="status"></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 2. 심사위원 -->
+  <section id="pane-judge" class="pane" hidden>
+    <div class="head">
+      <div><h1>심사위원 · 배정 팀 채점표</h1><p class="muted">모바일에서도 제출물과 채점표를 오가며 평가하고, 팀이 파일을 바꾸면 재확인 경고를 받습니다.</p></div>
+      <div class="judge-nav">
+        <span class="pill" id="j-progress">3팀 중 1팀 제출 완료</span>
+        <button type="button" id="j-next">다음 팀</button>
+      </div>
+    </div>
+    <div class="team-tabs" id="j-team-list" role="tablist" aria-label="배정된 팀 선택"></div>
+    <div id="j-recheck" class="alert warn" hidden>점수를 제출한 뒤에 팀이 제출물을 바꿨습니다. 변경 내용을 확인한 뒤 심사 점수를 한 번 더 제출해 주세요.</div>
+    <div class="grid two">
+      <article class="card">
+        <div class="card-top"><h2 id="j-team-title">해달랩</h2><span class="pill" id="j-team-code">T-101</span></div>
+        <dl class="kv" id="j-submission"></dl>
+      </article>
+      <article class="card">
+        <div class="card-top"><h2>심사표</h2><strong class="total" id="j-total">92 / 100점</strong></div>
+        <div class="criteria" id="j-criteria"></div>
+        <label class="field">총평 <textarea id="j-overall" rows="3"></textarea></label>
+        <div class="row-actions">
+          <button type="button" id="j-draft">임시저장</button>
+          <button type="button" class="primary" id="j-submit">심사 점수 제출</button>
+        </div>
+        <p class="status-msg" id="j-msg" role="status"></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3. 운영자 (양식·AI 승인) -->
+  <section id="pane-operator" class="pane" hidden>
+    <div class="head">
+      <div><h1>운영자 · 양식 편집과 AI 요청 승인</h1><p class="muted">단계별 양식과 A4 PDF 서명 칸을 구성하고, 연결된 Claude·Codex가 올린 초안은 승인 후 실행합니다.</p></div>
+      <span class="pill live">운영 2단계 인증 세션</span>
+    </div>
+    <div class="grid two">
+      <article class="card">
+        <div class="card-top"><h2>단계 양식 미리보기</h2><span class="pill">실시간 반영</span></div>
+        <div class="field-toggles">
+          <label class="check"><input type="checkbox" id="op-f-team" checked> 팀 제출물 · GitHub 주소 (팀 단위)</label>
+          <label class="check"><input type="checkbox" id="op-f-pdf" checked> 참가 서약서 A4 PDF 전자서명 (개인 단위)</label>
+          <label class="check"><input type="checkbox" id="op-f-rrn"> 수상자 주민등록번호·계좌 사본 (암호화 수집)</label>
+        </div>
+        <div class="preview-box" id="op-preview"></div>
+        <div class="row-actions">
+          <button type="button" id="op-clone">새 연도 대회로 복제 보기</button>
+          <button type="button" id="op-export">CSV · ZIP 묶음 구성 보기</button>
+        </div>
+        <p class="status-msg" id="op-msg" role="status"></p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h2>Claude · Codex 승인 대기</h2><span class="pill warn" id="op-ai-badge">승인 대기 1건</span></div>
+        <p class="muted">AI는 초안만 작성합니다. 참가자에게 공개되거나 메일이 나가는 작업은 운영자 승인이 있어야 실행됩니다.</p>
+        <div class="diff-box" id="op-ai-card">
+          <strong>본선 발표 안내 공지와 합격 메일 초안 게시</strong>
+          <dl class="diff-list">
+            <div><dt>대상 단계</dt><dd><span>예선 서류 심사</span></dd></div>
+            <div><dt>결과 상태</dt><dd><del>미공개</del> → <ins>공개 (대상 1 · 최우수 1 · 우수 1)</ins></dd></div>
+            <div><dt>메일 발송</dt><dd><del>발송 전</del> → <ins>수상 팀원 4명에게 안내 메일 큐 적재</ins></dd></div>
+          </dl>
+          <div class="row-actions">
+            <button type="button" id="op-ai-reject">거절</button>
+            <button type="button" class="primary" id="op-ai-approve">승인하고 바로 실행</button>
+          </div>
+        </div>
+        <h3>감사 로그</h3>
+        <ul class="logs" id="op-logs"></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4. 정산 담당 (60초 열람·파기) -->
+  <section id="pane-settlement" class="pane" hidden>
+    <div class="head">
+      <div><h1>상금 정산 담당 · 60초 열람과 파기</h1><p class="muted">대회를 여는 일반 운영자와 분리된 계정입니다. 주민등록번호와 계좌 사본은 AES-256-GCM 암호문으로 저장됩니다.</p></div>
+      <span class="pill live" id="s-status-pill">서류 확인 가능</span>
+    </div>
+    <div class="grid two">
+      <article class="card">
+        <div class="card-top"><h2>대상 · 해달랩 (총 상금 2,000,000원)</h2><span class="pill" id="s-split-badge">1인 1,000,000원 (2명)</span></div>
+        <div class="member-cards" id="s-members"></div>
+        <p class="hint-line">※ 2020년 10월 이후 부여된 주민등록번호는 기존 검증 숫자 규칙과 다를 수 있어 오류로 차단하지 않고 확인 안내를 띄웁니다.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h2>정산 완료 · 보관 · 즉시 파기</h2><span class="pill" id="s-retention-pill">완료 후 30일 보관</span></div>
+        <p class="muted" id="s-purge-desc">모든 팀원이 서류를 내거나 직접 수령 확인이 끝나면 정산 완료 처리를 할 수 있습니다.</p>
+        <div class="row-actions">
+          <button type="button" class="primary" id="s-complete">정산 완료 처리</button>
+          <button type="button" class="danger" id="s-purge">민감 서류 즉시 파기</button>
+        </div>
+        <h3>정산 열람 · 파기 감사 로그</h3>
+        <ul class="logs" id="s-logs"></ul>
+      </article>
+    </div>
+  </section>
+</main>
+<script type="module" src="./demo.js"></script>
+</body>
+</html>
