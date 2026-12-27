@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>설치 가이드 | Gen5W KR</title>
+<meta name="description" content="국내 현대·기아·제네시스 Gen5W(S5W_M, V039) 차량에서 엔지니어링 모드 진입, NEMESIS 1.16.7 설치, Gen5W KR 범용판 USB 제작·설치·업데이트·제거·비상 복구까지 단계별로 안내합니다.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="설치 가이드 | Gen5W KR">
+<meta property="og:description" content="엔지니어링 모드 진입부터 NEMESIS 설치, Gen5W KR USB 설치, 복구와 제거까지 순서대로 정리했습니다.">
+<meta property="og:url" content="https://chunwol.github.io/gen5w-kr/install.html">
+<meta property="og:image" content="https://chunwol.github.io/gen5w-kr/og.png">
+<link rel="canonical" href="https://chunwol.github.io/gen5w-kr/install.html">
+<meta name="theme-color" content="#eef2ff">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wash" aria-hidden="true"></div>
+<canvas class="wave" data-wave data-intensity="0.45" aria-hidden="true"></canvas>
+<a class="skip" href="#main">본문으로 가기</a>
+
+<header class="top">
+  <div>
+    <a class="name" href="./"><img src="icon.svg" width="26" height="26" alt="">Gen5W KR</a>
+    <nav aria-label="홈페이지 메뉴">
+      <a href="tour.html">기능</a>
+      <a href="install.html" aria-current="page">설치 가이드</a>
+      <a href="vehicles.html">지원 차량</a>
+      <a href="qna.html">Q&amp;A</a>
+      <a href="https://github.com/Chunwol/gen5w-kr/releases/latest" class="try">내려받기</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="doc glass">
+  <h1 id="설치-가이드">처음부터 설치 가이드</h1>
+  <p>엔지니어링 모드 진입부터 NEMESIS 설치, <strong>Gen5W KR 범용판(v0.3.186 기준)</strong> 설치·업데이트·제거·복구까지의 전체 순서입니다. 차량에서 NEMESIS Manager가 이미 열린다면 <a href="#nemesis-버전-확인">5단계부터</a> 시작하면 됩니다.</p>
+
+  <div class="callout warn">
+    <strong>설치 전 반드시 읽어 주세요</strong>
+    비공식 오픈소스 프로젝트이며 현대자동차·기아·제네시스·현대모비스의 승인이나 인증을 받은 제품이 아닙니다. 시스템 파일과 설정이 바뀌므로 설치 실패, 연결 불안정, 표시 오류, 복구 작업이 생길 수 있습니다. 설치와 설정은 반드시 주차(P) 및 주차 브레이크가 걸린 정차 상태에서 진행하세요. 하이브리드 READY 상태 작업은 엔진이 켜질 수 있으므로 실외에서 진행합니다. HUD는 보조 정보이므로 실제 도로와 교통 표지를 우선하세요.
+  </div>
+
+  <ul>
+    <li><a href="#변경-범위">차에서 무엇을 바꾸나요?</a></li>
+    <li><a href="#복구-준비">0. 설치 전 복구 준비 체크리스트</a></li>
+    <li><a href="#대상-확인">1. 내 차가 대상인지 확인</a></li>
+    <li><a href="#엔지니어링-모드">2. 엔지니어링 모드 들어가기</a></li>
+    <li><a href="#nemesis-usb">3. NEMESIS 설치 USB 만들기</a></li>
+    <li><a href="#nemesis-설치">4. 차량에 NEMESIS 설치하고 Manager 열기</a></li>
+    <li><a href="#nemesis-버전-확인">5. NEMESIS 1.16.7 이상 버전 확인</a></li>
+    <li><a href="#gen5w-usb">6. Gen5W KR 설치 USB 만들기</a></li>
+    <li><a href="#차량-설치">7. 차량에 Gen5W KR 설치 및 결과 확인</a></li>
+    <li><a href="#휴대폰-사용">8. 휴대폰 연결과 HUD 설정</a></li>
+    <li><a href="#업데이트-제거">9. 업데이트 · 제거 · 비상 복구</a></li>
+    <li><a href="#막혔을-때">10. 막혔을 때 증상별 확인</a></li>
+  </ul>
+
+  <h2 id="변경-범위">차에서 무엇을 바꾸나요?</h2>
+  <p><strong>부트로더 · 커널 · boot/recovery 파티션 · zygote(<code>app_process</code>) · 공식 업데이트 경로 · MICOM/CAN 버스는 건드리지 않습니다.</strong> 블록 장치에 직접 쓰지 않으며, 설치기가 차 안의 순정 파일을 검사해 아래 표 안의 파일만 바꿉니다. 바꾸기 전에 순정 원본을 차 안에 보관해 두고, 제거할 때 원본으로 되돌립니다.</p>
+  <div class="wide">
+    <table>
+      <thead><tr><th>바꾸는 파일 (<code>/system</code>)</th><th>이유</th></tr></thead>
+      <tbody>
+        <tr><td><code>app/Iap2ServerApp.odex</code>, <code>lib/libiap2session.so</code></td><td>CarPlay 블루투스 시작, 차선 안내 수신</td></tr>
+        <tr><td><code>app/HKMC_DiPO.odex</code>, <code>app/HKMC_GPM.odex</code>, <code>lib/libautoreceiver_infobank.so</code></td><td>무선 CarPlay·Android Auto 연결, 길안내 전달</td></tr>
+        <tr><td><code>app/HKMC_WifiSettings.odex</code></td><td>무선 연결용 Wi-Fi(AP) 제어</td></tr>
+        <tr><td><code>lib/libCarPlayAudio.so</code></td><td>CarPlay 오디오 형식</td></tr>
+        <tr><td><code>etc/permissions/*.xml</code>, <code>featurexml.cfg</code></td><td>순정 무선 CarPlay·AA·핫스팟·Wi-Fi 기능 선언 켜기</td></tr>
+        <tr><td><code>build.prop</code></td><td>순정 앱 4개(DiPO, GPM, 내비, 폰 프로젝션)의 <code>wrap.*</code> 시작 줄 (스크립트 없으면 순정 그대로 실행)</td></tr>
+        <tr><td><code>etc/qb_runtime.sh</code></td><td>이상 부팅 감지 감시기를 백그라운드로 띄우는 <strong>한 줄</strong> 추가 (감시기 파일 없으면 무동작)</td></tr>
+        <tr><td><code>wifi/bcmdhd.ko</code></td><td><strong>USB Wi-Fi 동글 사용 시에만.</strong> 내장 Wi-Fi 자리에 동글 대리 모듈</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>그 밖에 NEMESIS 앱 폴더(<code>/data/nemesis/apps/gen5w.kr.portable</code>)와 상태 폴더(<code>/data/local/gen5w-portable</code>)에 앱과 복구 기록을 둡니다.</p>
+
+  <h2 id="복구-준비">0. 설치 전 복구 준비 체크리스트</h2>
+  <p>부트가드(자동 복구)는 소프트웨어 실패가 발생하고 가드가 부팅 횟수를 셀 수 있을 때만 동작합니다. NEMESIS가 뜨기 전 초기 정지나 전원 차단, eMMC 손상은 막지 못합니다. 설치 전에 아래 항목을 먼저 준비해 두세요.</p>
+  <ul>
+    <li><strong>공식 SW 업데이트 USB 준비:</strong> 차량 모델에 맞는 현대·기아·제네시스 공식 내비게이션 업데이트 USB를 미리 준비해 둡니다.</li>
+    <li><strong>설치 USB 원본 보관:</strong> 내려받은 <code>gen5w-kr-usb.zip</code>과 같은 버전의 USB 묶음을 PC에 보관합니다. <code>/data</code> 초기화로 NEMESIS 등록이 사라져도 같은 세대의 제거 훅으로 백업을 복원할 수 있습니다.</li>
+    <li><strong>기존 구버전(통합본) 제거:</strong> 예전에 배포했던 기본형·동글형 통합본이 설치돼 있다면 그 설치본의 <code>remove</code>로 먼저 순정 복구와 재부팅을 마친 뒤 범용판을 설치합니다.</li>
+    <li><strong>설치 직후 콜드 시동까지 확인:</strong> 설치 직후 자동 재부팅이 끝난 뒤 시동을 한 번 완전히 껐다 다시 켜(다음 콜드 시동) 정상 부팅되는지 확인합니다.</li>
+  </ul>
+
+  <h2 id="대상-확인">1. 내 차가 대상인지 확인</h2>
+  <ol>
+    <li>차량 화면에서 <strong>설정 → 일반 → SW 정보/업데이트</strong>를 엽니다.</li>
+    <li>소프트웨어 버전 전체를 사진으로 찍거나 메모해 둡니다.</li>
+    <li>버전 문자열에 <strong><code>S5W_M</code></strong>이 들어가는 한국 내수용 Android Gen5W인지 확인합니다. <code>S5W_L</code>, ccNC, ccIC, 고급형 6세대에는 이 안내를 적용하지 않습니다.</li>
+    <li>펌웨어가 <strong><code>V039.001.260902</code></strong>인지 확인합니다. 이전 버전이라면 공식 내비게이션 업데이터로 V039를 먼저 설치하세요.</li>
+    <li><a href="vehicles.html">지원 차량 표</a>를 확인합니다. 같은 V039라도 차종과 원본 파일에 따라 적용 여부가 다릅니다.</li>
+  </ol>
+  <p><strong>준비물:</strong> Windows PC, 비어 있는 데이터 전송용 USB(FAT32 또는 exFAT, 기존 자료 백업 필수), 차량의 데이터 전송/내비 업데이트용 USB 포트(충전 전용 포트는 인식되지 않습니다).</p>
+
+  <h2 id="엔지니어링-모드">2. 엔지니어링 모드 들어가기</h2>
+  <p>한국 코나 Gen5W(V039)에서 직접 확인한 순서입니다. 설치 USB를 꽂기 전에 메뉴가 열리는지 먼저 확인하세요.</p>
+  <ol>
+    <li>FM 라디오를 켜고 볼륨을 <strong>2</strong>로 맞춥니다.</li>
+    <li><strong>설정 → 일반 → SW 정보/업데이트</strong>로 이동합니다.</li>
+    <li><code>업데이트</code> 버튼 자체는 누르지 말고, 버튼의 <strong>왼쪽 빈 공간 5회 → 오른쪽 빈 공간 1회</strong>를 빠르게 터치합니다.</li>
+    <li>비밀번호(PIN) 창이 뜨면 <strong><code>19500625</code></strong>를 입력합니다. (차종·연식·펌웨어에 따라 PIN이 다를 수 있습니다. 열리지 않으면 임의 숫자를 반복 입력하지 말고 해당 펌웨어용 PIN을 확인하세요.)</li>
+    <li><strong>Engineering Mode → USB Copy → DSP/Update DSP → Update OTA</strong> 메뉴가 보이는지 확인합니다.</li>
+  </ol>
+
+  <h2 id="nemesis-usb">3. NEMESIS 설치 USB 만들기</h2>
+  <ol>
+    <li><a href="https://github.com/xwtk/hmg_nemesis" target="_blank" rel="noopener">NEMESIS 공식 저장소</a>에서 <strong><code>ota_package.tar</code></strong>를 받습니다. Gen5W KR 설치에는 <strong>NEMESIS 1.16.7 이상</strong>이 필요합니다.</li>
+    <li>비어 있는 FAT32 또는 exFAT USB를 준비합니다.</li>
+    <li><code>ota_package.tar</code>는 <strong>압축을 풀지 말고 이름 그대로</strong> USB 맨 바깥(루트)에 복사합니다. 공식 내비 업데이트 파일(<code>NaU</code>)과 한 USB에 섞지 않습니다.</li>
+  </ol>
+  <pre><code>USB 드라이브 (예: E:\)
+└─ ota_package.tar    ← 압축을 풀지 않고 그대로 복사</code></pre>
+  <p>내려받은 파일의 SHA-256 해시는 PowerShell에서 확인해 기록해 두면 좋습니다(<code>E:</code>는 실제 USB 문자로 변경).</p>
+  <pre><code>Get-FileHash -Algorithm SHA256 -LiteralPath 'E:\ota_package.tar'</code></pre>
+
+  <h2 id="nemesis-설치">4. 차량에 NEMESIS 설치하고 Manager 열기</h2>
+  <ol>
+    <li>차량의 <strong>데이터 전송/내비 업데이트용 USB 포트</strong>에 <code>ota_package.tar</code>가 든 USB를 꽂습니다.</li>
+    <li>2단계에서 확인한 <strong>Engineering Mode → USB Copy → DSP/Update DSP → Update OTA</strong>를 눌러 설치를 시작합니다.</li>
+    <li>설치 진행과 자동 재부팅이 끝날 때까지 전원을 끄거나 USB를 빼지 마세요. 미디어의 “지원 파일 없음” 안내는 정상입니다.</li>
+    <li>정상 재부팅이 끝나면 USB를 뺍니다.</li>
+    <li>물리 <code>NAV</code> 버튼이 있는 차량은 1.5초 이내 간격으로 <strong><code>NAV</code> 버튼을 세 번</strong> 눌러 NEMESIS Manager를 엽니다.</li>
+  </ol>
+  <h3>터치 버튼 차량 등에서 NAV 3회로 Manager가 안 열릴 때</h3>
+  <p><code>ota_package.tar</code>를 PC로 치운 빈 USB 맨 바깥에 메모장으로 아래 내용을 저장합니다. 파일 이름은 반드시 <strong><code>NEMESIS.data</code></strong>여야 하며, Windows 탐색기 <b>보기 → 표시 → 파일 확장명</b>을 켜서 <code>NEMESIS.data.txt</code>가 되지 않았는지 확인하세요.</p>
+  <pre><code>[nemesis]
+type=open
+id=open-manager
+name=Open NEMESIS Manager
+version=1
+compat=gen5w</code></pre>
+  <p>이 USB를 차량에 꽂았을 때 Manager의 <strong>Packages / Services / Logs</strong> 화면이 보이면 준비 완료입니다. 안 열리면 <a href="https://github.com/xwtk/hmg_nemesis#quick-installation-guidance" target="_blank" rel="noopener">NEMESIS 공식 안내</a>를 먼저 확인하세요.</p>
+
+  <h2 id="nemesis-버전-확인">5. NEMESIS 1.16.7 이상 버전 확인</h2>
+  <p>Gen5W KR 설치기는 <strong>NEMESIS 1.16.7 이상</strong>에서만 설치를 진행합니다. 그보다 낮으면 설치기가 아무것도 바꾸지 않고 거절(<code>refused</code>)합니다. NEMESIS Manager 화면에서 버전을 확인하고, 낮다면 <a href="https://github.com/xwtk/hmg_nemesis/tree/main/Update" target="_blank" rel="noopener">공식 NEMESIS Update</a>를 별도 USB 루트에 넣어 먼저 업데이트하세요.</p>
+
+  <h2 id="gen5w-usb">6. Gen5W KR 설치 USB 만들기</h2>
+  <p>지금은 차 안 순정 파일을 그 자리에서 검사해 준비하는 <strong>범용판 하나(<code>gen5w-kr-usb.zip</code>)</strong>만 배포합니다.</p>
+  <div class="keys">
+    <a class="button main" href="https://github.com/Chunwol/gen5w-kr/releases/latest/download/gen5w-kr-usb.zip">gen5w-kr-usb.zip 내려받기 (v0.3.186)</a>
+    <a class="button" href="https://github.com/Chunwol/gen5w-kr/releases/latest" target="_blank" rel="noopener">GitHub 릴리스 · 체크섬 보기 ↗</a>
+  </div>
+  <ol>
+    <li>위에서 <strong><code>gen5w-kr-usb.zip</code></strong>을 받습니다. (선택: 같은 릴리스의 <code>RELEASE-SHA256SUMS</code>와 아래 명령 결과를 대조합니다.)</li>
+    <li>USB에 남아 있던 <code>ota_package.tar</code>나 Manager 열기용 <code>NEMESIS.data</code>는 PC에 백업하고 USB에서 치웁니다.</li>
+    <li><code>gen5w-kr-usb.zip</code>의 압축을 풀어 <strong>안의 파일 5개를 USB 맨 바깥에 그대로 복사</strong>합니다.</li>
+  </ol>
+  <pre><code># 선택: 내려받은 ZIP 무결성 확인 (PowerShell)
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\gen5w-kr-usb.zip'</code></pre>
+  <pre><code>USB 드라이브 (예: E:\)
+├─ NEMESIS.data                 ← 실행 등록 파일
+├─ NEMESIS.sh                   ← 설치기 스크립트
+├─ gen5w.kr.portable.zip        ← 설치 패키지 (절대 압축을 풀지 마세요)
+├─ gen5w.kr.portable.zip.md5    ← 패키지 무결성 확인값
+└─ USB사용안내.txt              ← 차량 내 시험·사용 요약</code></pre>
+  <div class="callout">
+    <strong>가장 흔한 실수 두 가지</strong>
+    1) <code>E:\gen5w-kr-usb\NEMESIS.data</code>처럼 폴더가 한 겹 더 들어가면 NEMESIS가 실행하지 못합니다. 5개 파일이 드라이브 맨 바깥에 바로 있어야 합니다.<br>
+    2) 안쪽의 <code>gen5w.kr.portable.zip</code>은 압축을 풀지 않고 파일 그대로 두어야 합니다.
+  </div>
+
+  <h2 id="차량-설치">7. 차량에 Gen5W KR 설치 및 결과 확인</h2>
+  <ol>
+    <li>주차(P) 상태에서 차가 완전히 켜질 때까지 기다립니다(순정 홈 화면이 뜬 뒤).</li>
+    <li>준비한 USB를 데이터 USB 포트에 꽂고, NEMESIS 실행 확인 창이 뜨면 <strong>예</strong>를 누릅니다. (<strong>예</strong>를 누르기 전에는 차에 아무것도 쓰지 않습니다.)</li>
+    <li>설치기가 <code>gen5w.kr.portable.zip</code>의 MD5를 검증하고, 차 안의 순정 파일 구조와 <code>/data</code> 여유 공간을 검사합니다. 알아보지 못하는 순정 파일이 있으면 아무것도 바꾸지 않고 멈춥니다.</li>
+    <li>설치가 끝나면 차가 <strong>한 번 자동 재부팅</strong>합니다. 완료될 때까지 시동을 끄거나 USB를 빼지 마세요. (5분이 지나도 재부팅이 없으면 실패로 보고 USB를 회수해 PC에서 결과를 확인합니다.)</li>
+    <li>재부팅 후 USB를 PC에 꽂아 <strong><code>GEN5W-PORTABLE-REPORT/RESULT.txt</code></strong>를 열어 결과를 확인합니다.</li>
+  </ol>
+  <div class="wide">
+    <table>
+      <thead><tr><th><code>RESULT.txt</code> 결과</th><th>뜻과 다음 행동</th></tr></thead>
+      <tbody>
+        <tr><td><code>결과: ok</code></td><td>파일 설치와 원본 백업 검증이 완료됐습니다. 8단계(휴대폰 연결·HUD)로 넘어갑니다.</td></tr>
+        <tr><td><code>refused</code></td><td>NEMESIS 1.16.7 미만, 여유 공간 부족, 구버전 미제거, 미지원 순정 파일 등으로 <strong>차를 바꾸지 않고</strong> 멈췄습니다. 파일에 적힌 이유를 해결한 뒤 다시 시도합니다.</td></tr>
+        <tr><td><code>failed</code></td><td>설치 도중 오류가 났습니다. 같은 작업을 반복하지 말고 <code>GEN5W-PORTABLE-REPORT</code> 폴더를 PC에 보관한 뒤 이슈로 알려 주세요.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>USB 맨 바깥 선택 제어 파일</h3>
+  <div class="wide">
+    <table>
+      <thead><tr><th>파일 이름 (USB 맨 바깥)</th><th>역할</th></tr></thead>
+      <tbody>
+        <tr><td><code>GEN5W-LOG-OFF</code> (빈 파일)</td><td>이 USB에는 주행 로그(<code>GEN5W-DRIVELOG</code>)를 기록하지 않습니다.</td></tr>
+        <tr><td><code>GEN5W-FORCE-DONGLE</code> (빈 파일)</td><td>내장 Wi-Fi가 있어도 5GHz USB Wi-Fi 동글 경로를 강제로 사용합니다(실차 미시험).</td></tr>
+        <tr><td><code>GEN5W-PORTABLE-RESCUE</code></td><td>비상 복구용. 첫 줄에 <code>disable-portable-v1</code>만 적어 꽂으면 다음 부팅부터 자동 적용을 끕니다(실차 미확인).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="휴대폰-사용">8. 휴대폰 연결과 HUD 설정</h2>
+  <p>설치 성공은 파일 설치 완료를 뜻합니다. 휴대폰 연결과 HUD 표시는 아래 순서로 확인합니다.</p>
+  <ul>
+    <li><strong>iPhone (무선 CarPlay · 실차 확인):</strong> iPhone의 블루투스와 Wi-Fi를 켜고 차량과 페어링합니다. CarPlay 허용을 누르면 다음부터는 시동 후 블루투스가 붙을 때 무선 CarPlay가 자동으로 켜집니다.</li>
+    <li><strong>계기판 · HUD 길안내 (실차 확인):</strong> 네이버 지도, 카카오내비, 티맵에서 <strong>실제 목적지 길안내를 시작</strong>해야 계기판과 HUD에 표시됩니다(지도만 띄워 둔 상태에서는 표시되지 않습니다).</li>
+    <li><strong>차 안 관리 앱 (<code>Gen5W KR</code>):</strong> 홈 화면이나 NEMESIS Manager의 <code>My Packages → Gen5W KR - CarPlay HUD</code>에서 열어 상태 확인, HUD 항목별 켜기/끄기, 폰 안내 우선, 시동 안내창·동의 팝업·블루링크 숨기기, 진단 저장을 할 수 있습니다.</li>
+    <li><strong>무선 Android Auto (시험 중):</strong> 아직 화면 연결까지 실차 성공 기록이 없습니다. 시험할 때는 동승 iPhone의 블루투스를 끄고, 폰 Android Auto 설정에서 무선 Android Auto를 켠 뒤 차량과 연결하세요. 차량에 “무선 Android Auto 사용” 창이 뜨면 <strong>사용</strong>을 누르고 1분 기다립니다.</li>
+    <li><strong>유선 연결:</strong> 데이터 케이블로 연결하면 순정 유선 CarPlay·Android Auto 경로를 그대로 씁니다.</li>
+  </ul>
+  <p><img src="img/02-switches-carplay.jpg" width="1280" height="744" alt="차 안 Gen5W KR 앱 켜기/끄기 화면" loading="lazy"></p>
+
+  <h2 id="업데이트-제거">9. 업데이트 · 제거 · 비상 복구</h2>
+  <h3>업데이트</h3>
+  <p>새 릴리스의 <code>gen5w-kr-usb.zip</code>을 풀어 USB 맨 바깥의 파일 5개를 <strong>모두 새 버전으로 교체</strong>한 뒤 7단계를 반복합니다. 설치기가 기존 설치를 알아보고 그 자리에서 바꾼 뒤 한 번 재부팅합니다. 서로 다른 버전의 <code>NEMESIS.sh</code>와 <code>gen5w.kr.portable.zip</code>을 섞지 마세요.</p>
+
+  <h3>제거 (순정 복원)</h3>
+  <ol>
+    <li>NEMESIS Manager를 열고 <strong>My Packages → Gen5W KR - CarPlay HUD → Uninstall</strong>을 선택합니다.</li>
+    <li>제거 훅이 블루링크 안내 설정, 별(★) 버튼 단축키, 네트워크 ADB 값을 원래대로 되돌리고, 바꾼 <code>/system</code> 파일을 보관해 둔 순정 원본으로 복원한 뒤 재부팅합니다. (제거는 아직 실차에서 직접 검증하지 않았습니다.)</li>
+    <li>Gen5W KR 제거를 마친 뒤 NEMESIS 자체까지 지우려면 NEMESIS 공식 안내의 <strong>Wipe NEMESIS</strong>를 사용합니다.</li>
+  </ol>
+
+  <h3>비상 복구 USB 및 부팅 장애 대응</h3>
+  <p>USB 맨 바깥에 확장자 없는 텍스트 파일 <strong><code>GEN5W-PORTABLE-RESCUE</code></strong>를 만들고 첫 줄에 <code>disable-portable-v1</code>만 적어 꽂으면 화면 확인 없이 다음 부팅부터 자동 적용을 끕니다(실차 미확인 경로, Windows의 <code>.txt</code> 숨김 확장자 주의).</p>
+  <div class="wide">
+    <table>
+      <thead><tr><th>장애 증상</th><th>1차 대응 순서</th></tr></thead>
+      <tbody>
+        <tr><td>UI가 잠깐 떴다가 꺼짐</td><td>비상 복구 USB(<code>GEN5W-PORTABLE-RESCUE</code>) 또는 같은 세대 제거 훅으로 순정 복원</td></tr>
+        <tr><td>로고 후 꺼짐 반복 (UI 전)</td><td>부트가드가 일정 횟수 후 자동 복구 시도 → 안 되면 <strong>공식 SW 업데이트 USB</strong> → fastboot/UART 확인</td></tr>
+        <tr><td>로고도 안 뜸</td><td>소프트웨어 복구 불가 가능성 — fastboot/UART 또는 정비 점검 필요</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="막혔을-때">10. 막혔을 때 증상별 확인</h2>
+  <div class="wide">
+    <table>
+      <thead><tr><th>증상</th><th>먼저 확인할 항목</th></tr></thead>
+      <tbody>
+        <tr><td>엔지니어링 모드 / PIN 실패</td><td>차량 모델·전체 SW 버전·자리 수 확인. 알려지지 않은 PIN 반복 입력 금지</td></tr>
+        <tr><td>USB를 꽂아도 실행 창이 안 뜸</td><td>USB 맨 바깥 <code>NEMESIS.data</code> 위치, <code>.txt</code> 이중 확장자, 데이터 USB 포트, 완전 부팅 후 삽입 여부</td></tr>
+        <tr><td><code>refused</code> (NEMESIS 버전)</td><td>NEMESIS 1.16.7 이상으로 공식 업데이트 후 재시도</td></tr>
+        <tr><td><code>refused</code> (여유 공간 부족)</td><td><code>RESULT.txt</code>의 필요 용량 확인, 불필요한 로그·잔여 파일 정리</td></tr>
+        <tr><td><code>refused</code> (예전 설치 감지)</td><td>구버전 통합본의 <code>remove</code>로 먼저 순정 복구 및 재부팅 후 설치</td></tr>
+        <tr><td>재부팅 뒤 무선 CarPlay 미연결</td><td>iPhone 블루투스·Wi-Fi 켜짐, CarPlay 허용 여부 확인 후 시동을 껐다 켜 재확인</td></tr>
+        <tr><td>계기판 · HUD가 안 나옴</td><td>CarPlay 연결 여부, 지도 앱에서 <strong>실제 길안내 시작</strong> 여부, 차 안 앱 <b>켜기/끄기 → HUD</b> 설정 확인</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>설치나 시험을 마치셨다면 결과가 좋든 나쁘든 <a href="https://github.com/Chunwol/gen5w-kr/issues/new?template=result.yml" target="_blank" rel="noopener">설치 결과 공유 이슈</a>로 알려 주세요. <code>GEN5W-PORTABLE-REPORT/RESULT.txt</code>와 <code>LOG.txt</code>를 함께 올려 주시면 원인 파악과 지원 차종 확대에 큰 도움이 됩니다. <strong>VIN, 전화번호, MAC 주소, Wi-Fi 이름/비밀번호, 제조사 파일은 절대 올리지 마세요.</strong></p>
+</main>
+
+<footer class="end">
+  <h2>설치 전에 내 차종과 확인 상태도 함께 보세요</h2>
+  <p class="lead">국내 현대·기아·제네시스 Gen5W 적용 차종 참고표와 ccNC 차이점을 정리해 두었습니다.</p>
+  <div class="keys">
+    <a class="button main" href="vehicles.html">지원 차량 확인</a>
+    <a class="button" href="tour.html">기능 24가지 보기</a>
+    <a class="button" href="qna.html">자주 묻는 질문</a>
+  </div>
+  <div class="small">
+    <nav aria-label="문서와 저장소">
+      <a href="./">홈</a>
+      <a href="tour.html">기능</a>
+      <a href="vehicles.html">지원 차량</a>
+      <a href="qna.html">Q&amp;A</a>
+      <a href="https://github.com/Chunwol/gen5w-kr" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:chunwol@kakao.com">chunwol@kakao.com</a>
+    </nav>
+    <span>© 2026 <a href="https://chunwol.github.io/">임석현 (Chunwol)</a></span>
+    <span>현대자동차·기아·제네시스·Apple·Google과 무관한 비공식 오픈소스 프로젝트입니다.</span>
+  </div>
+</footer>
+<script type="module" src="wave.js"></script>
+</body>
+</html>

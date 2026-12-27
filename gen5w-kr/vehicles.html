@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>지원 차량 | Gen5W KR</title>
+<meta name="description" content="한국 내수용 현대·기아·제네시스 Android Gen5W(S5W_M, V039) 기준 차량 실차 확인 상태, 국내 Gen5W 참고 차종 표, ccNC 아키텍처 비교, USB Wi-Fi 동글 안내입니다.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="지원 차량 | Gen5W KR">
+<meta property="og:description" content="기준 차량 확인 결과와 국내 현대·기아·제네시스 Gen5W 참고 차종 목록, ccNC와의 차이를 확인합니다.">
+<meta property="og:url" content="https://chunwol.github.io/gen5w-kr/vehicles.html">
+<meta property="og:image" content="https://chunwol.github.io/gen5w-kr/og.png">
+<link rel="canonical" href="https://chunwol.github.io/gen5w-kr/vehicles.html">
+<meta name="theme-color" content="#eef2ff">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wash" aria-hidden="true"></div>
+<canvas class="wave" data-wave data-intensity="0.45" aria-hidden="true"></canvas>
+<a class="skip" href="#main">본문으로 가기</a>
+
+<header class="top">
+  <div>
+    <a class="name" href="./"><img src="icon.svg" width="26" height="26" alt="">Gen5W KR</a>
+    <nav aria-label="홈페이지 메뉴">
+      <a href="tour.html">기능</a>
+      <a href="install.html">설치 가이드</a>
+      <a href="vehicles.html" aria-current="page">지원 차량</a>
+      <a href="qna.html">Q&amp;A</a>
+      <a href="https://github.com/Chunwol/gen5w-kr/releases/latest" class="try">내려받기</a>
+    </nav>
+  </div>
+</header>
+
+<div class="band">
+  <h1>지원 차량과 펌웨어 범위</h1>
+  <p class="lead">대상은 <strong>한국 내수용 현대·기아·제네시스의 Android Gen5W(<code>S5W_M</code>)</strong>, 기준 펌웨어 <strong><code>V039.001.260902</code></strong>입니다. 차종 이름만으로 지원을 단정하지 않으며, 범용판 설치기가 차 안 원본 파일의 구조와 해시를 직접 확인합니다.</p>
+  <div class="find"><label for="car-find">차종 찾기</label><input id="car-find" type="search" placeholder="예: 코나, 아반떼, 아이오닉, 쏘렌토, EV6, G70" autocomplete="off"><span id="car-count" role="status"></span></div>
+</div>
+
+<main id="main">
+  <section id="baseline">
+    <div class="words">
+      <h2>기준 차량 확인 상태</h2>
+      <p class="lead">지금 실차로 확인한 차량은 기준 차량(2020 코나 하이브리드 OS, <code>V039.001.260902</code>) 한 대입니다. 아래 표의 다른 차종들은 Gen5W 탑재 참고 목록이며 ‘확인 필요’는 아직 실차 제보가 없다는 뜻입니다.</p>
+    </div>
+    <table class="turns wide-first glass">
+      <thead><tr><th scope="col">항목</th><th scope="col">2020 코나 하이브리드 (V039.001.260902)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">무선 CarPlay (iPhone)</th><td><span class="badge ok">실차 확인</span> 연결·오디오 출력 확인 완료</td></tr>
+        <tr><th scope="row">CarPlay 계기판 · HUD 길안내</th><td><span class="badge ok">실차 확인</span> 네이버 지도 · 카카오내비 · 티맵</td></tr>
+        <tr><th scope="row">HUD 부가 표시 (차선 · 카메라 · 터널)</th><td><span class="badge part">일부 확인</span> 카메라 유지·지도 보정 로그 확인, 항목별 추가 확인 중</td></tr>
+        <tr><th scope="row">무선 Android Auto</th><td><span class="badge beta">시험 중</span> 폰 초기 연결까지 확인, 화면 연결 미완료</td></tr>
+        <tr><th scope="row">USB Wi-Fi 외장 동글 · NEMESIS 제거</th><td><span class="badge wait">실차 미확인</span> 호스트·에뮬레이터 검증만 완료</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="list">
+    <h2>국내 Gen5W 적용 참고 차종</h2>
+    <p class="lead">공식 국내 내비게이션 업데이트 목록과 공개 자료를 대조한 Gen5W 탑재 참고표입니다(2026-10-27 확인). 같은 기간이라도 연식·트림에 따라 장치가 다를 수 있으니 반드시 차량 <b>SW 정보</b>에서 <code>S5W_M</code>을 확인하세요. HUD가 없는 사양에는 HUD 표시를 추가할 수 없습니다.</p>
+
+    <div class="car-group" style="margin-top:28px">
+      <h3>현대 (20종)</h3>
+      <div class="mat" style="margin-top:14px">
+        <table class="sheet car-table">
+          <thead><tr><th scope="col">차종 · 세대</th><th scope="col">참고 적용 기간</th><th scope="col">내장 Wi-Fi</th><th scope="col">USB Wi-Fi 동글</th></tr></thead>
+          <tbody>
+            <tr><td><b>코나 하이브리드 OS · 기준 차량</b></td><td>2020년형</td><td><span class="badge ok">CarPlay·HUD 실차 확인</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>아반떼 CN7 · 부분변경 포함</td><td>2020~</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>아반떼 N</td><td>2021~</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>더 뉴 아이오닉</td><td>2019~2022</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>아이오닉 5 · 부분변경 전</td><td>2021~2024</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>아이오닉 6 · 부분변경 전</td><td>2022~2025</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>벨로스터 N</td><td>2020~2022</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>쏘나타 DN8 · 디 엣지 제외</td><td>2019~2023</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>더 뉴 그랜저 IG</td><td>2019~2022</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>캐스퍼</td><td>2021~</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>캐스퍼 일렉트릭</td><td>2024~</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>베뉴</td><td>2021~</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>더 뉴 코나 OS</td><td>2020~2023</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>코나 N</td><td>2021~2023</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>디 올 뉴 투싼 NX4 · 부분변경 전</td><td>2020~2023</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>더 뉴 싼타페 TM</td><td>2020~2023</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>팰리세이드 LX2 · LX3 제외</td><td>2018~2025</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>스타리아 · 더 뉴 스타리아 제외</td><td>2021~2025</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>포터 II · 전기/LPG 순정 내비 사양</td><td>2022~</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>쏠라티</td><td>2023~</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="car-group" style="margin-top:36px">
+      <h3>기아 (19종)</h3>
+      <div class="mat" style="margin-top:14px">
+        <table class="sheet car-table">
+          <thead><tr><th scope="col">차종 · 세대</th><th scope="col">참고 적용 기간</th><th scope="col">내장 Wi-Fi</th><th scope="col">USB Wi-Fi 동글</th></tr></thead>
+          <tbody>
+            <tr><td>모닝 JA · 부분변경 포함</td><td>2020~</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>레이 · 해당 내비게이션 사양</td><td>2020~</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>더 뉴 K3 BD</td><td>2021~2024</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>K5 DL3 · 부분변경 전</td><td>2019~2023</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>스팅어 마이스터</td><td>2020~2023</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>K7 프리미어</td><td>2019~2021</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>K8 GL3 · 부분변경 전</td><td>2021~2024</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>쏘울 부스터</td><td>2019~2021</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>더 뉴 니로 DE · HEV/PHEV/EV</td><td>2019~2022</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>디 올 뉴 니로 SG2 · 부분변경 전</td><td>2022~2026</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>니로 플러스</td><td>2022~2024</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>셀토스 SP2 · 부분변경 포함</td><td>2019~</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>디 올 뉴 스포티지 NQ5 · 부분변경 전</td><td>2021~2024</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>EV6 · 부분변경 전</td><td>2021~2024</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>쏘렌토 MQ4 · 부분변경 전</td><td>2020~2023</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>모하비 더 마스터</td><td>2019~2024</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>카니발 KA4 · 부분변경 전</td><td>2020~2023</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>봉고 III · 전기/LPG 터보 순정 내비 사양</td><td>2022~</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>그랜버드 슈퍼 프리미엄</td><td>2020~</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="car-group" style="margin-top:36px">
+      <h3>제네시스 (2종)</h3>
+      <div class="mat" style="margin-top:14px">
+        <table class="sheet car-table">
+          <thead><tr><th scope="col">차종 · 세대</th><th scope="col">참고 적용 기간</th><th scope="col">내장 Wi-Fi</th><th scope="col">USB Wi-Fi 동글</th></tr></thead>
+          <tbody>
+            <tr><td>더 뉴 G70 · 2023/2025 변경 포함</td><td>2020~</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+            <tr><td>G70 슈팅 브레이크</td><td>2022~</td><td><span class="badge wait">확인 필요</span></td><td><span class="badge wait">확인 필요</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p id="car-none" class="none" style="margin-top:20px" hidden>일치하는 차종이 없습니다. 차량의 <b>SW 정보</b>에서 <code>S5W_M</code> 여부를 확인해 주세요.</p>
+  </section>
+
+  <section id="ccnc">
+    <h2>Gen5W와 ccNC의 차이 (미지원 세대)</h2>
+    <p class="lead"><code>S5W_L</code>(리눅스 기반), ccNC, ccIC, 고급형 6세대 등 다른 세대는 운영체제와 구조가 완전히 달라 Gen5W KR 대상이 아닙니다.</p>
+    <div class="mat" style="margin-top:24px">
+      <table class="sheet">
+        <thead><tr><th scope="col">항목</th><th scope="col">표준형 Gen5W (대상)</th><th scope="col">ccNC (미지원 · 순정 탑재)</th></tr></thead>
+        <tbody>
+          <tr><td><b>기반 OS</b></td><td>Android 4.4.2 KitKat (32-bit ARMv7)</td><td>Android Automotive OS 10/12 (64-bit ARMv8)</td></tr>
+          <tr><td><b>계기판 통신</b></td><td><code>NavigationCluster</code> IPC + 순정 지도 분석</td><td>Google Automotive 표준 서비스</td></tr>
+          <tr><td><b>무선 프로젝션 · HUD</b></td><td>순정 비활성 경로 해제 필요</td><td>제조사 공식 탑재</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="동글">
+    <h2>내장 Wi-Fi가 없는 차량과 USB 동글</h2>
+    <p class="lead">내장 Wi-Fi 모듈이 없는 Gen5W 트림은 <strong>5GHz(149번 채널)를 지원하는 USB Wi-Fi 동글</strong>이 필요합니다. 2.4GHz 전용 동글로는 무선 CarPlay·AA를 켤 수 없습니다. 범용판에는 RTL8821CU(<code>8821cu.ko</code>), RTL8188EU(<code>8188eu.ko</code>), AR9271(<code>ath9k_htc.ko</code>) 드라이버가 포함돼 있으며, 실제 차량에서의 동글 시험은 아직 미수행 상태입니다.</p>
+    <div class="keys">
+      <a class="button main" href="https://github.com/Chunwol/gen5w-kr/issues/new?template=result.yml" target="_blank" rel="noopener">내 차 설치 결과 제보하기 ↗</a>
+      <a class="button" href="install.html">설치 가이드로 이동</a>
+    </div>
+  </section>
+</main>
+
+<footer class="end">
+  <h2>설치 결과를 공유해 주시면 지원 차량 표에 반영합니다</h2>
+  <p class="lead">성공이든 거절(<code>refused</code>)이든 차량 모델·연식·전체 SW 버전과 <code>GEN5W-PORTABLE-REPORT/RESULT.txt</code>를 남겨 주시면 차종별 호환성 확인에 큰 도움이 됩니다.</p>
+  <div class="keys">
+    <a class="button main" href="https://github.com/Chunwol/gen5w-kr/issues/new?template=result.yml" target="_blank" rel="noopener">설치 결과 공유 ↗</a>
+    <a class="button" href="install.html">설치 가이드 보기</a>
+  </div>
+  <div class="small">
+    <nav aria-label="문서와 저장소">
+      <a href="./">홈</a>
+      <a href="tour.html">기능</a>
+      <a href="install.html">설치 가이드</a>
+      <a href="qna.html">Q&amp;A</a>
+      <a href="https://github.com/Chunwol/gen5w-kr" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:chunwol@kakao.com">chunwol@kakao.com</a>
+    </nav>
+    <span>© 2026 <a href="https://chunwol.github.io/">임석현 (Chunwol)</a></span>
+    <span>현대자동차·기아·제네시스·Apple·Google과 무관한 비공식 오픈소스 프로젝트입니다.</span>
+  </div>
+</footer>
+<script type="module">
+const input = document.getElementById('car-find'), count = document.getElementById('car-count'), none = document.getElementById('car-none')
+const rows = [...document.querySelectorAll('.car-table tbody tr')]
+const update = () => {
+  const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  let shown = 0
+  for (const row of rows) {
+    const hit = words.every((w) => row.textContent.toLowerCase().includes(w))
+    row.hidden = !hit
+    shown += hit ? 1 : 0
+  }
+  for (const grp of document.querySelectorAll('.car-group')) {
+    grp.hidden = !grp.querySelector('tbody tr:not([hidden])')
+  }
+  none.hidden = shown > 0
+  count.textContent = words.length ? `${shown}개 차종 찾음` : `참고 차종 ${rows.length}종`
+}
+input.addEventListener('input', update)
+update()
+</script>
+<script type="module" src="wave.js"></script>
+</body>
+</html>
