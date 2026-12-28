@@ -39,7 +39,7 @@
 
 <div class="band">
   <h1>기능</h1>
-  <p class="lead">Gen5W KR 범용판(v0.3.186 기준)이 제공하는 기능 24가지입니다. 차 안 관리 앱 화면은 실제 앱을 캡처한 이미지이며, 누르면 크게 볼 수 있습니다. 실차 확인 여부와 미확인 항목을 기능마다 함께 적었습니다.</p>
+  <p class="lead">Gen5W KR 범용판(v0.3.190 기준)이 제공하는 기능 24가지입니다. 차 안 관리 앱 화면은 실제 앱을 캡처한 이미지이며, 누르면 크게 볼 수 있습니다. 실차 확인 여부와 미확인 항목을 기능마다 함께 적었습니다.</p>
   <div class="find" hidden><label for="find">기능 찾기</label><input id="find" type="search" placeholder="예: HUD, 지하차도, 카메라, 차선, 별 버튼, 복구" autocomplete="off"><span id="count" role="status"></span></div>
   <ul class="plan">
     <li><b>무선 연결</b><ul>
@@ -158,7 +158,7 @@
     </div>
     <div class="mat">
       <table class="sheet">
-        <caption>무선 Android Auto 현재 상태 (v0.3.186)</caption>
+        <caption>무선 Android Auto 현재 상태 (v0.3.190)</caption>
         <thead><tr><th scope="col">단계</th><th scope="col">상태</th></tr></thead>
         <tbody>
           <tr><td>Android 폰 판별 및 5GHz AP(mode 2) 기동</td><td>확인</td></tr>
@@ -368,12 +368,12 @@ updateTPFlexibleDestinationName()
   <article class="feature" id="angle-fix">
     <div>
       <h3>나란히 갈라지는 길의 순정 각도 보정</h3>
-      <p class="status-note beta">v0.3.186 신규 · 실차 전</p>
+      <p class="status-note beta">v0.3.186 추가 · 실차 전</p>
       <p>계기판 갈래 그림은 22.5° 칸 단위로 그려집니다. 완만하게 갈라지는 길 두 개가 같은 칸에 겹쳐 직진 화살표로만 나오던 문제를 순정 <code>CorrectMainAngle</code> 계산으로 해결했습니다.</p>
       <ul class="points">
         <li>V039 순정 <code>libExSLNavi.so</code>의 <code>CorrectMainAngle</code> 규칙을 <code>StockTurn.correctedAngles</code>에 이식했습니다</li>
         <li>완만한 좌·우 안내(<code>47</code>/<code>42</code>)는 최소 22°로 벌리고, 같은 칸에 겹치는 길은 바깥으로 22° 옮겨 그립니다</li>
-        <li>호스트에서 순정 코드와 20,000건 전수 일치를 확인했으며, v0.3.186의 실차 확인이 남아 있습니다</li>
+        <li>호스트에서 순정 코드와 20,000건 전수 일치를 확인했으며, 실차 확인이 남아 있습니다</li>
       </ul>
     </div>
     <div class="mat">
