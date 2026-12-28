@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="ko" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>켜 둔 지 이틀이 지난 PC에만 뜨던 Runtime error 217 | 임석현</title><meta name="description" content="강의실 PC를 켜 두면 가끔 뜨는 오류 창을 따라갔습니다. 외부 관리 프로그램이 52초마다 죽고 있었고, 켠 지 53~57시간 뒤에 시작됐습니다. 세션에 하나뿐인 Windows 전역 아톰 테이블이 16,320개로 꽉 차 있었습니다."><meta name="author" content="임석현"><link rel="canonical" href="https://chunwol.github.io/blog/global-atom-table-runtime-error-217/"><meta name="theme-color" content="#f4f6ff"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="alternate" type="application/rss+xml" title="임석현 Chunwol" href="/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><meta property="og:type" content="article"><meta property="og:site_name" content="임석현 Chunwol"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="켜 둔 지 이틀이 지난 PC에만 뜨던 Runtime error 217"><meta property="og:description" content="강의실 PC를 켜 두면 가끔 뜨는 오류 창을 따라갔습니다. 외부 관리 프로그램이 52초마다 죽고 있었고, 켠 지 53~57시간 뒤에 시작됐습니다. 세션에 하나뿐인 Windows 전역 아톰 테이블이 16,320개로 꽉 차 있었습니다."><meta property="og:url" content="https://chunwol.github.io/blog/global-atom-table-runtime-error-217/"><meta property="og:image" content="https://chunwol.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-28T00:00:00.000Z"><meta property="article:tag" content="Windows"><meta property="article:tag" content="Delphi"><meta property="article:tag" content="PowerShell"><meta property="article:tag" content="디버깅"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"켜 둔 지 이틀이 지난 PC에만 뜨던 Runtime error 217","description":"강의실 PC를 켜 두면 가끔 뜨는 오류 창을 따라갔습니다. 외부 관리 프로그램이 52초마다 죽고 있었고, 켠 지 53~57시간 뒤에 시작됐습니다. 세션에 하나뿐인 Windows 전역 아톰 테이블이 16,320개로 꽉 차 있었습니다.","datePublished":"2026-12-28T00:00:00.000Z","dateModified":"2026-12-28T00:00:00.000Z","author":{"@type":"Person","name":"임석현","url":"https://chunwol.github.io/"},"mainEntityOfPage":"https://chunwol.github.io/blog/global-atom-table-runtime-error-217/","keywords":"Windows, Delphi, PowerShell, 디버깅"}</script><script>document.documentElement.classList.add('js');</script><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="/_astro/Base.BrA-0EA-.css"><style>.toc[data-astro-cid-7k3pnqyz]{font-size:var(--fs-sm);line-height:1.55}p[data-astro-cid-7k3pnqyz]{color:var(--text-3);margin-bottom:10px}ol[data-astro-cid-7k3pnqyz]{border-left:1px solid var(--line);margin:0;padding:0;list-style:none}li[data-astro-cid-7k3pnqyz]{padding:4px 0 4px 14px}li[data-astro-cid-7k3pnqyz].d3{padding-left:28px}a[data-astro-cid-7k3pnqyz]{color:var(--text-2);text-decoration:none}a[data-astro-cid-7k3pnqyz]:hover,a[data-astro-cid-7k3pnqyz].active{color:var(--amber)}.layout[data-astro-cid-zg7dkzxc]{grid-template-columns:minmax(0, var(--prose)) minmax(0, 1fr);gap:72px;padding-block:clamp(40px,7vw,80px);display:grid}.head[data-astro-cid-zg7dkzxc]{margin-bottom:48px}.back[data-astro-cid-zg7dkzxc]{font-size:var(--fs-sm);color:var(--text-3);text-decoration:none}.back[data-astro-cid-zg7dkzxc]:hover{color:var(--amber)}h1[data-astro-cid-zg7dkzxc]{letter-spacing:-.035em;margin-top:20px;font-size:clamp(1.75rem,4.5vw,2.5rem);line-height:1.25}.meta[data-astro-cid-zg7dkzxc]{font-size:var(--fs-sm);color:var(--text-3);font-variant-numeric:tabular-nums;flex-wrap:wrap;gap:16px;margin-top:18px;display:flex}.tech-list[data-astro-cid-zg7dkzxc]{margin-top:12px}.side[data-astro-cid-zg7dkzxc]{padding-top:150px}.sticky[data-astro-cid-zg7dkzxc]{top:calc(var(--header-h) + 32px);position:sticky}.backlinks[data-astro-cid-zg7dkzxc]{border:1px solid var(--line);border-radius:8px;margin-top:72px;padding:20px 22px}.backlinks[data-astro-cid-zg7dkzxc] h2[data-astro-cid-zg7dkzxc]{font-size:var(--fs-body);color:var(--text-2);margin-bottom:10px;font-weight:600}.backlinks[data-astro-cid-zg7dkzxc] ul[data-astro-cid-zg7dkzxc]{margin:0;padding-left:1.2em}.pager[data-astro-cid-zg7dkzxc]{border-top:1px solid var(--line);grid-template-columns:1fr 1fr;gap:16px;margin-top:56px;padding-top:24px;display:grid}.pager[data-astro-cid-zg7dkzxc] a[data-astro-cid-zg7dkzxc]{font-size:var(--fs-body);flex-direction:column;gap:4px;font-weight:500;text-decoration:none;display:flex}.pager[data-astro-cid-zg7dkzxc] a[data-astro-cid-zg7dkzxc]:hover{color:var(--amber)}.pager[data-astro-cid-zg7dkzxc] span[data-astro-cid-zg7dkzxc]{font-size:var(--fs-sm);color:var(--text-3);font-weight:400}.pager[data-astro-cid-zg7dkzxc] .newer[data-astro-cid-zg7dkzxc]{text-align:right}@media (width<=1080px){.layout[data-astro-cid-zg7dkzxc]{grid-template-columns:minmax(0,1fr);gap:0}.side[data-astro-cid-zg7dkzxc]{display:none}}@media (width<=720px){.layout[data-astro-cid-zg7dkzxc]{padding-block:22px 44px}.head[data-astro-cid-zg7dkzxc]{margin-bottom:26px}h1[data-astro-cid-zg7dkzxc]{margin-top:12px;font-size:1.5rem;line-height:1.35}.meta[data-astro-cid-zg7dkzxc]{gap:6px 12px;margin-top:12px}.tech-list[data-astro-cid-zg7dkzxc]{margin-top:10px}.backlinks[data-astro-cid-zg7dkzxc]{margin-top:40px;padding:14px}.pager[data-astro-cid-zg7dkzxc]{grid-template-columns:1fr;gap:10px;margin-top:36px}.pager[data-astro-cid-zg7dkzxc] a[data-astro-cid-zg7dkzxc]{border:1px solid var(--line);background:var(--bg-raised);border-radius:10px;padding:11px 13px}.pager[data-astro-cid-zg7dkzxc] .newer[data-astro-cid-zg7dkzxc]{text-align:left}}
+</style></head><body data-astro-cid-hkbrpulz><canvas class="wave-bg" data-wave data-intensity="0.45" aria-hidden="true" data-astro-cid-q2427xuc></canvas><script type="module" src="/_astro/WaveBackground.astro_astro_type_script_index_0_lang.FeYUiUtD.js"></script><a class="skip" href="#main" data-astro-cid-hkbrpulz>본문으로 건너뛰기</a><header class="site-header" data-site-header data-astro-cid-nen7h5rs><div class="bar" data-astro-cid-nen7h5rs><a class="brand" href="/" data-astro-cid-nen7h5rs><span class="brand-name" data-astro-cid-nen7h5rs>임석현</span><span class="brand-handle" data-astro-cid-nen7h5rs>Chunwol</span></a><nav aria-label="주요 메뉴" data-astro-cid-nen7h5rs><ul data-astro-cid-nen7h5rs><li data-astro-cid-nen7h5rs><a href="/projects/" data-astro-cid-nen7h5rs>프로젝트</a></li><li data-astro-cid-nen7h5rs><a href="/blog/" aria-current="page" data-astro-cid-nen7h5rs>글</a></li><li data-astro-cid-nen7h5rs><a href="/#about" data-astro-cid-nen7h5rs>소개</a></li></ul><button class="search-trigger" type="button" data-open-search aria-label="검색 열기" data-astro-cid-nen7h5rs><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-nen7h5rs><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6" data-astro-cid-nen7h5rs></circle><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" data-astro-cid-nen7h5rs></path></svg><span class="search-label" data-astro-cid-nen7h5rs>검색</span><kbd class="search-kbd" data-kbd data-astro-cid-nen7h5rs>Ctrl K</kbd></button></nav></div></header><script>
+  (function () {
+    var header = document.querySelector('[data-site-header]');
+    if (!header) return;
+    var update = function () {
+      header.classList.toggle('is-scrolled', window.scrollY > 8);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  })();
+</script><main id="main" data-astro-cid-hkbrpulz><div class="wrap layout" data-astro-cid-zg7dkzxc><article data-pagefind-body data-pagefind-filter="type:글" data-astro-cid-zg7dkzxc><header class="head" data-astro-cid-zg7dkzxc><a class="back" href="/blog/" data-pagefind-ignore data-astro-cid-zg7dkzxc>글 목록</a><h1 data-astro-cid-zg7dkzxc>켜 둔 지 이틀이 지난 PC에만 뜨던 Runtime error 217</h1><p class="meta" data-pagefind-ignore data-astro-cid-zg7dkzxc><time datetime="2026-12-28T00:00:00.000Z" data-astro-cid-zg7dkzxc>2026.12.28</time><span data-astro-cid-zg7dkzxc>4분 분량</span></p><ul class="tech-list" data-pagefind-ignore data-astro-cid-zg7dkzxc><li data-astro-cid-zg7dkzxc><a href="/tags/windows/" data-astro-cid-zg7dkzxc>Windows</a></li><li data-astro-cid-zg7dkzxc><a href="/tags/delphi/" data-astro-cid-zg7dkzxc>Delphi</a></li><li data-astro-cid-zg7dkzxc><a href="/tags/powershell/" data-astro-cid-zg7dkzxc>PowerShell</a></li><li data-astro-cid-zg7dkzxc><a href="/tags/디버깅/" data-astro-cid-zg7dkzxc>디버깅</a></li></ul></header><div class="prose" data-astro-cid-zg7dkzxc><p>강의실 PC를 켜 둔 채로 두면 가끔 이런 창이 떠 있습니다.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Error</span></span>
+<span class="line"><span>Runtime error 217 at 0040EC16</span></span></code></pre>
+<p>어느 프로그램이 띄운 창인지는 적혀 있지 않습니다. 켜져 있는 PC 두 대의 이벤트 기록부터 AI 에이전트와 함께 읽었습니다. “가끔”이 아니었습니다. 같은 프로그램이 52초마다 죽고 있었습니다.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>10:33:51  예외 코드 0x0eedfade</span></span>
+<span class="line"><span>10:34:43  예외 코드 0x0eedfade</span></span>
+<span class="line"><span>10:35:35  예외 코드 0x0eedfade</span></span></code></pre>
+<p><code>0x0eedfade</code>는 Delphi로 만든 프로그램이 내는 예외 코드입니다. 죽은 것은 강의실에 깔려 있는 다른 회사의 PC 관리 프로그램이었습니다. 창에 나온 <code>0040EC16</code>을 그 실행 파일에서 찾아보니, 오류 번호를 예외에 담아 던지는 호출 바로 다음 자리였습니다. 주소만으로는 어떤 Windows 함수가 왜 실패했는지 알 수 없습니다.</p>
+<h2 id="켠-시각은-달라도-첫-오류까지는-5357시간">켠 시각은 달라도 첫 오류까지는 53~57시간</h2>
+<p>강의실 네 곳에서 학생 PC를 세 대씩 골라, 마지막으로 켠 시각과 첫 오류 시각을 비교했습니다. PC 설정은 건드리지 않고 읽기만 했습니다.</p>
+<table>
+<thead>
+<tr>
+<th>강의실</th>
+<th>켠 뒤 첫 오류까지</th>
+<th>그 뒤 죽은 횟수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>56.0 / 56.5 / 57.3시간</td>
+<td>1,042 / 1,002 / 962</td>
+</tr>
+<tr>
+<td>B</td>
+<td>55.5 / 55.7 / 56.0시간</td>
+<td>885 / 879 / 870</td>
+</tr>
+<tr>
+<td>C</td>
+<td>52.7 / 52.8 / 53.1시간</td>
+<td>8,402 / 8,401 / 8,379</td>
+</tr>
+<tr>
+<td>D</td>
+<td>7일째 없음</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>켠 날도 시각도 다른데 걸린 시간은 비슷합니다. 무언가 조금씩 쌓이다가 이쯤에서 넘친다고 봤습니다.</p>
+<p>D 강의실만 멀쩡한 이유는 프로그램이 시작된 시각에서 보였습니다. D의 학생용 프로그램은 7일 전 부팅 직후에 뜬 그대로였습니다. 나머지 세 곳의 아홉 대는 조회한 순간 모두 뜬 지 1분이 안 된 상태였습니다. A와 B는 교사용 PC가 꺼져 있었고, C는 교사용 PC가 켜져 있는데 서버 프로그램만 떠 있지 않았습니다. 서버를 찾지 못한 학생용 프로그램이 계속 다시 시작되는 것으로 보입니다. 무엇이 다시 시작시키는지는 코드로 확인하지 못했습니다.</p>
+<h2 id="처음-센-표는-반만-차-있었다">처음 센 표는 반만 차 있었다</h2>
+<p>다시 시작할 때마다 남는 것으로 아톰을 의심했습니다. Windows는 문자열을 등록하면 0xC000~0xFFFF 사이의 번호를 하나 줍니다. 이 번호가 아톰이고, 표 하나에 최대 16,384개까지 들어갑니다.</p>
+<p>아톰 테이블은 하나가 아닙니다. 먼저 창 메시지 이름이 들어가는 사용자 아톰 테이블을 셌습니다.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>D(정상)    544</span></span>
+<span class="line"><span>A        3,837   그중 ControlOfs… 3,315</span></span>
+<span class="line"><span>C        8,843   그중 ControlOfs… 8,339</span></span></code></pre>
+<p><code>ControlOfs</code> 뒤에 16진수가 붙은 이름은 Delphi 화면 라이브러리가 프로그램을 띄울 때마다 새로 만듭니다. 새고 있는 것은 맞는데 가장 많은 C도 절반 남짓입니다. 이 표가 넘쳐서 죽는다고 할 수는 없었습니다.</p>
+<p>같은 이름을 전역 아톰 테이블에서 다시 세고, 이번에는 새 이름을 하나 넣어 봤습니다.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>            들어 있는 수   새 이름 넣기</span></span>
+<span class="line"><span>D(정상)          129       됨</span></span>
+<span class="line"><span>A, B, C       16,320       실패, 오류 8</span></span></code></pre>
+<p>세 강의실에서 한 대씩 잰 값이 모두 16,320이었습니다. 오류 8은 <code>ERROR_NOT_ENOUGH_MEMORY</code>입니다. 안에 든 이름은 <code>ControlOfs…</code>, <code>WndProcPtr…</code>, <code>Delphi…</code>가 각각 5,400개 안팎이었고, 정상 PC에는 네 개씩 있었습니다. 52초에 한 번씩 57시간이면 3,900번쯤 됩니다. 한 번 다시 뜰 때 이름이 네 개꼴로 남은 셈입니다.</p>
+<p>표가 찬 뒤에는 뜨자마자 이름을 등록하지 못해 죽고, 다시 띄워지면 52초 뒤에 또 죽는다고 보면 앞의 숫자가 모두 맞습니다.</p>
+<h2 id="내-pc의-표를-세는-스크립트">내 PC의 표를 세는 스크립트</h2>
+<p>전역 아톰 테이블은 <a href="https://learn.microsoft.com/en-us/archive/blogs/ntdebugging/identifying-global-atom-table-leaks">로그인 세션마다 따로</a> 있습니다. SYSTEM 계정으로 원격 실행하면 엉뚱한 세션의 표를 세게 되므로, 강의실에서는 로그인한 사용자로 돌렸습니다. 아래는 읽는 부분만 남긴 것입니다.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#005CC5">Add-Type</span><span style="color:#D73A49"> -</span><span style="color:#24292E">Namespace Win </span><span style="color:#D73A49">-</span><span style="color:#24292E">Name Atom </span><span style="color:#D73A49">-</span><span style="color:#24292E">MemberDefinition </span><span style="color:#032F62">@'</span></span>
+<span class="line"><span style="color:#032F62">[DllImport("kernel32.dll", CharSet = CharSet.Unicode)]</span></span>
+<span class="line"><span style="color:#032F62">public static extern uint GlobalGetAtomName(ushort atom, System.Text.StringBuilder name, int size);</span></span>
+<span class="line"><span style="color:#032F62">'@</span></span>
+<span class="line"><span style="color:#24292E">$name </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> New-Object</span><span style="color:#24292E"> Text.StringBuilder </span><span style="color:#005CC5">300</span></span>
+<span class="line"><span style="color:#24292E">$names </span><span style="color:#D73A49">=</span><span style="color:#D73A49"> foreach</span><span style="color:#24292E"> ($i </span><span style="color:#D73A49">in</span><span style="color:#005CC5"> 0xC000</span><span style="color:#D73A49">..</span><span style="color:#005CC5">0xFFFF</span><span style="color:#24292E">) {</span></span>
+<span class="line"><span style="color:#D73A49">    if</span><span style="color:#24292E"> ([</span><span style="color:#D73A49">Win.Atom</span><span style="color:#24292E">]::GlobalGetAtomName($i</span><span style="color:#D73A49">,</span><span style="color:#24292E"> $name</span><span style="color:#D73A49">,</span><span style="color:#005CC5"> 300</span><span style="color:#24292E">)) { $name.ToString() </span><span style="color:#D73A49">-replace</span><span style="color:#032F62"> '[0-9A-F]{6,}'</span><span style="color:#D73A49">,</span><span style="color:#032F62"> '#'</span><span style="color:#24292E"> }</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"><span style="color:#032F62">"</span><span style="color:#D73A49">$</span><span style="color:#032F62">(</span><span style="color:#D73A49">@</span><span style="color:#032F62">(</span><span style="color:#24292E">$names</span><span style="color:#032F62">).Count)</span><span style="color:#032F62"> / 16384"</span></span>
+<span class="line"><span style="color:#24292E">$names </span><span style="color:#D73A49">|</span><span style="color:#005CC5"> Group-Object</span><span style="color:#D73A49"> |</span><span style="color:#005CC5"> Sort-Object</span><span style="color:#24292E"> Count </span><span style="color:#D73A49">-</span><span style="color:#24292E">Descending </span><span style="color:#D73A49">|</span><span style="color:#005CC5"> Select-Object</span><span style="color:#D73A49"> -</span><span style="color:#24292E">First </span><span style="color:#005CC5">5</span><span style="color:#24292E"> Count</span><span style="color:#D73A49">,</span><span style="color:#24292E"> Name</span></span></code></pre>
+<p>제 개발 PC에서는 289개가 나왔습니다. 만 개를 넘고 같은 이름이 수천 개씩 쌓여 있다면 그 이름을 만드는 프로그램이 범인입니다.</p>
+<h2 id="고칠-코드는-제-것이-아니었다">고칠 코드는 제 것이 아니었다</h2>
+<p>죽는 프로그램은 외부 제품이고 PC 복구 보호까지 맡고 있어서 끄거나 막을 수 없습니다. 남는 방법은 표가 차지 않게 하는 것입니다. 표는 세션에 딸려 있으니 다시 시작하거나 로그오프하면 비워집니다. 이틀을 넘기기 전에 학생 PC를 한 번 다시 시작하면 53시간에 닿지 않습니다. 교사용 PC의 서버 프로그램도 켜 둬야 합니다.</p>
+<p>C 강의실에서 서버 프로그램을 켜면 다시 시작이 정말 멈추는지는 아직 해 보지 않았습니다. 정상인 D와 다른 점이 그것이었다는 데까지가 확인한 내용입니다.</p>
+<p>전역 아톰 테이블은 같은 세션의 다른 프로그램도 함께 씁니다. 꽉 찬 PC에서는 이 관리 프로그램과 상관없는 프로그램도 시작하다가 실패할 수 있습니다.</p>
+</div><p class="visually-hidden" data-astro-cid-zg7dkzxc>태그: Windows, Delphi, PowerShell, 디버깅</p><nav class="pager" aria-label="이전, 다음 글" data-pagefind-ignore data-astro-cid-zg7dkzxc><a href="/blog/block-exe-by-name-windows-files/" data-astro-cid-zg7dkzxc><span data-astro-cid-zg7dkzxc>이전 글</span>실행을 막을 이름이 윈도우 것인지 가리는 검사를 세 번 고쳤다</a></nav></article><aside class="side" data-astro-cid-zg7dkzxc><div class="sticky" data-astro-cid-zg7dkzxc><nav class="toc" aria-label="목차" data-astro-cid-7k3pnqyz><p data-astro-cid-7k3pnqyz>목차</p><ol data-astro-cid-7k3pnqyz><li class="d2" data-astro-cid-7k3pnqyz><a href="#켠-시각은-달라도-첫-오류까지는-5357시간" data-astro-cid-7k3pnqyz>켠 시각은 달라도 첫 오류까지는 53~57시간</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#처음-센-표는-반만-차-있었다" data-astro-cid-7k3pnqyz>처음 센 표는 반만 차 있었다</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#내-pc의-표를-세는-스크립트" data-astro-cid-7k3pnqyz>내 PC의 표를 세는 스크립트</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#고칠-코드는-제-것이-아니었다" data-astro-cid-7k3pnqyz>고칠 코드는 제 것이 아니었다</a></li></ol></nav></div></aside></div></main><footer class="site-footer" data-astro-cid-jo6i4kqk><div class="wrap row" data-astro-cid-jo6i4kqk><p data-astro-cid-jo6i4kqk>© 2026 임석현</p><ul data-astro-cid-jo6i4kqk><li data-astro-cid-jo6i4kqk><a href="https://github.com/chunwol" data-astro-cid-jo6i4kqk>GitHub</a></li><li data-astro-cid-jo6i4kqk><a href="mailto:chunwol@kakao.com" data-astro-cid-jo6i4kqk>Email</a></li><li data-astro-cid-jo6i4kqk><a href="/rss.xml" data-astro-cid-jo6i4kqk>RSS</a></li></ul></div></footer><dialog id="search" class="search" aria-label="사이트 검색" data-astro-cid-e66w4awt><div class="panel" data-astro-cid-e66w4awt><div class="field" data-astro-cid-e66w4awt><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-e66w4awt><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6" data-astro-cid-e66w4awt></circle><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" data-astro-cid-e66w4awt></path></svg><input type="search" placeholder="글, 프로젝트, 기술 이름으로 찾기" autocomplete="off" spellcheck="false" aria-label="검색어" aria-controls="search-results" data-astro-cid-e66w4awt><button type="button" class="close" data-close aria-label="검색 닫기" data-astro-cid-e66w4awt><kbd data-astro-cid-e66w4awt>Esc</kbd></button></div><div class="filters" role="tablist" aria-label="검색 범위" data-astro-cid-e66w4awt><button type="button" role="tab" data-filter="" aria-selected="true" data-astro-cid-e66w4awt>전체</button><button type="button" role="tab" data-filter="글" aria-selected="false" data-astro-cid-e66w4awt>글</button><button type="button" role="tab" data-filter="프로젝트" aria-selected="false" data-astro-cid-e66w4awt>프로젝트</button></div><p class="status" data-status aria-live="polite" data-astro-cid-e66w4awt></p><ol id="search-results" class="results" data-results data-astro-cid-e66w4awt></ol></div></dialog><script type="module" src="/_astro/SearchDialog.astro_astro_type_script_index_0_lang.WdYbkzOo.js"></script><dialog class="lightbox" aria-label="이미지 크게 보기" data-pagefind-ignore data-astro-cid-utnzf2kr><div class="stage" data-astro-cid-utnzf2kr><img alt="" data-lb-img data-astro-cid-utnzf2kr></div><div class="bar" data-astro-cid-utnzf2kr><p class="caption" data-lb-caption data-astro-cid-utnzf2kr></p><span class="count" data-lb-count data-astro-cid-utnzf2kr></span><div class="nav" data-astro-cid-utnzf2kr><button type="button" data-lb-prev aria-label="이전 이미지" data-astro-cid-utnzf2kr><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-utnzf2kr><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-utnzf2kr></path></svg></button><button type="button" data-lb-next aria-label="다음 이미지" data-astro-cid-utnzf2kr><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-utnzf2kr><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-utnzf2kr></path></svg></button><button type="button" data-lb-close aria-label="닫기" data-astro-cid-utnzf2kr><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-utnzf2kr><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" data-astro-cid-utnzf2kr></path></svg></button></div></div></dialog><script type="module">var e=document.querySelector(`dialog.lightbox`);if(e){let t=e.querySelector(`[data-lb-img]`),n=e.querySelector(`[data-lb-caption]`),r=e.querySelector(`[data-lb-count]`),i=e.querySelector(`[data-lb-prev]`),a=e.querySelector(`[data-lb-next]`);[...document.querySelectorAll(`.prose img`)].filter(e=>!e.closest(`a`)).forEach(e=>{e.dataset.lightbox=e.currentSrc||e.src,e.dataset.caption=e.alt,e.classList.add(`zoomable`)});let o=[...document.querySelectorAll(`[data-lightbox]`)],s=0,c=e=>{s=(e+o.length)%o.length;let c=o[s];t.src=c.dataset.lightbox,t.alt=c.dataset.caption??``,n.textContent=c.dataset.caption??``,r.textContent=o.length>1?`${s+1} / ${o.length}`:``,i.hidden=a.hidden=o.length<2};o.forEach((t,n)=>{t.addEventListener(`click`,()=>{c(n),e.showModal()})}),i.addEventListener(`click`,()=>c(s-1)),a.addEventListener(`click`,()=>c(s+1)),e.querySelector(`[data-lb-close]`).addEventListener(`click`,()=>e.close()),e.addEventListener(`click`,t=>{(t.target===e||t.target.classList.contains(`stage`))&&e.close()}),e.addEventListener(`keydown`,e=>{e.key===`ArrowLeft`&&c(s-1),e.key===`ArrowRight`&&c(s+1)}),e.addEventListener(`close`,()=>{t.removeAttribute(`src`)})}</script><script>
+      (function () {
+        var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce || !('IntersectionObserver' in window)) return;
+        var targets = document.querySelectorAll('main .hero > *, main .section .wrap > *');
+        if (!targets.length) return;
+        var seen = new Map();
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          });
+        }, { threshold: 0.01, rootMargin: '0px 0px 8% 0px' });
+        targets.forEach(function (el) {
+          var parent = el.parentElement;
+          var n = seen.get(parent) || 0;
+          seen.set(parent, n + 1);
+          el.style.setProperty('--d', Math.min(n, 6) * 70 + 'ms');
+          el.classList.add('reveal');
+          io.observe(el);
+        });
+
+        var hero = document.querySelector('main .hero');
+        if (hero && matchMedia('(hover: hover)').matches) {
+          var frame = 0;
+          addEventListener('pointermove', function (e) {
+            if (frame) return;
+            frame = requestAnimationFrame(function () {
+              frame = 0;
+              hero.style.setProperty('--px', ((e.clientX / innerWidth) * 2 - 1).toFixed(3));
+              hero.style.setProperty('--py', ((e.clientY / innerHeight) * 2 - 1).toFixed(3));
+            });
+          }, { passive: true });
+        }
+      })();
+    </script><script>
+      (function () {
+        var tables = document.querySelectorAll('.prose table');
+        if (!tables.length) return;
+        var wraps = [];
+        tables.forEach(function (table) {
+          var wrap = table.closest('.table-scroll');
+          if (!wrap) {
+            wrap = document.createElement('div');
+            wrap.className = 'table-scroll';
+            table.parentNode.insertBefore(wrap, table);
+            wrap.appendChild(table);
+          }
+          var firstRow = table.querySelector('thead tr') || table.querySelector('tr');
+          var cols = firstRow ? firstRow.children.length : 0;
+          if (cols) wrap.setAttribute('data-cols', String(cols));
+          if (cols >= 4) wrap.setAttribute('data-wide', 'true');
+          wraps.push(wrap);
+        });
+        function updateScrollState() {
+          wraps.forEach(function (w) {
+            if (w.scrollWidth > w.clientWidth + 2) {
+              w.setAttribute('data-scrollable', 'true');
+            } else {
+              w.removeAttribute('data-scrollable');
+            }
+          });
+        }
+        updateScrollState();
+        addEventListener('resize', updateScrollState, { passive: true });
+      })();
+    </script><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.DYTYaYY_.js"></script></body></html><script type="module">var e=[...document.querySelectorAll(`.toc a`)];if(e.length){let t=e.map(e=>document.getElementById(decodeURIComponent(e.hash.slice(1)))).filter(e=>!!e),n=new IntersectionObserver(t=>{for(let n of t)n.isIntersecting&&e.forEach(e=>e.classList.toggle(`active`,decodeURIComponent(e.hash.slice(1))===n.target.id))},{rootMargin:`-80px 0px -70% 0px`});t.forEach(e=>n.observe(e))}</script>

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://chwl.kro.kr/sitemap-index.xml
+Sitemap: https://chunwol.github.io/sitemap-index.xml
