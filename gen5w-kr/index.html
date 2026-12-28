@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chunwol.github.io/gen5w-kr/">
-<meta name="theme-color" content="#0B0D11">
+<meta name="theme-color" content="#f8fafc">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="has-hero">
 <a class="skip" href="#main">본문으로 가기</a>
 
 <header class="top" data-scrolled="0">
@@ -106,15 +106,12 @@
   <!-- Plane 3: Foreground Kona Gen5W instrument cowl & HUD combiner hood silhouette -->
   <div class="hero-layer z-near" aria-hidden="true">
     <svg viewBox="0 0 1600 220" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Outer dash top contour & dual-binnacle Kona cockpit cowl -->
-      <path d="M-20 220 L-20 144 C120 128 240 76 420 68 C580 61 680 76 760 112 L860 118 C1020 112 1220 96 1440 120 L1620 142 L1620 220 Z" fill="#0E121A"/>
-      <path d="M-20 144 C120 128 240 76 420 68 C580 61 680 76 760 112 L860 118 C1020 112 1220 96 1440 120 L1620 142" stroke="#242C3D" stroke-width="1.5"/>
-      <!-- Driver-side HUD combiner projection recess -->
-      <path d="M310 108 L530 108 L565 138 L275 138 Z" fill="#090C11" stroke="#242C3D" stroke-width="1.2"/>
-      <line x1="336" y1="122" x2="504" y2="122" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round"/>
-      <!-- 10.25-inch wide Gen5W center display housing upper bezel -->
-      <path d="M892 146 L1288 146 C1300 146 1308 154 1308 166 L1308 220 L872 220 L872 166 C872 154 880 146 892 146 Z" fill="#131822" stroke="#242C3D" stroke-width="1.5"/>
-      <line x1="904" y1="168" x2="1276" y2="168" stroke="#1E2738" stroke-width="1"/>
+      <!-- Subtle cockpit dash silhouette tucked behind horizon curve -->
+      <path d="M290 112 L530 112 L558 158 L262 158 Z" fill="rgba(11, 17, 29, 0.72)" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.2"/>
+      <line x1="330" y1="126" x2="490" y2="126" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
+      <path d="M892 128 L1288 128 C1300 128 1308 136 1308 148 L1308 188 L872 188 L872 148 C872 136 880 128 892 128 Z" fill="#0d1524" fill-opacity="0.78" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.2"/>
+      <!-- Foreground curve transitioning smoothly into bright #f8fafc body (drawn on top) -->
+      <path d="M-20 220 L-20 156 C240 120 520 132 800 152 C1100 172 1380 128 1620 148 L1620 220 Z" fill="#f8fafc"/>
     </svg>
   </div>
 </section>
@@ -210,84 +207,84 @@
         <svg viewBox="0 0 1040 384" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="iPhone CarPlay와 차 안 순정 HAF v4 지도가 Gen5W KR 코어 브리지를 거쳐 순정 계기판 HUD의 0xF1 차선, 0xF2 회전 목록, PE_00 터널 신호 및 1280에서 1920 동적 화면 전환으로 이어지는 신호 경로도">
           <defs>
             <marker id="arr-cyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-              <path d="M1 1.5 L8.5 5 L1 8.5" stroke="#38BDF8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M1 1.5 L8.5 5 L1 8.5" stroke="#0284C7" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
             </marker>
             <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-              <path d="M1 1.5 L8.5 5 L1 8.5" stroke="#94A3B8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M1 1.5 L8.5 5 L1 8.5" stroke="#475569" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
             </marker>
           </defs>
 
-          <!-- Background matte keynote ground -->
-          <rect width="1040" height="384" fill="#0B0D11"/>
+          <!-- Clean bright editorial surface -->
+          <rect width="1040" height="384" rx="12" fill="#FFFFFF"/>
 
           <!-- Stage guide hairlines -->
-          <line x1="276" y1="24" x2="276" y2="360" stroke="#242C3D" stroke-width="1" stroke-dasharray="3 6"/>
-          <line x1="600" y1="24" x2="600" y2="360" stroke="#242C3D" stroke-width="1" stroke-dasharray="3 6"/>
+          <line x1="276" y1="24" x2="276" y2="360" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 6"/>
+          <line x1="600" y1="24" x2="600" y2="360" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 6"/>
 
-          <!-- Column direct headers (sentence case, muted ink) -->
-          <text x="16" y="34" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" font-weight="600">입력 소스</text>
-          <text x="296" y="34" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" font-weight="600">차량 내 중계 및 매칭</text>
-          <text x="620" y="34" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" font-weight="600">순정 출력 대상</text>
+          <!-- Column direct headers -->
+          <text x="16" y="34" fill="#475569" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" font-weight="600">입력 소스</text>
+          <text x="296" y="34" fill="#475569" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" font-weight="600">차량 내 중계 및 매칭</text>
+          <text x="620" y="34" fill="#475569" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" font-weight="600">순정 출력 대상</text>
 
           <!-- Input 1: iPhone CarPlay -->
-          <rect x="16" y="60" width="240" height="122" rx="8" fill="#131822" stroke="#38BDF8" stroke-width="1.25"/>
-          <text x="32" y="90" fill="#F1F5F9" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="16" font-weight="700">iPhone CarPlay</text>
-          <text x="32" y="114" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">네이버 · 카카오내비 · 티맵</text>
-          <text x="32" y="142" fill="#38BDF8" font-family="IBM Plex Mono, monospace" font-size="14">iAP2 0x78~0x7A</text>
-          <text x="32" y="164" fill="#94A3B8" font-family="IBM Plex Mono, monospace" font-size="14">BTCM · 5GHz AP</text>
+          <rect x="16" y="60" width="240" height="122" rx="10" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.5"/>
+          <text x="32" y="90" fill="#0F172A" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="16" font-weight="700">iPhone CarPlay</text>
+          <text x="32" y="114" fill="#334155" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">네이버 · 카카오내비 · 티맵</text>
+          <text x="32" y="142" fill="#0369A1" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600">iAP2 0x78~0x7A</text>
+          <text x="32" y="164" fill="#475569" font-family="IBM Plex Mono, monospace" font-size="14">BTCM · 5GHz AP</text>
 
           <!-- Input 2: Stock On-device HAF v4 Map -->
-          <rect x="16" y="210" width="240" height="128" rx="8" fill="#131822" stroke="#242C3D" stroke-width="1.25"/>
-          <text x="32" y="240" fill="#F1F5F9" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="16" font-weight="700">순정 지도 HAF v4</text>
-          <text x="32" y="264" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">차 안 저장소 읽기 전용 + 5Hz GPS</text>
-          <text x="32" y="294" fill="#94A3B8" font-family="IBM Plex Mono, monospace" font-size="14">VIT_KOR_LE_3D.hafp*</text>
-          <text x="32" y="316" fill="#94A3B8" font-family="IBM Plex Mono, monospace" font-size="14">VIT_KOR_LE_TP.hafaip</text>
+          <rect x="16" y="210" width="240" height="128" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.25"/>
+          <text x="32" y="240" fill="#0F172A" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="16" font-weight="700">순정 지도 HAF v4</text>
+          <text x="32" y="264" fill="#334155" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">차 안 저장소 읽기 전용 + 5Hz GPS</text>
+          <text x="32" y="294" fill="#475569" font-family="IBM Plex Mono, monospace" font-size="14">VIT_KOR_LE_3D.hafp*</text>
+          <text x="32" y="316" fill="#475569" font-family="IBM Plex Mono, monospace" font-size="14">VIT_KOR_LE_TP.hafaip</text>
 
           <!-- Connectors: Inputs -> Core Bridge -->
-          <path d="M256 121 H310" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arr-cyan)"/>
-          <path d="M256 274 H310" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+          <path d="M256 121 H310" stroke="#0284C7" stroke-width="2" marker-end="url(#arr-cyan)"/>
+          <path d="M256 274 H310" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-muted)"/>
 
           <!-- Center Node: Gen5W KR Core Bridge -->
-          <rect x="316" y="76" width="262" height="244" rx="8" fill="#131822" stroke="#38BDF8" stroke-width="1.5"/>
-          <text x="336" y="108" fill="#F1F5F9" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="16" font-weight="700">Gen5W KR 코어 브리지</text>
-          <text x="336" y="132" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">BTCM · 순정 AP 브로커 · HUD 리스</text>
-          <line x1="336" y1="150" x2="558" y2="150" stroke="#242C3D" stroke-width="1"/>
+          <rect x="316" y="76" width="262" height="244" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.75"/>
+          <text x="336" y="108" fill="#0F172A" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="16" font-weight="700">Gen5W KR 코어 브리지</text>
+          <text x="336" y="132" fill="#475569" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">BTCM · 순정 AP 브로커 · HUD 리스</text>
+          <line x1="336" y1="150" x2="558" y2="150" stroke="#E2E8F0" stroke-width="1"/>
 
-          <text x="336" y="176" fill="#F1F5F9" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" font-weight="600">교차로 채점 및 순정 각도 보정</text>
-          <text x="336" y="198" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">3회전 연쇄 · 표지판 대조 · 22.5° 보정</text>
+          <text x="336" y="176" fill="#0F172A" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" font-weight="600">교차로 채점 및 순정 각도 보정</text>
+          <text x="336" y="198" fill="#475569" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">3회전 연쇄 · 표지판 대조 · 22.5° 보정</text>
 
           <!-- Fail-Closed guard callout inside center node (amber semantic) -->
-          <rect x="336" y="218" width="222" height="82" rx="6" fill="#1A2230" stroke="#F59E0B" stroke-width="1"/>
-          <text x="350" y="242" fill="#FCD34D" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" font-weight="600">90% 미만 자동 차단 (Fail-Closed)</text>
-          <text x="350" y="264" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">불확실 시 폰 안내 유지</text>
-          <text x="350" y="286" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">15초 리스 만료 시 순정 내비 복귀</text>
+          <rect x="336" y="218" width="222" height="82" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+          <text x="350" y="242" fill="#92400E" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" font-weight="700">90% 미만 자동 차단 (Fail-Closed)</text>
+          <text x="350" y="264" fill="#78350F" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">불확실 시 폰 안내 유지</text>
+          <text x="350" y="286" fill="#78350F" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">15초 리스 만료 시 순정 내비 복귀</text>
 
           <!-- Connectors: Core Bridge -> Outputs -->
-          <path d="M578 144 H622" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arr-cyan)"/>
-          <path d="M578 292 H622" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arr-cyan)"/>
+          <path d="M578 144 H622" stroke="#0284C7" stroke-width="2" marker-end="url(#arr-cyan)"/>
+          <path d="M578 292 H622" stroke="#0284C7" stroke-width="2" marker-end="url(#arr-cyan)"/>
 
           <!-- Output 1: Native Cluster / HUD (NavigationCluster IPC) -->
-          <rect x="628" y="58" width="396" height="176" rx="8" fill="#131822" stroke="#38BDF8" stroke-width="1.25"/>
-          <text x="648" y="88" fill="#F1F5F9" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="16" font-weight="700">순정 계기판 · HUD</text>
-          <text x="796" y="88" fill="#38BDF8" font-family="IBM Plex Mono, monospace" font-size="14">NavigationCluster IPC</text>
-          <line x1="648" y1="104" x2="1004" y2="104" stroke="#242C3D" stroke-width="1"/>
+          <rect x="628" y="58" width="396" height="176" rx="10" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.5"/>
+          <text x="648" y="88" fill="#0F172A" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="16" font-weight="700">순정 계기판 · HUD</text>
+          <text x="796" y="88" fill="#0369A1" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600">NavigationCluster IPC</text>
+          <line x1="648" y1="104" x2="1004" y2="104" stroke="#BAE6FD" stroke-width="1"/>
 
-          <text x="648" y="132" fill="#38BDF8" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600">0xF1</text>
-          <text x="708" y="132" fill="#F1F5F9" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">81B 차선 화살표 (최대 8차선 · 추천 강조)</text>
+          <text x="648" y="132" fill="#0369A1" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600">0xF1</text>
+          <text x="708" y="132" fill="#0F172A" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">81B 차선 화살표 (최대 8차선 · 추천 강조)</text>
 
-          <text x="648" y="162" fill="#38BDF8" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600">0xF2</text>
-          <text x="708" y="162" fill="#F1F5F9" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">다음 회전 3단 목록 · 300m 10단계 막대</text>
+          <text x="648" y="162" fill="#0369A1" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600">0xF2</text>
+          <text x="708" y="162" fill="#0F172A" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">다음 회전 3단 목록 · 300m 10단계 막대</text>
 
-          <text x="648" y="192" fill="#38BDF8" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600">PE_00</text>
-          <text x="708" y="192" fill="#F1F5F9" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">터널 진입 · 카메라 · 지하/고가차도 아이콘</text>
+          <text x="648" y="192" fill="#0369A1" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600">PE_00</text>
+          <text x="708" y="192" fill="#0F172A" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">터널 진입 · 카메라 · 지하/고가차도 아이콘</text>
 
-          <text x="648" y="218" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">자체 CAN 송신 없음 · 순정 서비스 경유</text>
+          <text x="648" y="218" fill="#475569" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">자체 CAN 송신 없음 · 순정 서비스 경유</text>
 
           <!-- Output 2: Dynamic Display 1280 -> 1920 -->
-          <rect x="628" y="252" width="396" height="88" rx="8" fill="#131822" stroke="#242C3D" stroke-width="1.25"/>
-          <text x="648" y="282" fill="#F1F5F9" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="16" font-weight="700">동적 화면 전환</text>
-          <text x="774" y="282" fill="#94A3B8" font-family="IBM Plex Mono, monospace" font-size="14">AirPlay viewAreas</text>
-          <text x="648" y="314" fill="#38BDF8" font-family="IBM Plex Mono, monospace" font-size="14">1280 × 720 (분할) &lt;-&gt; 1920 × 720 (전체)</text>
+          <rect x="628" y="252" width="396" height="88" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.25"/>
+          <text x="648" y="282" fill="#0F172A" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="16" font-weight="700">동적 화면 전환</text>
+          <text x="774" y="282" fill="#475569" font-family="IBM Plex Mono, monospace" font-size="14">AirPlay viewAreas</text>
+          <text x="648" y="314" fill="#0369A1" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600">1280 × 720 (분할) &lt;-&gt; 1920 × 720 (전체)</text>
         </svg>
       </div>
     </div>
@@ -353,62 +350,62 @@
         <svg viewBox="0 0 1040 364" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="부트로더, 커널, boot와 recovery 파티션, zygote, MICOM과 CAN은 건드리지 않고 안전 경계선 너머의 /system 지정 파일 8종과 /data 백업 영역만 원본 보존 후 변경하는 구조도">
           <defs>
             <marker id="arr-restore" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-              <path d="M1 1.5 L8.5 5 L1 8.5" stroke="#38BDF8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M1 1.5 L8.5 5 L1 8.5" stroke="#0284C7" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
             </marker>
           </defs>
 
-          <!-- Background matte keynote ground -->
-          <rect width="1040" height="364" fill="#0B0D11"/>
+          <!-- Clean light surface -->
+          <rect width="1040" height="364" rx="12" fill="#FFFFFF"/>
 
           <!-- Left Zone: Untouched Stock Partitions -->
-          <text x="16" y="34" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" font-weight="600">순정 보존 영역 (절대 미변경)</text>
+          <text x="16" y="34" fill="#475569" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" font-weight="600">순정 보존 영역 (절대 미변경)</text>
 
-          <g fill="#131822" stroke="#242C3D" stroke-width="1.25">
-            <rect x="16" y="54" width="388" height="58" rx="8"/>
-            <rect x="16" y="126" width="388" height="58" rx="8"/>
-            <rect x="16" y="198" width="388" height="58" rx="8"/>
-            <rect x="16" y="270" width="388" height="58" rx="8"/>
+          <g fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.25">
+            <rect x="16" y="54" width="388" height="58" rx="10"/>
+            <rect x="16" y="126" width="388" height="58" rx="10"/>
+            <rect x="16" y="198" width="388" height="58" rx="10"/>
+            <rect x="16" y="270" width="388" height="58" rx="10"/>
           </g>
 
-          <text x="34" y="88" fill="#F1F5F9" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="15" font-weight="600">Bootloader · Kernel</text>
-          <text x="320" y="88" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">변경 없음</text>
+          <text x="34" y="88" fill="#0F172A" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="15" font-weight="600">Bootloader · Kernel</text>
+          <text x="320" y="88" fill="#475569" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">변경 없음</text>
 
-          <text x="34" y="160" fill="#F1F5F9" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600">boot / recovery</text>
-          <text x="192" y="160" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">블록 장치 직접 쓰기 금지</text>
+          <text x="34" y="160" fill="#0F172A" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600">boot / recovery</text>
+          <text x="192" y="160" fill="#475569" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">블록 장치 직접 쓰기 금지</text>
 
-          <text x="34" y="232" fill="#F1F5F9" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600">zygote (app_process)</text>
-          <text x="320" y="232" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">순정 유지</text>
+          <text x="34" y="232" fill="#0F172A" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600">zygote (app_process)</text>
+          <text x="320" y="232" fill="#475569" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">순정 유지</text>
 
-          <text x="34" y="304" fill="#F1F5F9" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="15" font-weight="600">MICOM · CAN 버스 · 공식 SW 업데이트</text>
+          <text x="34" y="304" fill="#0F172A" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="15" font-weight="600">MICOM · CAN 버스 · 공식 SW 업데이트</text>
 
           <!-- Center Amber Safety Boundary Line -->
-          <line x1="464" y1="22" x2="464" y2="342" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6 5"/>
-          <rect x="414" y="144" width="100" height="62" rx="6" fill="#0B0D11" stroke="#F59E0B" stroke-width="1.25"/>
-          <text x="464" y="170" text-anchor="middle" fill="#FCD34D" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" font-weight="700">안전 경계</text>
-          <text x="464" y="192" text-anchor="middle" fill="#94A3B8" font-family="IBM Plex Mono, monospace" font-size="14">refused</text>
+          <line x1="464" y1="22" x2="464" y2="342" stroke="#D97706" stroke-width="2" stroke-dasharray="6 5"/>
+          <rect x="414" y="144" width="100" height="62" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.25"/>
+          <text x="464" y="170" text-anchor="middle" fill="#92400E" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" font-weight="700">안전 경계</text>
+          <text x="464" y="192" text-anchor="middle" fill="#78350F" font-family="IBM Plex Mono, monospace" font-size="14">refused</text>
 
           <!-- Right Zone: Inspected /system Patch & /data Backup -->
-          <text x="532" y="34" fill="#38BDF8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" font-weight="600">원본 해시 검사 후 변경 및 백업 영역</text>
+          <text x="532" y="34" fill="#0369A1" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" font-weight="700">원본 해시 검사 후 변경 및 백업 영역</text>
 
           <!-- /system box -->
-          <rect x="532" y="54" width="492" height="162" rx="8" fill="#131822" stroke="#38BDF8" stroke-width="1.25"/>
-          <text x="552" y="84" fill="#F1F5F9" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600">/system</text>
-          <text x="630" y="84" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">지정 파일만 교체 (원본 미일치 시 중단)</text>
-          <line x1="552" y1="98" x2="1004" y2="98" stroke="#242C3D" stroke-width="1"/>
-          <text x="552" y="124" fill="#F1F5F9" font-family="IBM Plex Mono, monospace" font-size="14">Iap2ServerApp.odex · libiap2session.so</text>
-          <text x="552" y="148" fill="#F1F5F9" font-family="IBM Plex Mono, monospace" font-size="14">HKMC_DiPO / GPM / WifiSettings.odex</text>
-          <text x="552" y="172" fill="#F1F5F9" font-family="IBM Plex Mono, monospace" font-size="14">libautoreceiver_infobank.so · libCarPlayAudio.so</text>
-          <text x="552" y="196" fill="#94A3B8" font-family="IBM Plex Mono, monospace" font-size="14">permissions/*.xml · build.prop · qb_runtime.sh</text>
+          <rect x="532" y="54" width="492" height="162" rx="10" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.5"/>
+          <text x="552" y="84" fill="#0F172A" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700">/system</text>
+          <text x="630" y="84" fill="#475569" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">지정 파일만 교체 (원본 미일치 시 중단)</text>
+          <line x1="552" y1="98" x2="1004" y2="98" stroke="#BAE6FD" stroke-width="1"/>
+          <text x="552" y="124" fill="#0F172A" font-family="IBM Plex Mono, monospace" font-size="14">Iap2ServerApp.odex · libiap2session.so</text>
+          <text x="552" y="148" fill="#0F172A" font-family="IBM Plex Mono, monospace" font-size="14">HKMC_DiPO / GPM / WifiSettings.odex</text>
+          <text x="552" y="172" fill="#0F172A" font-family="IBM Plex Mono, monospace" font-size="14">libautoreceiver_infobank.so · libCarPlayAudio.so</text>
+          <text x="552" y="196" fill="#475569" font-family="IBM Plex Mono, monospace" font-size="14">permissions/*.xml · build.prop · qb_runtime.sh</text>
 
           <!-- /data backup & restore box -->
-          <rect x="532" y="238" width="492" height="90" rx="8" fill="#131822" stroke="#242C3D" stroke-width="1.25"/>
-          <text x="552" y="268" fill="#F1F5F9" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600">/data/local/gen5w-portable</text>
-          <text x="812" y="268" fill="#38BDF8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" font-weight="600">순정 원본 보관</text>
-          <text x="552" y="294" fill="#94A3B8" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">부트가드 감시 · NEMESIS Uninstall 및 비상 복구 USB로 복원</text>
-          <text x="552" y="316" fill="#FCD34D" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">참고: 제거 훅 및 비상 복구 USB는 호스트 검증 (실차 미확인)</text>
+          <rect x="532" y="238" width="492" height="90" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.25"/>
+          <text x="552" y="268" fill="#0F172A" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600">/data/local/gen5w-portable</text>
+          <text x="812" y="268" fill="#0369A1" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" font-weight="700">순정 원본 보관</text>
+          <text x="552" y="294" fill="#334155" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">부트가드 감시 · NEMESIS Uninstall 및 비상 복구 USB로 복원</text>
+          <text x="552" y="316" fill="#92400E" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14">참고: 제거 훅 및 비상 복구 USB는 호스트 검증 (실차 미확인)</text>
 
           <!-- Bidirectional backup / restore arrow between /system and /data -->
-          <path d="M976 216 V238" stroke="#38BDF8" stroke-width="1.6" marker-start="url(#arr-restore)" marker-end="url(#arr-restore)"/>
+          <path d="M976 216 V238" stroke="#0284C7" stroke-width="1.8" marker-start="url(#arr-restore)" marker-end="url(#arr-restore)"/>
         </svg>
       </div>
     </div>
