@@ -215,7 +215,7 @@ button.main:hover:not(:disabled), .button.main:hover {
 .top nav a {
   display: inline-flex;
   align-items: center;
-  min-height: 38px;
+  min-height: 40px;
   padding: 0 14px;
   border-radius: 999px;
   color: var(--muted);
@@ -320,7 +320,7 @@ button.main:hover:not(:disabled), .button.main:hover {
   background: var(--surface-2);
 }
 .lab .panel button {
-  min-height: 38px;
+  min-height: 40px;
   padding: 0 16px;
   border: 0;
   border-radius: 0;

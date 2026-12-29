@@ -22,12 +22,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="./style.css?v=ops2026">
+<link rel="stylesheet" href="./style.css?v=my89ni2p">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 가기</a>
 <header class="top"><div><a class="name" href="./"><img src="./icon.svg" width="24" height="24" alt="">통합 강의실 관제</a><nav aria-label="홈페이지 메뉴"><a href="./features/">기능</a><a href="./install/">도입 안내</a><a href="./qna/">Q&amp;A</a><a class="try" href="./demo/">체험판</a></nav></div></header>
-
 <section class="hero">
   <div class="intro">
     <h1>강의실 PC 40대를 한 번에 켭니다</h1>
@@ -70,7 +69,7 @@
         <a class="more" href="demo/">체험판에서 직접 써 보기</a>
       </div>
     </div>
-    <picture class="shot"><source media="(max-width: 820px)" srcset="shots/home-rooms-phone.webp" width="854" height="402"><img src="shots/home-rooms.webp" srcset="shots/home-rooms-half.webp 864w, shots/home-rooms.webp 1728w" sizes="(max-width: 1200px) 94vw, 1120px" width="1728" height="515" loading="lazy" alt="강의실별 좌석표. 켜진 PC는 초록색, 고장 난 PC는 빨간색으로 표시된다."></picture>
+    <picture class="shot"><source media="(max-width: 820px)" srcset="shots/home-rooms-phone.webp" width="712" height="532"><img src="shots/home-rooms.webp" srcset="shots/home-rooms-half.webp 864w, shots/home-rooms.webp 1728w" sizes="(max-width: 1200px) 94vw, 1120px" width="1728" height="535" loading="lazy" alt="강의실별 좌석표. 켜진 PC는 초록색, 고장 난 PC는 빨간색으로 표시된다."></picture>
   </section>
 
   <section class="exam" id="exam">
@@ -107,7 +106,7 @@
         </ul>
         <a class="button main" href="demo/#/ai-chat">연결한 모습 보기</a>
       </div>
-      <figure><figcaption>PC를 바꾸는 일은 담당자가 승인해야 실행됩니다</figcaption><img class="shot" src="shots/approval-card.webp" width="1646" height="1066" loading="lazy" alt="AI가 올린 프로그램 확인 요청. 대상 PC 20대와 이유, 실제로 실행할 내용이 적혀 있다."></figure>
+      <figure><figcaption>PC를 바꾸는 요청은 담당자가 내용을 보고 승인합니다</figcaption><img class="shot" src="shots/approval-card.webp" width="1700" height="1033" loading="lazy" alt="AI가 올린 프로그램 확인 요청. 대상 PC 20대와 이유, 실제로 실행할 내용이 적혀 있다."></figure>
     </div>
     <div class="halves">
       <div><h3>연결은 한 번만 합니다</h3><p>웹의 AI 제어 화면에서 연결 버튼을 누르거나 아래 명령을 넣고, 계정으로 허용하면 끝입니다.</p>
@@ -136,37 +135,28 @@ claude mcp login classroom</code></pre></div>
       <a class="more" href="demo/#/help">학생 문의센터 열어 보기</a>
     </div>
     <div class="phones">
-      <img class="shot" src="shots/home-report-form.webp" srcset="shots/home-report-form-half.webp 351w, shots/home-report-form.webp 702w" sizes="(max-width: 820px) 46vw, 300px" width="702" height="1220" loading="lazy" alt="휴대폰의 고장 신고 양식">
-      <img class="shot" src="shots/home-lost-items.webp" srcset="shots/home-lost-items-half.webp 350w, shots/home-lost-items.webp 700w" sizes="(max-width: 820px) 46vw, 300px" width="700" height="1140" loading="lazy" alt="휴대폰의 분실물 목록">
+      <img class="shot" src="shots/home-report-form.webp" srcset="shots/home-report-form-half.webp 344w, shots/home-report-form.webp 688w" sizes="(max-width: 820px) 46vw, 300px" width="688" height="1220" loading="lazy" alt="휴대폰의 고장 신고 양식">
+      <img class="shot" src="shots/home-lost-items.webp" srcset="shots/home-lost-items-half.webp 344w, shots/home-lost-items.webp 688w" sizes="(max-width: 820px) 46vw, 300px" width="688" height="1188" loading="lazy" alt="휴대폰의 분실물 목록">
     </div>
   </section>
 
   <section>
-    <h2>기능 33가지를 모두 볼 수 있습니다</h2>
+    <h2>기능 35가지를 모두 볼 수 있습니다</h2>
     <p class="lead">이름을 누르면 화면과 설명이 나오고, 거기서 바로 써 볼 수 있습니다.</p>
-    <ul class="plan">
-      <li><b>강의실과 PC</b><ul><li><a href="features/#classrooms">강의실 현황</a></li><li><a href="features/#wall">화면 모아 보기</a></li><li><a href="features/#remote">원격 제어</a></li><li><a href="features/#pcs">PC 관리</a></li><li><a href="features/#commands">전원과 명령 이력</a></li><li><a href="features/#pcwork">PC 파일 보내고 걷기</a></li><li><a href="features/#broken">고장 PC</a></li><li><a href="features/#network">네트워크</a></li></ul></li>
-      <li><b>시험</b><ul><li><a href="features/#exam-rooms">시험 모드</a></li><li><a href="features/#exam-session">시험 진행</a></li><li><a href="features/#student-exam">학생 PC 시험 화면</a></li><li><a href="features/#teacher">교수 PC 감독창</a></li><li><a href="features/#timeline">응시 기록</a></li><li><a href="features/#exam-events">AI 사용 감지</a></li></ul></li>
-      <li><b>AI 연결(MCP)</b><ul><li><a href="features/#ai-chat">Claude·Codex 연결</a></li><li><a href="features/#ai-approval">AI 요청 승인</a></li><li><a href="features/#ai-log">AI 작업 기록</a></li><li><a href="features/#ai-policy">금지 설정과 시간표</a></li></ul></li>
-      <li><b>프로그램과 복구</b><ul><li><a href="features/#programs">프로그램 설치</a></li><li><a href="features/#goals">강의실 목표</a></li><li><a href="features/#look">PC 상태 보고 고치기</a></li><li><a href="features/#scripts">스크립트 보관함</a></li><li><a href="features/#files">파일 배포</a></li><li><a href="features/#recovery">복구 프로그램 제어</a></li><li><a href="features/#folders">복구 예외 폴더</a></li></ul></li>
-      <li><b>문의와 분실물</b><ul><li><a href="features/#student-ask">학생 문의센터</a></li><li><a href="features/#helpdesk">문의와 고장 접수</a></li><li><a href="features/#student-lost">분실물 찾기</a></li><li><a href="features/#lost">분실물 관리</a></li></ul></li>
-      <li><b>운영 관리</b><ul><li><a href="features/#rooms">강의실 설정</a></li><li><a href="features/#users">사용자와 권한</a></li><li><a href="features/#tokens">PC 등록 관리</a></li><li><a href="features/#system">알림과 내 계정</a></li></ul></li>
-    </ul>
+    <ul class="plan"><li><b>강의실과 PC</b><ul><li><a href="features/#classrooms">강의실 현황</a></li><li><a href="features/#wall">화면 모아 보기</a></li><li><a href="features/#remote">원격 제어</a></li><li><a href="features/#pcs">PC 관리</a></li><li><a href="features/#commands">전원과 명령 이력</a></li><li><a href="features/#pcwork">PC 파일 보내고 걷기</a></li><li><a href="features/#broken">고장 PC</a></li><li><a href="features/#network">네트워크</a></li></ul></li><li><b>시험</b><ul><li><a href="features/#exam-rooms">시험 모드</a></li><li><a href="features/#exam-session">시험 진행</a></li><li><a href="features/#student-exam">학생 PC 시험 화면</a></li><li><a href="features/#teacher">교수 PC 감독창</a></li><li><a href="features/#timeline">응시 기록</a></li><li><a href="features/#exam-events">AI 사용 감지</a></li></ul></li><li><b>AI 연결(MCP)</b><ul><li><a href="features/#ai-chat">Claude·Codex 연결</a></li><li><a href="features/#ai-approval">AI 요청 승인</a></li><li><a href="features/#ai-log">AI 작업 기록</a></li><li><a href="features/#ai-policy">금지 설정과 시간표</a></li></ul></li><li><b>프로그램과 복구</b><ul><li><a href="features/#programs">프로그램 설치</a></li><li><a href="features/#updates">업데이트 관리</a></li><li><a href="features/#extensions">VS Code 플러그인</a></li><li><a href="features/#goals">강의실 목표</a></li><li><a href="features/#look">PC 상태 보고 고치기</a></li><li><a href="features/#scripts">스크립트 보관함</a></li><li><a href="features/#files">파일 배포</a></li><li><a href="features/#recovery">복구 프로그램 제어</a></li><li><a href="features/#folders">복구 예외 폴더</a></li></ul></li><li><b>문의와 분실물</b><ul><li><a href="features/#student-ask">학생 문의센터</a></li><li><a href="features/#helpdesk">문의와 고장 접수</a></li><li><a href="features/#student-lost">분실물 찾기</a></li><li><a href="features/#lost">분실물 관리</a></li></ul></li><li><b>운영 관리</b><ul><li><a href="features/#rooms">강의실 설정</a></li><li><a href="features/#users">사용자와 권한</a></li><li><a href="features/#tokens">PC 등록 관리</a></li><li><a href="features/#system">알림과 내 계정</a></li></ul></li></ul>
   </section>
 
   <section>
     <div class="ask">
       <div><h2>먼저 묻는 질문</h2><a class="more" href="qna/">질문 더 보기</a></div>
-      <div class="list">
-        <details id="어떤-곳에서-쓸-수-있나요"><summary>어떤 곳에서 쓸 수 있나요?</summary><div class="answer">윈도우 PC가 여러 대 있는 대학 실습실에 맞춰 만들었습니다. 지금 대학 실습실 17곳의 PC 696대에서 쓰고 있습니다. PC를 여러 명이 돌려 쓰는 학교 전산실이나 교육장에도 맞습니다.</div></details>
-        <details id="비용은-얼마인가요"><summary>비용은 얼마인가요?</summary><div class="answer">정해 둔 가격표는 없습니다. 강의실 수와 PC 대수, 필요한 도움의 범위를 적어 보내 주시면 답해 드립니다.</div></details>
-        <details id="무엇을-준비해야-하나요"><summary>무엇을 준비해야 하나요?</summary><div class="answer">Docker를 돌릴 수 있는 서버나 NAS 한 대, HTTPS 주소, 윈도우 10 또는 11 PC가 필요합니다. 자세한 내용은 <a href="./install/">도입 안내</a>에 있습니다.</div></details>
-        <details id="시험-중에-무엇을-막나요"><summary>시험 중에 무엇을 막나요?</summary><div class="answer">인터넷, USB 저장장치, AI 사이트와 프로그램, 작업 관리자와 명령 프롬프트 같은 시스템 도구를 막습니다. 시험마다 항목을 골라 켜고 끌 수 있고, 꼭 필요한 주소나 도구는 열어 둘 수 있습니다.</div></details>
-        <details id="학생-PC에서는-무엇을-할-수-있나요"><summary>학생 PC에서는 무엇을 할 수 있나요?</summary><div class="answer">시험 때는 입실하고, 남은 시간과 공지를 보고, 감독관을 부르고, 답안을 냅니다. 평소에는 바탕화면의 문의센터 아이콘으로 고장을 알리고 답변을 확인하거나 분실물을 찾습니다. 로그인은 필요 없습니다.</div></details>
-        <details id="AI가-마음대로-PC를-끄거나-바꾸지는-않나요"><summary>AI가 마음대로 PC를 끄거나 바꾸지는 않나요?</summary><div class="answer">바꾸는 일은 담당자가 웹에서 승인해야 실행됩니다. 승인 화면에는 대상 PC와 이유, 실제로 실행할 내용이 나옵니다. 수업 시간에는 시간표에 따라 막고, 특정 동작을 아예 금지할 수도 있습니다.</div></details>
-        <details id="연결한-AI에게-무엇을-시킬-수-있나요"><summary>연결한 AI에게 무엇을 시킬 수 있나요?</summary><div class="answer">대화는 쓰던 Claude나 Codex에서 합니다. 예를 들어 “301호에서 꺼진 PC를 켜 줘”, “306호에 VS Code가 없는 PC에 설치해 줘”, “느리다고 접수된 PC의 원인을 찾아 줘”처럼 부탁합니다. 강의실, PC, 프로그램, 복구, 시험, 문의, 분실물을 웹과 같은 권한으로 다룹니다.</div></details>
-        <details id="자료는-어디에-저장되나요"><summary>자료는 어디에 저장되나요?</summary><div class="answer">학교가 준비한 서버에 저장됩니다. 만든 사람에게도 보내지 않습니다.</div></details>
-      </div>
+      <div class="list"><details id="어떤-곳에서-쓸-수-있나요"><summary>어떤 곳에서 쓸 수 있나요?</summary><div class="answer">윈도우 PC가 여러 대 있는 대학 실습실에 맞춰 만들었습니다. 지금 대학 실습실 17곳의 PC 696대에서 쓰고 있습니다. PC를 여러 명이 돌려 쓰는 학교 전산실이나 교육장에도 맞습니다.</div></details>
+<details id="비용은-얼마인가요"><summary>비용은 얼마인가요?</summary><div class="answer">정해 둔 가격표는 없습니다. 강의실 수와 PC 대수, 필요한 도움의 범위를 적어 보내 주시면 답해 드립니다.</div></details>
+<details id="무엇을-준비해야-하나요"><summary>무엇을 준비해야 하나요?</summary><div class="answer">Docker를 돌릴 수 있는 서버나 NAS 한 대, HTTPS 주소, 윈도우 10 또는 11 PC가 필요합니다. 자세한 내용은 <a href="./install/">도입 안내</a>에 있습니다.</div></details>
+<details id="시험-중에-무엇을-막나요"><summary>시험 중에 무엇을 막나요?</summary><div class="answer">인터넷, USB 저장장치, AI 사이트와 프로그램, 작업 관리자와 명령 프롬프트 같은 시스템 도구를 막습니다. 시험마다 항목을 골라 켜고 끌 수 있고, 꼭 필요한 주소나 도구는 열어 둘 수 있습니다.</div></details>
+<details id="학생-PC에서는-무엇을-할-수-있나요"><summary>학생 PC에서는 무엇을 할 수 있나요?</summary><div class="answer">시험 때는 입실하고, 남은 시간과 공지를 보고, 감독관을 부르고, 답안을 냅니다. 평소에는 바탕화면의 문의센터 아이콘으로 고장을 알리고 답변을 확인하거나 분실물을 찾습니다. 로그인은 필요 없습니다.</div></details>
+<details id="AI가-마음대로-PC를-끄거나-바꾸지는-않나요"><summary>AI가 마음대로 PC를 끄거나 바꾸지는 않나요?</summary><div class="answer">처음에는 담당자가 웹에서 승인해야 바꾸는 일이 실행됩니다. 승인 화면에는 대상 PC와 이유, 실제로 실행할 내용이 나옵니다. 연결한 AI마다 자가 검토나 자동 승인으로 바꿀 수도 있는데, 그때도 금지한 동작과 대수 제한은 그대로 지킵니다. 수업 시간에는 시간표에 따라 막고, 특정 동작을 아예 금지할 수도 있습니다.</div></details>
+<details id="연결한-AI에게-무엇을-시킬-수-있나요"><summary>연결한 AI에게 무엇을 시킬 수 있나요?</summary><div class="answer">대화는 쓰던 Claude나 Codex에서 합니다. 예를 들어 “301호에서 꺼진 PC를 켜 줘”, “306호에 VS Code가 없는 PC에 설치해 줘”, “느리다고 접수된 PC의 원인을 찾아 줘”처럼 부탁합니다. 강의실, PC, 프로그램, 복구, 시험, 문의, 분실물을 웹과 같은 권한으로 다룹니다.</div></details>
+<details id="자료는-어디에-저장되나요"><summary>자료는 어디에 저장되나요?</summary><div class="answer">학교가 준비한 서버에 저장됩니다. 만든 사람에게도 보내지 않습니다.</div></details></div>
     </div>
   </section>
 </main>
@@ -180,7 +170,7 @@ claude mcp login classroom</code></pre></div>
     <span>© 2026 <a href="https://chunwol.github.io/">Chunwol</a></span>
   </div>
 </footer>
-<script defer src="./nav.js?v=ops2026"></script>
-<script src="./room.js?v=ops2026"></script>
+<script defer src="./nav.js?v=my89ni2p"></script>
+<script src="./room.js?v=my89ni2p"></script>
 </body>
 </html>

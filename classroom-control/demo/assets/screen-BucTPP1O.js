@@ -1,1 +1,0 @@
-export{n as snapshot}from"./screen-oRwssbxU.js";
