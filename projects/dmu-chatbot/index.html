@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>동양미래대 학사 안내 챗봇 | 임석현</title><meta name="description" content="학교 홈페이지의 공개 자료를 매일 수집해 출처와 함께 답하고, 근거가 없으면 답하지 않는 학사 안내 챗봇"><meta name="author" content="임석현"><link rel="canonical" href="https://chunwol.github.io/projects/dmu-chatbot/"><meta name="theme-color" content="#f4f6ff"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="alternate" type="application/rss+xml" title="임석현 Chunwol" href="/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><meta property="og:type" content="website"><meta property="og:site_name" content="임석현 Chunwol"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="동양미래대 학사 안내 챗봇"><meta property="og:description" content="학교 홈페이지의 공개 자료를 매일 수집해 출처와 함께 답하고, 근거가 없으면 답하지 않는 학사 안내 챗봇"><meta property="og:url" content="https://chunwol.github.io/projects/dmu-chatbot/"><meta property="og:image" content="https://chunwol.github.io/notes-assets/project/dmu-chatbot/01-home.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="article:tag" content="Python"><meta property="article:tag" content="FastAPI"><meta property="article:tag" content="Qdrant"><meta property="article:tag" content="BGE-M3"><meta property="article:tag" content="Redis"><meta property="article:tag" content="Ollama"><meta property="article:tag" content="React"><meta property="article:tag" content="Vite"><meta property="article:tag" content="Docker Compose"><meta property="article:tag" content="GitHub Actions"><script>document.documentElement.classList.add('js');</script><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="/_astro/Base.BrA-0EA-.css"><style>.post-rows[data-astro-cid-avut43do]{margin:0;padding:0;list-style:none}li[data-astro-cid-avut43do]{border-top:1px solid var(--line);grid-template-columns:180px 1fr;gap:4px 40px;padding-block:20px;display:grid}li[data-astro-cid-avut43do]:first-child{border-top:0;padding-top:0}time[data-astro-cid-avut43do]{font-size:var(--fs-sm);color:var(--text-3);font-variant-numeric:tabular-nums;padding-top:3px}h3[data-astro-cid-avut43do]{font-size:var(--fs-body);font-weight:600}h3[data-astro-cid-avut43do] a[data-astro-cid-avut43do]{text-decoration:none}h3[data-astro-cid-avut43do] a[data-astro-cid-avut43do]:hover{color:var(--amber)}p[data-astro-cid-avut43do]{color:var(--text-2);font-size:var(--fs-sm);-webkit-line-clamp:2;-webkit-box-orient:vertical;max-width:64ch;margin-top:6px;display:-webkit-box;overflow:hidden}@media (width<=720px){li[data-astro-cid-avut43do]{grid-template-columns:1fr;gap:3px;padding-block:14px}time[data-astro-cid-avut43do]{padding-top:0}h3[data-astro-cid-avut43do]{line-height:1.42}p[data-astro-cid-avut43do]{word-break:normal;margin-top:4px;line-height:1.58}}
+<!DOCTYPE html><html lang="ko" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>동양미래대 학사 안내 챗봇 | 임석현</title><meta name="description" content="동양미래대학교 공개 자료를 매일 수집해 하이브리드 RAG와 정형 직답으로 출처와 함께 답하고, 학교 포털 SSO 연동 조회·서식 작성까지 통합한 학사 안내 챗봇"><meta name="author" content="임석현"><link rel="canonical" href="https://chwl.kro.kr/projects/dmu-chatbot/"><meta name="theme-color" content="#f4f6ff"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="alternate" type="application/rss+xml" title="임석현 Chunwol" href="/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><meta property="og:type" content="website"><meta property="og:site_name" content="임석현 Chunwol"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="동양미래대 학사 안내 챗봇"><meta property="og:description" content="동양미래대학교 공개 자료를 매일 수집해 하이브리드 RAG와 정형 직답으로 출처와 함께 답하고, 학교 포털 SSO 연동 조회·서식 작성까지 통합한 학사 안내 챗봇"><meta property="og:url" content="https://chwl.kro.kr/projects/dmu-chatbot/"><meta property="og:image" content="https://chwl.kro.kr/notes-assets/project/dmu-chatbot/01-home.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="article:tag" content="Python 3.13"><meta property="article:tag" content="FastAPI"><meta property="article:tag" content="Qdrant"><meta property="article:tag" content="BGE-M3"><meta property="article:tag" content="BGE-Reranker-v2-M3"><meta property="article:tag" content="Kiwi"><meta property="article:tag" content="RapidOCR"><meta property="article:tag" content="Ollama"><meta property="article:tag" content="Gemma 4"><meta property="article:tag" content="Redis"><meta property="article:tag" content="SQLite"><meta property="article:tag" content="React 19"><meta property="article:tag" content="TypeScript"><meta property="article:tag" content="Vite"><meta property="article:tag" content="Playwright"><meta property="article:tag" content="Docker Compose"><meta property="article:tag" content="GitHub Actions"><script>document.documentElement.classList.add('js');</script><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="/_astro/Base.BrA-0EA-.css"><style>.post-rows[data-astro-cid-avut43do]{margin:0;padding:0;list-style:none}li[data-astro-cid-avut43do]{border-top:1px solid var(--line);grid-template-columns:180px 1fr;gap:4px 40px;padding-block:20px;display:grid}li[data-astro-cid-avut43do]:first-child{border-top:0;padding-top:0}time[data-astro-cid-avut43do]{font-size:var(--fs-sm);color:var(--text-3);font-variant-numeric:tabular-nums;padding-top:3px}h3[data-astro-cid-avut43do]{font-size:var(--fs-body);font-weight:600}h3[data-astro-cid-avut43do] a[data-astro-cid-avut43do]{text-decoration:none}h3[data-astro-cid-avut43do] a[data-astro-cid-avut43do]:hover{color:var(--amber)}p[data-astro-cid-avut43do]{color:var(--text-2);font-size:var(--fs-sm);-webkit-line-clamp:2;-webkit-box-orient:vertical;max-width:64ch;margin-top:6px;display:-webkit-box;overflow:hidden}@media (width<=720px){li[data-astro-cid-avut43do]{grid-template-columns:1fr;gap:3px;padding-block:14px}time[data-astro-cid-avut43do]{padding-top:0}h3[data-astro-cid-avut43do]{line-height:1.42}p[data-astro-cid-avut43do]{word-break:normal;margin-top:4px;line-height:1.58}}
 </style><link rel="stylesheet" href="/_astro/_slug_.DlexsNly.css"></head><body data-astro-cid-hkbrpulz><canvas class="wave-bg" data-wave data-intensity="0.45" aria-hidden="true" data-astro-cid-q2427xuc></canvas><script type="module" src="/_astro/WaveBackground.astro_astro_type_script_index_0_lang.FeYUiUtD.js"></script><a class="skip" href="#main" data-astro-cid-hkbrpulz>본문으로 건너뛰기</a><header class="site-header" data-site-header data-astro-cid-nen7h5rs><div class="bar" data-astro-cid-nen7h5rs><a class="brand" href="/" data-astro-cid-nen7h5rs><span class="brand-name" data-astro-cid-nen7h5rs>임석현</span><span class="brand-handle" data-astro-cid-nen7h5rs>Chunwol</span></a><nav aria-label="주요 메뉴" data-astro-cid-nen7h5rs><ul data-astro-cid-nen7h5rs><li data-astro-cid-nen7h5rs><a href="/projects/" aria-current="page" data-astro-cid-nen7h5rs>프로젝트</a></li><li data-astro-cid-nen7h5rs><a href="/blog/" data-astro-cid-nen7h5rs>글</a></li><li data-astro-cid-nen7h5rs><a href="/#about" data-astro-cid-nen7h5rs>소개</a></li></ul><button class="search-trigger" type="button" data-open-search aria-label="검색 열기" data-astro-cid-nen7h5rs><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-nen7h5rs><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6" data-astro-cid-nen7h5rs></circle><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" data-astro-cid-nen7h5rs></path></svg><span class="search-label" data-astro-cid-nen7h5rs>검색</span><kbd class="search-kbd" data-kbd data-astro-cid-nen7h5rs>Ctrl K</kbd></button></nav></div></header><script>
   (function () {
     var header = document.querySelector('[data-site-header]');
@@ -9,97 +9,281 @@
     update();
     window.addEventListener('scroll', update, { passive: true });
   })();
-</script><main id="main" data-astro-cid-hkbrpulz><article class="wrap has-system" data-pagefind-body data-pagefind-filter="type:프로젝트" data-astro-cid-yq2gsstb><header class="head" data-astro-cid-yq2gsstb><a class="back" href="/projects/" data-pagefind-ignore data-astro-cid-yq2gsstb>프로젝트 목록</a><h1 data-astro-cid-yq2gsstb>동양미래대 학사 안내 챗봇</h1><p class="summary" data-astro-cid-yq2gsstb>학교 홈페이지의 공개 자료를 매일 수집해 출처와 함께 답하고, 근거가 없으면 답하지 않는 학사 안내 챗봇</p><ul class="metrics" aria-label="핵심 요약" data-astro-cid-yq2gsstb><li data-astro-cid-yq2gsstb>직접 수집한 학교 자료 청크 45,699개를 QNAP NAS에서 운영</li></ul><dl class="facts" data-astro-cid-yq2gsstb><div class="fact" data-kind="역할" data-astro-cid-yq2gsstb><dt data-astro-cid-yq2gsstb>역할</dt><dd data-astro-cid-yq2gsstb>기획·수집·검색·서버·화면·배포 (개인 프로젝트)</dd></div><div class="fact" data-kind="기간" data-astro-cid-yq2gsstb><dt data-astro-cid-yq2gsstb>기간</dt><dd data-astro-cid-yq2gsstb>2026.12 ~ 현재</dd></div><div class="fact" data-kind="팀" data-astro-cid-yq2gsstb><dt data-astro-cid-yq2gsstb>팀</dt><dd data-astro-cid-yq2gsstb>1명</dd></div><div class="fact" data-kind="상태" data-astro-cid-yq2gsstb><dt data-astro-cid-yq2gsstb>상태</dt><dd data-status="in-progress" data-astro-cid-yq2gsstb>진행 중</dd></div></dl><ul class="links" aria-label="관련 링크" data-astro-cid-yq2gsstb><li data-astro-cid-yq2gsstb><a class="btn" href="https://chunwol.github.io/dmu-chat/" data-astro-cid-yq2gsstb>소개 사이트<span aria-hidden="true" data-astro-cid-yq2gsstb>↗</span></a></li><li data-astro-cid-yq2gsstb><a class="btn" href="https://chunwol.github.io/blog/rag-corpus-growth-retrieval-regression/" data-astro-cid-yq2gsstb>검색 평가 글<span aria-hidden="true" data-astro-cid-yq2gsstb>↗</span></a></li><li data-astro-cid-yq2gsstb><a class="btn" href="https://chunwol.github.io/blog/rag-release-data-migration/" data-astro-cid-yq2gsstb>배포 글<span aria-hidden="true" data-astro-cid-yq2gsstb>↗</span></a></li></ul><div class="stack" data-pagefind-ignore data-astro-cid-yq2gsstb><span class="label" data-astro-cid-yq2gsstb>사용 기술</span><ul class="tech-list" data-astro-cid-yq2gsstb><li data-astro-cid-yq2gsstb><a href="/tags/python/" data-astro-cid-yq2gsstb>Python</a></li><li data-astro-cid-yq2gsstb><a href="/tags/fastapi/" data-astro-cid-yq2gsstb>FastAPI</a></li><li data-astro-cid-yq2gsstb><a href="/tags/qdrant/" data-astro-cid-yq2gsstb>Qdrant</a></li><li data-astro-cid-yq2gsstb><a href="/tags/bge-m3/" data-astro-cid-yq2gsstb>BGE-M3</a></li><li data-astro-cid-yq2gsstb><a href="/tags/redis/" data-astro-cid-yq2gsstb>Redis</a></li><li data-astro-cid-yq2gsstb><a href="/tags/ollama/" data-astro-cid-yq2gsstb>Ollama</a></li><li data-astro-cid-yq2gsstb><a href="/tags/react/" data-astro-cid-yq2gsstb>React</a></li><li data-astro-cid-yq2gsstb><a href="/tags/vite/" data-astro-cid-yq2gsstb>Vite</a></li><li data-astro-cid-yq2gsstb><a href="/tags/docker-compose/" data-astro-cid-yq2gsstb>Docker Compose</a></li><li data-astro-cid-yq2gsstb><a href="/tags/github-actions/" data-astro-cid-yq2gsstb>GitHub Actions</a></li></ul></div><nav class="toc-row" aria-label="이 페이지 구성" data-pagefind-ignore data-astro-cid-yq2gsstb><span class="label" data-astro-cid-yq2gsstb>이 페이지 구성</span><ul data-astro-cid-yq2gsstb><li data-astro-cid-yq2gsstb><a href="#개요" data-astro-cid-yq2gsstb>개요</a></li><li data-astro-cid-yq2gsstb><a href="#질문이-처리되는-흐름" class="system" data-astro-cid-yq2gsstb>질문이 처리되는 흐름</a></li><li data-astro-cid-yq2gsstb><a href="#맡은-일" data-astro-cid-yq2gsstb>맡은 일</a></li><li data-astro-cid-yq2gsstb><a href="#검증-결과" data-astro-cid-yq2gsstb>검증 결과</a></li><li data-astro-cid-yq2gsstb><a href="#남은-한계" data-astro-cid-yq2gsstb>남은 한계</a></li><li data-astro-cid-yq2gsstb><a href="#관련-글" data-astro-cid-yq2gsstb>관련 글</a></li></ul></nav></header><section class="media" aria-labelledby="screens-title" data-astro-cid-yq2gsstb><h2 id="screens-title" data-astro-cid-yq2gsstb>화면</h2><ul class="gallery gallery-screens" data-astro-cid-rj65ajc3><li class="shot" data-astro-cid-rj65ajc3><figure data-astro-cid-rj65ajc3><button type="button" class="frame" data-lightbox="/notes-assets/project/dmu-chatbot/01-home.png" data-caption="첫 화면. 수강신청, 학식, 장학금, 휴학처럼 자주 묻는 질문을 눌러 바로 시작합니다" aria-label="첫 화면. 수강신청, 학식, 장학금, 휴학처럼 자주 묻는 질문을 눌러 바로 시작합니다 크게 보기" data-astro-cid-rj65ajc3><img src="/notes-assets/project/dmu-chatbot/thumb-01-home.webp" alt="첫 화면. 수강신청, 학식, 장학금, 휴학처럼 자주 묻는 질문을 눌러 바로 시작합니다" width="1200" height="800" loading="eager" decoding="async" data-astro-cid-rj65ajc3></button><figcaption data-astro-cid-rj65ajc3>첫 화면. 수강신청, 학식, 장학금, 휴학처럼 자주 묻는 질문을 눌러 바로 시작합니다</figcaption></figure></li><li class="shot" data-astro-cid-rj65ajc3><figure data-astro-cid-rj65ajc3><button type="button" class="frame" data-lightbox="/notes-assets/project/dmu-chatbot/02-answer.png" data-caption="'휴학하려면 어떻게 해?'에 대한 답변. 학교 시스템 메뉴 위치, 공식 안내, 규정 PDF를 카드로 먼저 보여 주고 문장마다 출처 번호를 붙입니다" aria-label="'휴학하려면 어떻게 해?'에 대한 답변. 학교 시스템 메뉴 위치, 공식 안내, 규정 PDF를 카드로 먼저 보여 주고 문장마다 출처 번호를 붙입니다 크게 보기" data-astro-cid-rj65ajc3><img src="/notes-assets/project/dmu-chatbot/thumb-02-answer.webp" alt="'휴학하려면 어떻게 해?'에 대한 답변. 학교 시스템 메뉴 위치, 공식 안내, 규정 PDF를 카드로 먼저 보여 주고 문장마다 출처 번호를 붙입니다" width="1200" height="800" loading="eager" decoding="async" data-astro-cid-rj65ajc3></button><figcaption data-astro-cid-rj65ajc3>&#39;휴학하려면 어떻게 해?&#39;에 대한 답변. 학교 시스템 메뉴 위치, 공식 안내, 규정 PDF를 카드로 먼저 보여 주고 문장마다 출처 번호를 붙입니다</figcaption></figure></li></ul></section><div class="prose body" data-astro-cid-yq2gsstb><section class="doc-sec is-overview">
-<h2 id="개요">개요</h2>
-<p>학교 홈페이지에는 학사일정, 공지, 규정, 학식, 건물 안내가 여러 메뉴에 나뉘어 있습니다. 이 챗봇은 그 공개 자료를 모두 수집해 두고, 질문이 들어오면 근거가 되는 원문을 찾아 출처 링크와 함께 답합니다. 홈페이지에는 스크립트 한 줄로 붙일 수 있는 위젯으로도 만들었습니다.</p>
-<p>학교의 공식 서비스는 아닙니다. 공식 적용 전에 학교에서 정해야 할 것(생성 모델 위치, 수집 승인, 질문 기록 보관 기간, 담당 부서)은 문서로 정리해 두었고, 이 항목들은 코드로 정할 수 없어 남아 있습니다. 학생이 학교 계정을 연결하고 이용 안내에 동의한 경우에만 시간표·출석인정 현황·졸업 이수학점 조회, 수강신청확인서·등록금고지서 같은 증명서 내려받기, 도서관 스터디룸 예약과 대출 연장, 서식 작성을 도와줍니다. 주민등록번호는 받지 않습니다. 학교 승인을 받기 전이라 실제로 제출하는(쓰기) 동작은 실계정으로 한 번도 시험하지 않았습니다.</p>
+</script><main id="main" data-astro-cid-hkbrpulz><article class="wrap has-system" data-pagefind-body data-pagefind-filter="type:프로젝트" data-astro-cid-yq2gsstb><header class="head" data-astro-cid-yq2gsstb><a class="back" href="/projects/" data-pagefind-ignore data-astro-cid-yq2gsstb>프로젝트 목록</a><h1 data-astro-cid-yq2gsstb>동양미래대 학사 안내 챗봇</h1><p class="summary" data-astro-cid-yq2gsstb>동양미래대학교 공개 자료를 매일 수집해 하이브리드 RAG와 정형 직답으로 출처와 함께 답하고, 학교 포털 SSO 연동 조회·서식 작성까지 통합한 학사 안내 챗봇</p><ul class="metrics" aria-label="핵심 요약" data-astro-cid-yq2gsstb><li data-astro-cid-yq2gsstb>하이브리드 RAG 45,449청크</li><li data-astro-cid-yq2gsstb>평가 66문항 hit@5 97.9%</li><li data-astro-cid-yq2gsstb>자동 테스트 684건</li></ul><dl class="facts" data-astro-cid-yq2gsstb><div class="fact" data-kind="역할" data-astro-cid-yq2gsstb><dt data-astro-cid-yq2gsstb>역할</dt><dd data-astro-cid-yq2gsstb>기획·수집·OCR·검색·라우팅·포털 연동·화면·배포 (개인 프로젝트)</dd></div><div class="fact" data-kind="기간" data-astro-cid-yq2gsstb><dt data-astro-cid-yq2gsstb>기간</dt><dd data-astro-cid-yq2gsstb>2026.12 ~ 현재</dd></div><div class="fact" data-kind="팀" data-astro-cid-yq2gsstb><dt data-astro-cid-yq2gsstb>팀</dt><dd data-astro-cid-yq2gsstb>1명</dd></div><div class="fact" data-kind="상태" data-astro-cid-yq2gsstb><dt data-astro-cid-yq2gsstb>상태</dt><dd data-status="in-progress" data-astro-cid-yq2gsstb>진행 중</dd></div></dl><ul class="links" aria-label="관련 링크" data-astro-cid-yq2gsstb><li data-astro-cid-yq2gsstb><a class="btn" href="https://chunwol.github.io/dmu-chat/" data-astro-cid-yq2gsstb>소개 사이트<span aria-hidden="true" data-astro-cid-yq2gsstb>↗</span></a></li><li data-astro-cid-yq2gsstb><a class="btn" href="https://chunwol.github.io/blog/rag-corpus-growth-retrieval-regression/" data-astro-cid-yq2gsstb>검색 평가 글<span aria-hidden="true" data-astro-cid-yq2gsstb>↗</span></a></li><li data-astro-cid-yq2gsstb><a class="btn" href="https://chunwol.github.io/blog/rag-release-data-migration/" data-astro-cid-yq2gsstb>배포 글<span aria-hidden="true" data-astro-cid-yq2gsstb>↗</span></a></li></ul><div class="stack" data-pagefind-ignore data-astro-cid-yq2gsstb><span class="label" data-astro-cid-yq2gsstb>사용 기술</span><ul class="tech-list" data-astro-cid-yq2gsstb><li data-astro-cid-yq2gsstb><a href="/tags/python-3-13/" data-astro-cid-yq2gsstb>Python 3.13</a></li><li data-astro-cid-yq2gsstb><a href="/tags/fastapi/" data-astro-cid-yq2gsstb>FastAPI</a></li><li data-astro-cid-yq2gsstb><a href="/tags/qdrant/" data-astro-cid-yq2gsstb>Qdrant</a></li><li data-astro-cid-yq2gsstb><a href="/tags/bge-m3/" data-astro-cid-yq2gsstb>BGE-M3</a></li><li data-astro-cid-yq2gsstb><a href="/tags/bge-reranker-v2-m3/" data-astro-cid-yq2gsstb>BGE-Reranker-v2-M3</a></li><li data-astro-cid-yq2gsstb><a href="/tags/kiwi/" data-astro-cid-yq2gsstb>Kiwi</a></li><li data-astro-cid-yq2gsstb><a href="/tags/rapidocr/" data-astro-cid-yq2gsstb>RapidOCR</a></li><li data-astro-cid-yq2gsstb><a href="/tags/ollama/" data-astro-cid-yq2gsstb>Ollama</a></li><li data-astro-cid-yq2gsstb><a href="/tags/gemma-4/" data-astro-cid-yq2gsstb>Gemma 4</a></li><li data-astro-cid-yq2gsstb><a href="/tags/redis/" data-astro-cid-yq2gsstb>Redis</a></li><li data-astro-cid-yq2gsstb><a href="/tags/sqlite/" data-astro-cid-yq2gsstb>SQLite</a></li><li data-astro-cid-yq2gsstb><a href="/tags/react-19/" data-astro-cid-yq2gsstb>React 19</a></li><li data-astro-cid-yq2gsstb><a href="/tags/typescript/" data-astro-cid-yq2gsstb>TypeScript</a></li><li data-astro-cid-yq2gsstb><a href="/tags/vite/" data-astro-cid-yq2gsstb>Vite</a></li><li data-astro-cid-yq2gsstb><a href="/tags/playwright/" data-astro-cid-yq2gsstb>Playwright</a></li><li data-astro-cid-yq2gsstb><a href="/tags/docker-compose/" data-astro-cid-yq2gsstb>Docker Compose</a></li><li data-astro-cid-yq2gsstb><a href="/tags/github-actions/" data-astro-cid-yq2gsstb>GitHub Actions</a></li></ul></div><nav class="toc-row" aria-label="이 페이지 구성" data-pagefind-ignore data-astro-cid-yq2gsstb><span class="label" data-astro-cid-yq2gsstb>이 페이지 구성</span><ul data-astro-cid-yq2gsstb><li data-astro-cid-yq2gsstb><a href="#흩어진-학교-공지와-포털-조회를-한-대화-흐름에-묶었습니다" data-astro-cid-yq2gsstb>흩어진 학교 공지와 포털 조회를 한 대화 흐름에 묶었습니다</a></li><li data-astro-cid-yq2gsstb><a href="#시스템-아키텍처와-질문-처리-흐름" class="system" data-astro-cid-yq2gsstb>시스템 아키텍처와 질문 처리 흐름</a></li><li data-astro-cid-yq2gsstb><a href="#배포용-hwp-복호화부터-포스터-ocr까지-문서-수집-파이프라인" data-astro-cid-yq2gsstb>배포용 HWP 복호화부터 포스터 OCR까지 문서 수집 파이프라인</a></li><li data-astro-cid-yq2gsstb><a href="#하이브리드-검색-v2와-할루시네이션-차단" data-astro-cid-yq2gsstb>하이브리드 검색 v2와 할루시네이션 차단</a></li><li data-astro-cid-yq2gsstb><a href="#학교-포털-sso-40종-조회와-서식-자동화" data-astro-cid-yq2gsstb>학교 포털 SSO, 40종 조회와 서식 자동화</a></li><li data-astro-cid-yq2gsstb><a href="#보안-경계-2단-캐시와-nas-gpu-단편화-복구" data-astro-cid-yq2gsstb>보안 경계, 2단 캐시와 NAS GPU 단편화 복구</a></li><li data-astro-cid-yq2gsstb><a href="#정량-평가와-테스트-기준선" data-astro-cid-yq2gsstb>정량 평가와 테스트 기준선</a></li><li data-astro-cid-yq2gsstb><a href="#아직-확인하지-못한-범위와-남은-과제" data-astro-cid-yq2gsstb>아직 확인하지 못한 범위와 남은 과제</a></li><li data-astro-cid-yq2gsstb><a href="#관련-글" data-astro-cid-yq2gsstb>관련 글</a></li></ul></nav></header><section class="media" aria-labelledby="screens-title" data-astro-cid-yq2gsstb><h2 id="screens-title" data-astro-cid-yq2gsstb>화면</h2><ul class="gallery gallery-screens" data-astro-cid-rj65ajc3><li class="shot" data-astro-cid-rj65ajc3><figure data-astro-cid-rj65ajc3><button type="button" class="frame" data-lightbox="/notes-assets/project/dmu-chatbot/01-home.png" data-caption="첫 화면. 수강신청, 학식, 장학금, 휴학처럼 자주 묻는 질문을 눌러 바로 시작합니다" aria-label="첫 화면. 수강신청, 학식, 장학금, 휴학처럼 자주 묻는 질문을 눌러 바로 시작합니다 크게 보기" data-astro-cid-rj65ajc3><img src="/notes-assets/project/dmu-chatbot/thumb-01-home.webp" alt="첫 화면. 수강신청, 학식, 장학금, 휴학처럼 자주 묻는 질문을 눌러 바로 시작합니다" width="1200" height="800" loading="eager" decoding="async" data-astro-cid-rj65ajc3></button><figcaption data-astro-cid-rj65ajc3>첫 화면. 수강신청, 학식, 장학금, 휴학처럼 자주 묻는 질문을 눌러 바로 시작합니다</figcaption></figure></li><li class="shot" data-astro-cid-rj65ajc3><figure data-astro-cid-rj65ajc3><button type="button" class="frame" data-lightbox="/notes-assets/project/dmu-chatbot/02-answer.png" data-caption="'휴학하려면 어떻게 해?'에 대한 답변. 학교 시스템 메뉴 위치, 공식 안내, 규정 PDF를 카드로 먼저 보여 주고 문장마다 출처 번호를 붙입니다" aria-label="'휴학하려면 어떻게 해?'에 대한 답변. 학교 시스템 메뉴 위치, 공식 안내, 규정 PDF를 카드로 먼저 보여 주고 문장마다 출처 번호를 붙입니다 크게 보기" data-astro-cid-rj65ajc3><img src="/notes-assets/project/dmu-chatbot/thumb-02-answer.webp" alt="'휴학하려면 어떻게 해?'에 대한 답변. 학교 시스템 메뉴 위치, 공식 안내, 규정 PDF를 카드로 먼저 보여 주고 문장마다 출처 번호를 붙입니다" width="1200" height="800" loading="eager" decoding="async" data-astro-cid-rj65ajc3></button><figcaption data-astro-cid-rj65ajc3>&#39;휴학하려면 어떻게 해?&#39;에 대한 답변. 학교 시스템 메뉴 위치, 공식 안내, 규정 PDF를 카드로 먼저 보여 주고 문장마다 출처 번호를 붙입니다</figcaption></figure></li></ul></section><div class="prose body" data-astro-cid-yq2gsstb><section class="doc-sec is-overview">
+<h2 id="흩어진-학교-공지와-포털-조회를-한-대화-흐름에-묶었습니다">흩어진 학교 공지와 포털 조회를 한 대화 흐름에 묶었습니다</h2>
+<p>대학 홈페이지의 학사 정보는 공지 게시판, 학과 페이지, 규정집 PDF, 배포용 HWP 첨부, 포스터 이미지에 흩어져 있습니다. 학생이 한 가지 제도를 확인하려면 여러 메뉴와 첨부 파일을 직접 열어야 하고, 학과나 입학년도에 따라 조건이 갈리는 경우도 많습니다.</p>
+<p>이 프로젝트는 동양미래대학교 공개 자료를 매일 수집해 두고, 질문 성격에 따라 정형 데이터 직답과 하이브리드 RAG 검색을 나눠 처리하는 학사 안내 챗봇입니다. 모든 답변에 원문 링크와 인용 번호를 붙이며, 점수가 기준에 못 미치면 추측하지 않고 담당 부서를 안내합니다. 학생이 학교 계정을 연결하고 안내에 동의한 경우에는 DMIS 포털, 도서관, DoIT, 전자출결, e클래스의 40종 조회와 공식 PDF 리포트 4종, 온라인 신청서 23종, 종이 서식 PDF 16종 작성까지 이어집니다.</p>
+<p>학교의 공식 서비스는 아닙니다. 공식 도입 전에 학교에서 정해야 할 운영 조건(생성 모델 위치, <code>robots.txt</code> 수집 승인, 감사 로그 보관 기간, 담당 부서)은 별도 문서로 정리해 두었습니다. 학교 승인 전이라 실계정으로 실제 제출(쓰기)을 끝까지 실행한 시험은 아직 하지 않았으며, 주민등록번호는 수집하거나 입력받지 않습니다.</p>
 </section>
 <section class="doc-sec is-system">
-<h2 id="질문이-처리되는-흐름">질문이 처리되는 흐름</h2>
+<h2 id="시스템-아키텍처와-질문-처리-흐름">시스템 아키텍처와 질문 처리 흐름</h2>
+<p>질문 하나가 들어오면 생성 모델에 바로 넘기지 않고 다섯 층을 순서대로 통과합니다. 악용과 타 대학 질문을 0ms에 먼저 걸러 내고, 개인 조회나 정형 데이터(학식·학사일정·도서관 운영시간·연락처·건물 안내)는 LLM 없이 코드로 즉시 답합니다. 일반 학사 질문만 LLM 도구 라우터와 하이브리드 RAG로 넘겨 생성 비용과 오답 가능성을 줄였습니다.</p>
 <pre><code class="language-mermaid">flowchart TD
-  Q[질문] --&gt; M[개인정보 마스킹]
-  M --&gt; I[의도 분류 · 도구 라우터]
-  I --&gt;|학식 · 일정 · 공지 · 길안내 · 규정| D[수집해 둔 구조화 데이터로 직답]
-  I --&gt;|관리자 FAQ · 입학처 FAQ| F[승인된 답변]
-  I --&gt;|그 밖의 제도 질문| P[학과 확인]
-  P --&gt; S[Kiwi BM25 + BGE-M3 검색 · 재정렬]
-  S --&gt; T{점수 임계값 0.25}
-  T --&gt;|미달| N[답하지 않고 담당 부서 안내]
-  T --&gt;|통과| G[생성 · 출처와 숫자 검증]
+  Q["사용자 질문 (웹 / Shadow DOM 위젯)"] --&gt; G0["0ms 입력 가드 · 개인정보 마스킹 · 타 대학 차단"]
+  G0 --&gt; P0{"계정 연결 질문 / 서식 편집?"}
+  P0 --&gt;|순수 개인 조회 · 서식| ES["5개 교내 시스템 40종 조회 · 서식 · PDF"]
+  P0 --&gt;|일반 / 복합 질문| D0["FAQ Jaccard · 특수 규칙 · 정형 직답"]
+  D0 --&gt;|일치| OUT["즉시 응답 (LLM 미호출)"]
+  D0 --&gt;|미일치| C0{"2단 캐시 적중? (Exact / Redis 시맨틱 cos&gt;=0.95)"}
+  C0 --&gt;|적중| OUT
+  C0 --&gt;|미적중| RT["LLM 8도구 JSON 라우터 · 학과 누수 차단"]
+  RT --&gt;|정형 도구| ST["구조화 JSON 직답 (실패 시 RAG 폴백)"]
+  RT --&gt;|문서 검색| RET["6-Way Prefetch (Dense + Kiwi BM25) + RRF"]
+  RET --&gt; RR["BGE-Reranker-v2-M3 재정렬 · 유형/최신성 가중치"]
+  RR --&gt; TH{"최고 점수 &gt;= 0.25?"}
+  TH --&gt;|미달| CRAG["CRAG 쿼리 재작성 1회 재검색"]
+  CRAG --&gt;|재미달| REF["거절 응답 + 담당 부서 안내"]
+  TH --&gt;|통과| GEN["Gemma 4 생성 · 마감일 주입 · 요일/숫자/인용 검증"]
+  CRAG --&gt;|통과| GEN
+  GEN --&gt; SSE["SSE 스트리밍 응답"]
 </code></pre>
-<p>정형 자료로 만들 수 있는 질문은 생성 모델 없이 바로 답합니다. 학과에 따라 답이 다른 질문은 학과를 먼저 되묻고 해당 학과 문서만 검색합니다. 근거가 부족하면 답하지 않고 담당 부서를 안내합니다. 생성 모델은 로컬 Ollama의 Gemma 4(<code>gemma4:e4b</code>)를 기본으로 쓰며, 모델 없이 원문 줄만 골라 보여 주는 발췌 모드(<code>extractive</code>)도 있습니다.</p>
-</section>
-<section class="doc-sec">
-<h2 id="맡은-일">맡은 일</h2>
-<ul>
-<li>홈페이지 메뉴, 전체·학과 공지와 게시판, 뉴스, 규정집, 입학처를 수집하고 첨부(HWP·HWPX·PDF)에서 텍스트를 뽑는 수집기. 매일 새벽 4시에 새 글과 바뀐 쪽만 다시 수집하고, 바뀐 문서만 재색인합니다.</li>
-<li>포스터 이미지는 한국어 PP-OCRv5로 본문을 보강했습니다(356건, 453장 처리, 실패 0건).</li>
-<li>하이브리드 검색 v2: 컨텍스트 청크와 부모-자식 청크(당시 34,047건), Qdrant INT8 양자화, Kiwi BM25와 BGE-M3 결합, 재정렬, 쿼리 재작성, 타 대학 질문 가드.</li>
-<li>질문 처리: 의도 분류와 JSON 도구 라우터, 학과 줄임말 25개 자동 인식, Redis 시맨틱 캐시, SSE 스트리밍.</li>
-<li>악용 방지: 프롬프트 인젝션과 도배 차단, 16KB 초과 본문 413, IP·세션 단위 호출 제한, 동시 접속 가드.</li>
-<li>화면: React와 Vite 챗봇 화면, 관리자 화면(FAQ, 답하지 못한 질문, 갱신 상태), iframe 위젯.</li>
-<li>학교 계정 연결과 서류: 계정 연결 동의를 버전으로 관리하고(안내 문구가 바뀌면 다시 동의), 학교 포털의 온라인 서식 33종을 읽어 도서관 예약·희망도서·신청을 챗봇 대화로 진행합니다. 종이 서식 9종(재입학원서, 교양과목 학점 인정, 교원자격 무시험검정, 전문학사 학위 신청, 복학원서, 학적부 정정원, 공적 사유 출석·결시 인정, 휴학(연기)원서)은 가짜 학생 정보로 칸 위치를 눈으로 확인하며 PDF로 채웁니다.</li>
-<li>도서관 이용시간: 표와 이미지 공지에서 휴관일 → 기간 공지 → 표 순서로 모델 없이 답합니다. 생성 모델이 뭉친 표를 잘못 읽어 방학 평일 시간을 틀리게 답하던 문제를 고친 것으로, 이미지 공지는 RapidOCR로 읽습니다. NAS에서 글자 방향 판별이 똑바로 선 줄을 뒤집어 읽어 한 줄이 빠지던 것을 판별을 꺼서 해결했고, 무작위 이미지 14장 비교에서 한글 글자 수가 모두 같거나 늘었습니다.</li>
-<li>배포: Docker Compose로 앱·수집기·Qdrant·Redis·Ollama·GitHub Actions 러너를 하나의 프로젝트로 묶어 QNAP NAS에 올렸습니다.</li>
-</ul>
-</section>
-<section class="doc-sec">
-<h2 id="검증-결과">검증 결과</h2>
+<p>실제 저장소(<code>backend/requirements.txt</code>, <code>Dockerfile</code>, <code>frontend/package.json</code>, <code>deploy/docker-compose.qnap.yml</code>)에 고정된 계층별 기술 스택과 모델 설정은 아래와 같습니다.</p>
 <table>
 <thead>
 <tr>
-<th>항목</th>
-<th>결과</th>
+<th>계층</th>
+<th>채택 기술과 버전</th>
+<th>역할과 핵심 설정</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>수집 자료</td>
-<td>NAS 운영본 Qdrant 청크 45,699개(12월 23일 기준)</td>
+<td>백엔드 런타임</td>
+<td>Python 3.13, <code>fastapi==0.165.1</code>, <code>uvicorn[standard]==0.55.0</code>, <code>pydantic-settings==2.16.4</code>, <code>httpx==0.29.0</code></td>
+<td>비동기 API·SSE 스트리밍·포털 SSO 클라이언트, 단일 워커(RAM 세션 제약)</td>
 </tr>
 <tr>
-<td>검색 평가 41문항 (답해야 하는 29, 답하지 않아야 하는 12)</td>
-<td>hit@1 26/29, hit@5 28/29, MRR 0.931, 거절 11/12</td>
+<td>한국어 형태소·희소 검색</td>
+<td><code>kiwipiepy==0.25.1</code></td>
+<td>품사(<code>NN</code>·<code>NR</code>·<code>SL</code>·<code>SN</code>·<code>SH</code>·<code>XR</code>·<code>VV</code>·<code>VA</code>) 추출, CRC32 해시 기반 BM25 희소 벡터</td>
 </tr>
 <tr>
-<td>확장 평가 25문항 (구어체, 포스터 OCR, 타 대학 질문)</td>
-<td>답해야 하는 18문항 hit@1 17/18, hit@5 18/18, 거절 7/7</td>
+<td>임베딩·재정렬</td>
+<td><code>BAAI/bge-m3</code> (<code>max_seq_length=1024</code>), <code>BAAI/bge-reranker-v2-m3</code> (<code>max_length=768</code>), <code>torch</code> (cu126)</td>
+<td><code>float16</code> CUDA 추론, 여유 VRAM 1.6 GiB 미만 시 CPU 자동 전환</td>
 </tr>
 <tr>
-<td>정형 자료 직답 점검</td>
-<td>15/15</td>
+<td>생성 모델 서빙</td>
+<td><code>ollama/ollama:0.40.11</code>, <code>gemma4:e4b</code> (<code>OLLAMA_NUM_PARALLEL=2</code>, <code>KEEP_ALIVE=-1</code>)</td>
+<td><code>reasoning_effort="none"</code>, <code>temperature=0.1</code>(JSON 라우터 <code>0.0</code>), 컨텍스트 3,600자 제한, <code>extractive</code> 무모델 폴백</td>
 </tr>
 <tr>
-<td>자동 테스트</td>
-<td>pytest 662건 통과·1건 건너뜀, ruff와 GitHub Actions 통과(12월 27일 라이브 <code>2a3271c</code>). 처음 배포 때는 131건</td>
+<td>벡터·캐시·메타 저장소</td>
+<td><code>qdrant/qdrant:v1.20.3</code> (<code>qdrant-client==1.20.0</code>), <code>redis:8-alpine</code> (<code>redis==8.2.0</code>), SQLite</td>
+<td>Qdrant Dense+BM25+INT8 양자화, Redis 시맨틱 캐시·레이트리밋(256MB LRU), SQLite FAQ·로그·사용량</td>
 </tr>
 <tr>
-<td>배포 후 점검</td>
-<td>공개 HTTPS와 SSE 스트리밍 응답 확인, NAS에서 Gemma 4가 GPU 100%로 동작</td>
+<td>문서 파싱·OCR·PDF</td>
+<td><code>beautifulsoup4==4.15.0</code>, <code>lxml==6.2.1</code>, <code>defusedxml==0.7.1</code>, <code>pypdf==7.2.0</code>, <code>pypdfium2==5.15.2</code>, <code>olefile==0.47</code>, <code>cryptography==51.0.1</code>, <code>RapidOCR</code>(PP-OCRv5 Korean Mobile), <code>reportlab==5.1.3</code>, <code>rhwp</code> 0.9.2</td>
+<td>매직바이트 판별, 배포용 HWP AES-128-ECB 복호화, 깨진 PDF·포스터 OCR, 종이 서식 좌표 매칭 PDF 오버레이</td>
+</tr>
+<tr>
+<td>리포트 사이드카</td>
+<td><code>playwright==1.66.1</code> + Chromium, <code>fonts-nanum</code> (내부 포트 8001)</td>
+<td>비루트(<code>UID 10002</code>), <code>cap_drop: ALL</code>, <code>dmis.dongyang.ac.kr</code> 외 네트워크 전면 차단 후 공식 <code>.mrd</code> PDF 출력</td>
+</tr>
+<tr>
+<td>프런트엔드·위젯</td>
+<td>Node 22, React 19.3.1, TypeScript 7.0.2, Vite 8.4.1, Shadow DOM + Constructable <code>CSSStyleSheet</code></td>
+<td>SSE 스트리밍 UI, 관리자 콘솔, strict CSP 환경 호환 한 줄 <code>&lt;script&gt;</code> 위젯</td>
+</tr>
+<tr>
+<td>운영·CI/CD</td>
+<td>Docker Compose (QNAP NAS), <code>pytest==9.2.0</code>, <code>ruff==0.17.6</code>, GitHub Actions (<code>dmu-qnap</code> 셀프호스트 러너)</td>
+<td>684건 무네트워크 테스트, 심볼릭 링크 원자 교체 배포·실패 시 자동 롤백, 매일 09:30 KST 상태 점검</td>
 </tr>
 </tbody>
 </table>
-<p>평가 문항은 수집한 자료를 보고 구성한 기준선이라 실제 학생 질문 전체의 정확도를 뜻하지 않습니다. 위 검색 평가는 자료가 늘기 전에 측정한 값이고, 12월 23일에는 평가 질문 66개를 라이브에 물어 달력·기간 질문의 오답(수강신청 2027-1 기간을 모른다고 답함, 이의신청 기간에 무관한 일정 8개를 보여 줌 등)을 고친 뒤 다시 확인했습니다. 이 66개의 통과율은 집계하지 않았습니다.</p>
 </section>
 <section class="doc-sec">
-<h2 id="남은-한계">남은 한계</h2>
-<ul>
-<li>자동 수집이 12월 17일 이후 멈춰 있었습니다. GPU 복구 스크립트(<code>gpu-recover.sh</code>)가 수집기를 멈춘 뒤 다시 켜지 않은 것이 원인이었고, 12월 23일에 고쳤습니다. 27일 새벽 정기 수집은 문서 4,715건을 실패 없이 마쳤습니다. 매일 오전 9시 30분에 최신성을 확인하는 점검(<code>freshness</code>)도 붙였습니다.</li>
-<li>배포할 때 앱이 다시 켜지는 약 1분 동안 502가 납니다.</li>
-<li>학과 게시판에만 있는 글은 학과를 말하거나 공지 제목에 있는 낱말을 세 개 이상 넣어야 찾습니다.</li>
-<li>지원 가능한 대회를 묻는 질문에서 마감된 공고 한 건을 참고로 덧붙이는 경우가 있습니다.</li>
-<li><code>extractive</code> 모드는 원문을 발췌할 뿐 요약하지 않습니다.</li>
-<li>Claude API 연결과 대규모 동시 접속 부하는 확인하지 않았습니다.</li>
-</ul>
+<h2 id="배포용-hwp-복호화부터-포스터-ocr까지-문서-수집-파이프라인">배포용 HWP 복호화부터 포스터 OCR까지 문서 수집 파이프라인</h2>
+<p>대학 공지는 HTML 본문에 한 줄만 적고 실제 신청 기간과 자격 요건을 첨부 파일이나 포스터 이미지에만 올려 두는 경우가 잦았습니다. 2026년 12월 17일에 수집된 첨부 파일을 전수 점검해 보니 PDF 1,412건 가운데 텍스트가 없는 스캔본이 125건, 한컴 전용 문자 영역(PUA)으로 글자가 깨진 파일이 21건이었습니다. HWP 1,161건 중에서는 배포용 암호화가 걸려 일반 파서가 못 읽는 파일이 107건 나왔습니다.</p>
+<p>수집기(<code>backend/app/crawler/</code>)는 동양미래대 본 홈페이지(K2Web CMS)의 사이트맵·25개 학과 게시판·학사일정·주간 식단·건물별 시설·연락처, 규정집(최대 79쪽, 30MB·300쪽·20만 자 상한), 입학처 공지·모집요강 PDF(목차 <code>#_viewer .index_list</code> 기준 절 분할) 및 공식 FAQ, 도서관 안내·운영시간 표·최근 공지 20건, 수집 전용 계정 기반 최근 3개 정규학기 개설 강좌 목록(교수명·연락처 제거)을 모읍니다. 교수·직원 명부, 사진첩, 중고장터, 채용·입찰 공고는 <code>SKIP_TITLES</code>에서 아예 빼고 게시글 작성자도 저장하지 않습니다.</p>
+<p>네트워크 요청(<code>Fetcher</code>)은 기본 0.4초 지연과 3회 선형 백오프를 지키며, 최대 5회 리다이렉트마다 HTTPS·<code>dongyang.ac.kr</code> 도메인·DNS 글로벌 IP(<code>ipaddress.is_global</code>)를 확인해 SSRF를 막습니다. 매일 새벽 4시(KST) 증분 수집에서는 최근 14일 이내 글이나 첨부 파서 버전(<code>ATTACH_REV="att3"</code>)이 바뀐 글만 다시 받습니다. 수집 결과가 직전 문서 수의 60% 미만으로 급감하면 저장을 중단해(drop-guard) 장애 페이지가 기존 색인을 덮어쓰지 못하게 막습니다.</p>
+<p>같은 공지가 학과 게시판과 전체 공지에 중복 올라오는 문제는 <code>(제목, 공백 제거 본문)</code> 키로 <code>merge_duplicates</code>를 돌려 합칩니다. URL이 매번 바뀌어 불필요하게 재임베딩되지 않도록 <code>(기존 수집 여부, /combBbs/ 포함 여부, URL)</code> 순으로 대표 주소를 고정합니다. 이미지 OCR 전과 후에 중복 병합을 두 번 실행해, 이전 수집에서 OCR 본문이 붙은 글과 새로 들어온 동일 공지가 33건씩 갈라지던 문제도 잡았습니다.</p>
+<p>파일 형식은 확장자가 아니라 선두 매직바이트(<code>sniff</code>)로 판별합니다. 실제로 <code>.hwp</code> 확장자로 올라온 HWPX 파일이 여러 건 있었기 때문입니다. 게시물당 첨부 최대 6개(개당 10MB, 누적 30,000자), ZIP은 1단계 깊이로 최대 8개 파일(압축 해제 합계 30MB)까지 읽습니다.</p>
+<p>배포용 HWP 복호화(<code>crawler/attachments.py</code>)는 <code>olefile</code>로 <code>FileHeader</code> 플래그를 읽어 암호 보호 문서(<code>flags &amp; 2</code>)는 건너뛰고, 배포용 문서(<code>flags &amp; 4</code>)에서 <code>ViewText/Section*</code>의 256바이트 <code>DISTRIBUTE_DOC_DATA</code>(태그 28)를 꺼냅니다. 여기서 MSVC 선형합동 난수 생성기(<code>seed * 214013 + 2531011</code>)로 16바이트 AES-128 키를 복원해 <code>AES-128-ECB</code> 복호화와 raw deflate(<code>zlib.decompressobj(-15)</code>) 해제 후 <code>HWPTAG_PARA_TEXT</code>(태그 67) 본문을 추출합니다.</p>
+<p>스캔 PDF와 깨진 PDF(<code>crawler/pdfscan.py</code>)는 <code>pypdf</code>로 최대 60쪽을 읽고 실패하거나 40자 미만이면 <code>pypdfium2</code>로 다시 읽습니다. 쪽당 40자 미만이거나 한컴 PUA 문자(<code>\ue000-\uf8ff</code>)와 빈 칸 기호(<code>[ ]</code>, <code>( )</code>)가 함께 나타나면 OCR 대상으로 판정해 160 dpi(<code>SCALE=2.2</code>)로 렌더링합니다. 파일당 40쪽·1회 수집당 300쪽 상한을 두고 SHA-256 캐시(<code>data/pdf_ocr.json</code>)로 재처리를 피합니다.</p>
+<p>포스터 이미지 OCR(<code>crawler/vision.py</code>)에는 <code>RapidOCR</code>의 한국어 <code>PP-OCRv5 Mobile</code> 모델을 씁니다. 파일당 최대 4장(4MB, 200px 이상)을 읽고 신뢰도 0.65 미만 줄과 20자 미만·한자 비율 15% 이상 잡음을 버립니다. NAS에서 도서관 시간표 공지 한 줄이 통째로 빠진 원인을 추적해 보니 방향 판별기(<code>use_cls</code>)가 똑바로 선 줄을 180도 뒤집어 읽고 있었습니다. <code>Global.use_cls=False</code>로 끄고 무작위 이미지 14장을 대조하자 모든 이미지에서 한글 글자 수가 같거나 늘었고, 안내 이미지 1,499장·스캔 PDF 600쪽 재처리에서 한글 추출량이 37% 증가했습니다. 포스터 OCR 본문은 <code>[첨부]</code>보다 앞의 <code>[이미지 안내]</code> 위치에 붙여 첫 청크(chunk 0)에서 신청 기간이 누락되지 않게 했습니다.</p>
+<p>수집 문서와 사용자 입력은 저장 전에 <code>textproc.redact</code>를 거칩니다. 주민등록번호, 휴대전화번호, 개인 이메일, 학번(8자리 <code>20[12]\d</code> 패턴과 <code>학번</code> 라벨, 3건 이상 명단 내 날짜형 학번 포함)을 정규식으로 치환하고, 명단·합격자·수상자 게시물에서는 <code>[학번]</code> 인접 이름과 <code>성명/이름/수상자/팀원</code> 표 열의 한국어 이름을 찾아 문서 전체에서 <code>홍*동</code> 형태로 가립니다.</p>
+</section>
+<section class="doc-sec">
+<h2 id="하이브리드-검색-v2와-할루시네이션-차단">하이브리드 검색 v2와 할루시네이션 차단</h2>
+<p>초기 버전은 문서 수가 9배 늘어나면서 공지 수천 건이 영구 학사 안내 페이지를 밀어내는 검색 회귀가 생겼습니다. 이 문제를 풀기 위해 청킹, 색인, 후보 검색, 재정렬, 생성 후 검증을 다섯 단계 파이프라인으로 다시 짰습니다.</p>
+<p>긴 규정이나 안내문을 500자 단위로만 자르면 문맥이 끊기고, 반대로 1,400자 단위로 임베딩하면 검색 정밀도가 떨어집니다. <code>contextual_chunks</code>는 문서를 줄 경계(표 행 보존)에 맞춰 부모 구간(1,400자, 겹침 120자)으로 나눈 뒤 각 부모 안에서 자식 청크(500자, 겹침 80자)를 만듭니다. 모든 자식 청크 앞에는 <code>[{문서유형}] {학과} {제목} | {소제목}</code> 문맥 헤더를 붙여 임베딩하고, Qdrant 페이로드에는 자식과 부모 본문(<code>parent_text</code>)을 함께 넣어 재정렬과 LLM 입력에는 부모 문맥을 넘깁니다(Small-to-Big).</p>
+<p>Qdrant 컬렉션(<code>dmu_docs</code>, 별칭 기반 무중단 교체)에는 밀집 벡터와 희소 벡터를 함께 색인합니다. 밀집 벡터(<code>dense</code>)는 <code>BAAI/bge-m3</code> 1024차원 코사인 유사도에 <code>ScalarQuantization(INT8, quantile=0.99, always_ram=True)</code>과 HNSW(<code>m=16</code>, <code>ef_construct=100</code>)를 적용해 원격 Qdrant 메모리 사용량을 약 340 MiB 선으로 줄였습니다. 희소 벡터(<code>bm25</code>)는 <code>kiwipiepy</code>로 명사·숫자·영문·한자·동사/형용사 어간을 뽑고 14개 불용어를 뺀 뒤 CRC32 해시 인덱스로 BM25 항 가중치(<code>k1=1.2</code>, <code>b=0.75</code>, <code>avg_len=250.0</code>)와 Qdrant <code>Modifier.IDF</code>를 결합합니다. 증분 동기화(<code>Store.sync</code>)는 문서 해시(<code>_SCHEMA_VERSION="v2"</code> 포함)가 바뀐 문서만 20건 단위(64포인트 배치, 타임아웃 120초)로 먼저 쓰고 완료 후 이전 해시 청크만 지워 갱신 중 검색 공백을 없앴습니다.</p>
+<p>검색·라우팅·멀티턴 단계(<code>retrieval/store.py</code>, <code>chat/search.py</code>, <code>chat/router.py</code>)의 동작 파라미터는 다음과 같습니다.</p>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>방식과 핵심 상수</th>
+<th>설계 의도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>질의 정규화</td>
+<td>오타 보정 + 29개 정규식 동의어 사전(<code>병결→공적사유결석 출석인정</code>, <code>국장→국가장학금</code> 등)</td>
+<td>LLM 호출 없이 학생 구어체를 공식 학사 용어로 연결</td>
+</tr>
+<tr>
+<td>학과 격리</td>
+<td>미지정 시 <code>scope=="all"</code>, 지정 시 <code>scope=="all" OR dept in departments</code></td>
+<td>다른 학과 공지가 섞이는 학과 누수 차단</td>
+</tr>
+<tr>
+<td>6-Way Prefetch + RRF</td>
+<td><code>(전체 / kind=page / kind=notice)</code> × <code>(dense / bm25)</code> 6경로(<code>30/10/10</code>) → RRF 상위 30건</td>
+<td>수천 건의 공지가 영구 규정·안내 페이지를 밀어내는 현상 방지</td>
+</tr>
+<tr>
+<td>재정렬·가중치</td>
+<td>부모 중복 제거 → <code>BAAI/bge-reranker-v2-m3</code> → 유형 가중치(<code>page 1.0</code> ~ <code>board 0.78</code>, 공지 우선 시 <code>notice 1.15</code>) × 최신성(<code>0.85^years</code>)</td>
+<td>오래된 공지보다 최신 공지와 공식 규정 우선, URL당 최대 2청크</td>
+</tr>
+<tr>
+<td>임계값·CRAG</td>
+<td><code>min_rerank_score=0.25</code> 미달 시 JSON 쿼리 재작성(<code>rewrite_query</code>) 후 1회 재검색, 미달 시 학과 질의 또는 거절</td>
+<td>근거 없는 추측 생성 차단, 구어체 질의 구제</td>
+</tr>
+<tr>
+<td>도구 라우터</td>
+<td>LLM JSON 모드(<code>temperature=0.0</code>, <code>max_tokens=220</code>)로 8도구 중 1~2개 선택 + 코드 측 안전 보정(<code>_sanitize_calls</code>)</td>
+<td>학사 안전 정규식에 걸리는 오거절 차단, 공통 제도는 <code>scope="all"</code> 강제</td>
+</tr>
+<tr>
+<td>멀티턴 맥락</td>
+<td>최근 3턴 <code>&lt;history&gt;</code> 슬라이딩 윈도, 25개 학과 122개 별칭 자동 기억, <code>is_follow_up</code> 주어 복원</td>
+<td><code>"연개편입"</code> → <code>"지금 올라온거 없어?"</code> 같은 생략 후속 질문 처리</td>
+</tr>
+</tbody>
+</table>
+<p>4B급 로컬 모델(<code>gemma4:e4b</code>)은 날짜 계산과 인용 번호 형식이 가끔 흔들립니다. 이를 프롬프트에만 맡기지 않고 생성 전후에 코드 검증기를 붙였습니다. 생성 전에는 <code>chat/deadline.py</code>가 공지 본문에서 신청 마감일을 파싱해 <code>&lt;document 신청마감="YYYY-MM-DD, 오늘 기준 N일 남음, 신청 가능"&gt;</code> 속성으로 주입합니다. 생성 뒤에는 <code>chat/structured.py</code>가 답변 안의 <code>YYYY.MM.DD(요일)</code> 표기를 실제 달력과 대조해 틀린 요일이 나오면 원문 확인 안내를 덧붙입니다. <code>chat/generate.py</code>는 <code>[1, 4]</code> 같은 복수 인용을 <code>[1][4]</code>로 정규화하고, 입력 <code>&lt;documents&gt;</code>에 없는 숫자가 답변 본문에 섞이거나 인용 번호가 하나도 없으면 일반 안내 대신 원문 확인 경고 문구(<code>NOTICE_NUMBERS</code>)로 바꿉니다.</p>
+</section>
+<section class="doc-sec">
+<h2 id="학교-포털-sso-40종-조회와-서식-자동화">학교 포털 SSO, 40종 조회와 서식 자동화</h2>
+<p>단순 정보 검색을 넘어 학생이 매 학기 반복하는 조회와 신청까지 한 대화 흐름에 묶었습니다. 가장 먼저 세운 제약은 학교 비밀번호를 서버에 남기지 않는 것, 그리고 개인 성적·학번이 LLM으로 새지 않게 막는 것이었습니다.</p>
+<p>포털 로그인(<code>eservice/portal.py</code>)은 <code>portal.dongyang.ac.kr</code> → <code>sso.dongyang.ac.kr</code> → <code>dmis.dongyang.ac.kr</code> SSO 체인을 따라가며, 허용 호스트 6곳(<code>portal</code>, <code>sso</code>, <code>dmis</code>, <code>lib</code>, <code>doit</code>, <code>check</code>) 밖으로 나가는 리다이렉트와 크로스오리진 307/308 전송을 막습니다. 로그인 POST 직후 비밀번호 변수를 메모리에서 즉시 지우고, 무작위 32바이트 토큰만 브라우저 <code>sessionStorage</code>와 서버 RAM(<code>LinkStore</code>, 유휴 TTL 20분, 최대 200세션)에 연결합니다. 같은 학번(SHA-256 해시)으로 새로 로그인하면 이전 세션은 회수됩니다.</p>
+<p><code>"내 평점으로 장학금 받을 수 있어?"</code> 같은 복합 질문이 들어오면 <code>views.record_facts</code>가 이름·학번·과목별 성적을 전부 빼고 학과·학년·이수학점·평점 같은 집계 수치만 추려 <code>RECORD_ASIDE</code>로 넘깁니다. 이 요청은 캐시와 라우터를 우회하며, 대화 로그에는 질문 원문 대신 <code>"(학교 계정 조회 질문)"</code>만 남깁니다.</p>
+<table>
+<thead>
+<tr>
+<th>영역</th>
+<th>지원 규모</th>
+<th>구현 방식과 안전장치</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>개인화 조회</td>
+<td>40종 (DMIS 25 · 도서관 7 · DoIT 2 · 전자출결 1 · e클래스 5)</td>
+<td>DMIS 42개 학생 화면 카탈로그(<code>catalog.json</code>), 졸업학점 학칙 제42조 자동 계산, e클래스 별도 읽기 전용 세션</td>
+</tr>
+<tr>
+<td>공식 리포트 PDF</td>
+<td>4종 (수강신청확인서 · 등록금고지서 · 납입확인서 · 시설물 사용신청서)</td>
+<td>격리된 Playwright 사이드카(<code>BoundedSemaphore(2)</code>, <code>Cache-Control: no-store</code>)로 Crownix <code>.mrd</code> 원문 PDF 추출</td>
+</tr>
+<tr>
+<td>온라인 신청서</td>
+<td>23종 (DMIS 17 · 도서관 6)</td>
+<td>17화면 32명령 전송 규격(<code>save_envelopes.json</code>) 일치, <code>chatedit.py</code> 무LLM 칸 수정, <code>filling→review→submitting→submitted</code> 상태 기계</td>
+</tr>
+<tr>
+<td>종이 서식 PDF</td>
+<td>16종 (수강·학점 4 · 학적·졸업 7 · 출결·증명 5)</td>
+<td><code>rhwp</code> v0.9.2로 변환한 공식 PDF 위 <code>pypdfium2</code> 선/문자 좌표 매칭 + <code>reportlab</code> 오버레이(서버 제출 없음)</td>
+</tr>
+<tr>
+<td>안내 카드</td>
+<td>8종 (제증명 ICerti · 대학알리미 취업률 · 도서관 연계 등)</td>
+<td>결제·외부 인증이 필요한 서비스는 챗봇에서 대신 받지 않고 공식 경로 안내</td>
+</tr>
+</tbody>
+</table>
+<p>온라인 신청서 제출에는 이중 잠금(<code>DMU_ESERVICE_SUBMIT</code> 환경변수 + 서식별 <code>live_verified</code>)과 멱등성 가드를 걸었습니다. 검토 단계에서 제출 항목과 첨부 파일 SHA-256을 묶어 <code>document_hash</code>를 계산하고, 한 글자라도 고치면 다시 검토·동의 단계로 돌아갑니다. 전송 중에는 <code>_Watch</code> 래퍼가 조회 외 쓰기 요청이 한 번이라도 나갔는지 감시합니다. 쓰기 전 401/로그인 화면 거절만 검토 단계로 되돌리고, 쓰기가 나간 뒤 오류가 나면 재전송을 막은 채 사전 스냅샷(<code>seen_before</code>)과 사후 조회(<code>spec.verify()</code>)를 대조합니다. 감사 로그(<code>data/eservice_audit/YYYY-MM.jsonl</code>)에는 문서·서명·첨부 해시와 결과 코드만 적고 입력값과 서명 이미지는 저장하지 않습니다.</p>
+<p>종이 서식 16종(<code>eservice/paper/sheet.py</code>)은 좌표를 하드코딩하지 않았습니다. <code>pypdfium2</code>로 <code>rhwp</code>가 만든 Form XObject 변환 행렬을 적용해 표의 가로·세로 선과 글자 경계 상자를 뽑은 뒤, 인쇄된 라벨 옆(<code>right</code>), 아래(<code>below</code>), 닫힌 칸(<code>enclosing</code>), 체크박스(<code>checkbox</code>), <code>년 월 일</code> 슬롯(<code>letters</code>)을 상대 위치로 찾습니다. 학교가 양식을 바꿔 라벨이 사라지면 엉뚱한 칸에 글자가 찍히지 않고 <code>Missing</code> 예외로 즉시 실패하며, 모든 서식 템플릿을 단위 테스트로 검증합니다.</p>
+</section>
+<section class="doc-sec">
+<h2 id="보안-경계-2단-캐시와-nas-gpu-단편화-복구">보안 경계, 2단 캐시와 NAS GPU 단편화 복구</h2>
+<p>단일 GPU QNAP NAS 위에서 학교 공용 Wi-Fi(동일 NAT IP) 환경의 동시 접속을 버티도록 트래픽 제어, 캐시, GPU 복구 절차를 함께 넣었습니다.</p>
+<p>입력·트래픽·동시성 가드(<code>api.py</code>, <code>session.py</code>)는 프롬프트 인젝션과 도배를 0ms에 차단하고, 본문 크기를 기본 16KB(413, 서명 제출 160KB, 파일 업로드 10MB)로 제한합니다. 호출 제한은 Redis ZSET 기반 슬라이딩+버스트 이중 윈도로 채팅 세션 20/분·5/10초, IP 120/분·30/10초를 걸어 공용 Wi-Fi 환경에서 한 학생이 전체 IP를 막지 않게 나눴습니다. 동시 요청은 전역 8·IP 4·세션 2로 제한하고, 일일 LLM 호출 상한은 3,000건(초과 시 <code>extractive</code> 전환)입니다. <code>LoginGuard</code>는 같은 학번 해시에서 로그인이 3회 실패하면 30분 동안 막아 학교 포털 계정이 잠기는 일을 예방합니다. OpenAPI 문서는 비활성화했고 CSP <code>frame-ancestors</code>로 허용 출처만 위젯 삽입을 허용합니다.</p>
+<p>캐시(<code>retrieval/cache.py</code>)는 정규화 키 Exact 캐시와 <code>float16</code> 벡터 기반 Redis 시맨틱 캐시(코사인 <code>&gt;= 0.95</code>, TTL 24시간, 학과당 500건)의 2단 구조입니다. 시간 민감 질문(<code>오늘</code>, <code>학식</code>, <code>최근</code>), 후속 질문, 개인화 응답은 캐시에서 제외합니다. 캐시 키에 배포 커밋 SHA(<code>release[:12]</code>)와 증가 버전(<code>dmu:cache:ver</code>)을 넣어 코드 배포나 매일 수집 리로드 시 낡은 답변이 남지 않습니다.</p>
+<p>운영 중 NAS 컨테이너를 재기동하면 Linux 커널 메모리 단편화(<code>/proc/buddyinfo</code> order 9·10이 0) 때문에 NVIDIA 드라이버가 <code>NV_ERR_NO_MEMORY</code>를 내고 Ollama가 CPU로 떨어져 응답이 200초 넘게 늘어지는 현상이 반복됐습니다. 이를 막기 위해 최소 CUDA 할당을 계속 붙들고 있는 격리 컨테이너 <code>gpu-keeper</code>(<code>network_mode: none</code>)를 상시 띄웠고, 장애 시 <code>compact_memory</code> 4회 수행 후 <code>gpu-keeper → ollama → app → collector</code> 순으로 되살리는 복구 스크립트(<code>deploy/scripts/gpu-recover.sh</code>)를 붙였습니다.</p>
+<p>배포(<code>deploy.sh</code>)에서는 <code>dmu-qnap</code> 셀프호스트 러너가 <code>/deploy/current</code> 심볼릭 링크를 원자 교체하고 <code>/api/health</code>에서 새 커밋 SHA와 <code>status=="ok"</code>를 확인할 때까지 검증하며, 실패하면 직전 릴리스로 자동 복구합니다. 매일 오전 9시 30분(KST)에는 <code>freshness.yml</code>이 수집 경과 30시간 초과 여부와 <code>llm.gpu_percent &gt;= 90</code>을 점검합니다.</p>
+</section>
+<section class="doc-sec">
+<h2 id="정량-평가와-테스트-기준선">정량 평가와 테스트 기준선</h2>
+<p>검색과 직답의 품질은 직접 작성한 기준 평가셋 66문항(<code>eval/gold.jsonl</code> 41문항 + <code>eval/gold_extended.jsonl</code> 25문항)과 정형 직답 15문항(<code>eval/direct_checks.py</code>)으로 측정했습니다.</p>
+<table>
+<thead>
+<tr>
+<th>평가 항목</th>
+<th>측정 기준과 시기</th>
+<th>확인 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>수집·색인 규모 (평가 시점)</td>
+<td>2026-12-07 평가 스냅샷 (<code>README.md</code>)</td>
+<td>문서 4,555건, 포스터 OCR 356건(453장, 실패 0), 청크 34,047개, 25개 전 학과</td>
+</tr>
+<tr>
+<td>수집·색인 규모 (최신 운영)</td>
+<td>2026-12-27 정기 수집(도서관·확장 첨부·재OCR 반영)</td>
+<td>문서 4,686건(중복 0건), 청크 45,449개 (12-23 기준 45,699개)</td>
+</tr>
+<tr>
+<td>기본 검색 평가 (<code>gold.jsonl</code>)</td>
+<td>41문항(응답 29 · 거절 12), <code>min_rerank_score=0.25</code> (12-07)</td>
+<td>hit@1 26/29 (89.7%), hit@5 28/29 (96.6%), MRR 0.931, 거절 11/12 (91.7%)</td>
+</tr>
+<tr>
+<td>확장 검색 평가 (<code>gold_extended.jsonl</code>)</td>
+<td>25문항(구어체·포스터 OCR 3건·타 대학 7건) (12-07)</td>
+<td>hit@1 17/18 (94.4%), hit@5 18/18 (100%), MRR 0.963, 거절 7/7 (100%)</td>
+</tr>
+<tr>
+<td>통합 66문항 요약</td>
+<td><code>gold</code> + <code>gold_extended</code> 합산 (<code>docs/release-checklist.md</code>)</td>
+<td>응답 47문항 hit@1 43/47 (91.5%) · hit@5 46/47 (97.9%), 거절 18/19 (94.7%)</td>
+</tr>
+<tr>
+<td>정형 자료 직답 (<code>direct_checks.py</code>)</td>
+<td>시스템 위치·장소·길안내·공지·규정 15항목</td>
+<td>15/15 (100%)</td>
+</tr>
+<tr>
+<td>로컬 추론·검색 지연</td>
+<td>Qdrant Docker(INT8) + CUDA FP16 + Ollama <code>gemma4:e4b</code></td>
+<td>검색+재정렬 0.77~0.94초, 비캐시 전체 응답 3.60초, Exact 캐시 0.05초, 스트리밍 ~98 tok/s</td>
+</tr>
+<tr>
+<td>자동화 테스트 스위트</td>
+<td><code>backend/tests/</code> 40개 파일 (<code>8a378b0</code> 기준 <code>pytest</code> 수집)</td>
+<td>684건 (12-27 실행 기준 683 통과 · 1 건너뜀, <code>ruff</code>·<code>tsc</code>/<code>vite build</code> 통과)</td>
+</tr>
+</tbody>
+</table>
+<p>기본 평가에서 놓친 1문항(<code>"학교 어떻게 가?"</code>)은 전체 파이프라인에서 정형 길안내 핸들러가 먼저 처리하며, 검색 임계값 0.25를 넘긴 거절 문항 1건(<code>"학교 앞 원룸 월세 시세"</code>)은 생성 단계에서 거절합니다. 다만 66문항은 수집 자료를 보고 직접 만든 기준선이고 청크가 45,449개로 늘어난 뒤의 전체 재측정은 아직 돌리지 않았기 때문에, 실제 학생 질문 전체의 정확도와 동일시할 수 없습니다. 12월 23일에는 66문항을 라이브에 질의해 발견한 달력·기간 오답을 고쳐 재확인했으나 해당 재점검의 통과율은 따로 집계하지 않았습니다.</p>
+</section>
+<section class="doc-sec">
+<h2 id="아직-확인하지-못한-범위와-남은-과제">아직 확인하지 못한 범위와 남은 과제</h2>
+<p>실계정 온라인 제출(쓰기)은 저장 요청 형식을 브라우저 전송 차단 캡처(17화면 32명령)와 단위 테스트로 맞췄지만, 학교 승인 전이라 실제 학생 계정으로 온라인 신청서 23종을 끝까지 저장·취소해 본 시험은 0건입니다.</p>
+<p>공식 도입 전에는 <code>ipsi.dongyang.ac.kr</code>과 <code>lib.dongyang.ac.kr</code>의 <code>robots.txt</code>(<code>Disallow: /</code>) 수집 승인, 포털·도서관·e클래스 연동 허가, 전자서명 효력, <code>data/eservice_audit/*.jsonl</code> 보관 기간과 자동 파기, QNAP NAS에서 교내 서버로의 이관을 학교와 협의해야 합니다.</p>
+<p>수강신청이나 성적 공개 시점 같은 대규모 동시 접속 부하 시험은 하지 않았습니다. 포털 세션(<code>LinkStore</code>)이 프로세스 RAM에 있어 Uvicorn 단일 워커로 묶여 있고, 단일 GPU(<code>OLLAMA_NUM_PARALLEL=2</code>)와 전역 동시 요청 8건 상한이 처리량 병목입니다. 앱 재배포 중 약 1분간 502가 발생하며, <code>gpu-keeper</code>의 단편화 방어 효과도 의도적 단편화 유도 시험까지는 거치지 않았습니다.</p>
+<p>수강신청과 계절학기 신청은 형평성 때문에 막아 두었고, ICerti 유료 증명서 발급·강의계획서 첨부 PDF 다운로드·암호화된 HWP/PDF·구 <code>.doc</code>/<code>.xls</code> 바이너리는 지원하지 않습니다. 학과 게시판 전용 공지는 학과를 알리거나 제목 핵심 낱말 3개 이상을 넣어야 검색됩니다.</p>
 </section>
 <section class="doc-sec">
 <h2 id="관련-글">관련 글</h2>
 <ul>
-<li><a href="https://chunwol.github.io/blog/rag-corpus-growth-retrieval-regression/">자료가 9배 늘자 검색이 무너졌다</a>: 후보 구성과 임계값 0.25를 정한 과정</li>
-<li><a href="https://chunwol.github.io/blog/rag-release-data-migration/">검색 챗봇을 옮길 때 앱과 데이터의 배포를 나누기</a>: NAS 이관과 CUDA 복구</li>
+<li><a href="https://chunwol.github.io/blog/rag-corpus-growth-retrieval-regression/">자료가 9배 늘자 검색이 무너졌다</a>: 6-Way 후보 구성과 재정렬 임계값 0.25를 정한 과정</li>
+<li><a href="https://chunwol.github.io/blog/rag-release-data-migration/">검색 챗봇을 옮길 때 앱과 데이터의 배포를 나누기</a>: QNAP NAS 이관과 Linux 커널 메모리 단편화 CUDA 복구 기록</li>
 </ul>
 </section>
-</div><p class="visually-hidden" data-astro-cid-yq2gsstb>기술: Python, FastAPI, Qdrant, BGE-M3, Redis, Ollama, React, Vite, Docker Compose, GitHub Actions</p><section class="more" data-pagefind-ignore data-astro-cid-yq2gsstb><h2 data-astro-cid-yq2gsstb>관련 글</h2><ol class="post-rows" data-astro-cid-avut43do><li data-astro-cid-avut43do><time datetime="2026-12-26T00:00:00.000Z" data-astro-cid-avut43do>2026.12.26</time><div data-astro-cid-avut43do><h3 data-astro-cid-avut43do><a href="/blog/counting-corrected-hardware-errors/" data-astro-cid-avut43do>검사는 통과하는데 이상한 PC, 스스로 고친 오류를 세어 보기</a></h3><p data-astro-cid-avut43do>CPU 캐시와 PCIe는 틀린 값을 스스로 고치고 넘어갑니다. 리눅스 커널이 남기는 그 기록을 PC 검사에 넣고, QEMU로 오류를 주입해 시험한 과정입니다. 5분마다 거두는 기록을 빨리 받으려다 한 번도 못 받게 만든 버그도 있었습니다.</p></div></li><li data-astro-cid-avut43do><time datetime="2026-12-26T00:00:00.000Z" data-astro-cid-avut43do>2026.12.26</time><div data-astro-cid-avut43do><h3 data-astro-cid-avut43do><a href="/blog/fast-startup-offline-registry-logs/" data-astro-cid-avut43do>정상 종료한 Windows 디스크에서 레지스트리 수정이 되돌아갔다</a></h3><p data-astro-cid-avut43do>꺼진 Windows 디스크의 레지스트리를 Linux에서 고쳤는데 부팅하니 옛값으로 돌아가 블루스크린이 났습니다. 빠른 시작이 남긴 레지스트리 로그와 절전 파일, 자동 복구를 부른 디스크 검사 예약을 차례로 만난 기록입니다.</p></div></li><li data-astro-cid-avut43do><time datetime="2026-12-26T00:00:00.000Z" data-astro-cid-avut43do>2026.12.26</time><div data-astro-cid-avut43do><h3 data-astro-cid-avut43do><a href="/blog/kernel-panic-address-arithmetic/" data-astro-cid-avut43do>하루 검사를 통과한 PC, 멈춘 화면에 남은 주소 계산하기</a></h3><p data-astro-cid-avut43do>디스크를 복제하다 멈추는 PC가 제조사 심층 검사는 통과했습니다. 멈춘 화면을 찍은 사진에서 명령과 레지스터를 옮겨 계산하니 CPU가 알린 주소와 맞지 않았고, 그 코어는 쉬다가 깨어나는 중이었습니다. 그래서 검사 방식을 바꿨습니다.</p></div></li><li data-astro-cid-avut43do><time datetime="2026-12-25T00:00:00.000Z" data-astro-cid-avut43do>2026.12.25</time><div data-astro-cid-avut43do><h3 data-astro-cid-avut43do><a href="/blog/clonezilla-write-error-reported-success/" data-astro-cid-avut43do>디스크에 쓰지 못했는데 복제 명령은 success로 끝났다</a></h3><p data-astro-cid-avut43do>받는 PC의 디스크를 5초 끊어 보니 커널에는 쓰기 오류가 남고 Clonezilla 명령은 success로 끝났습니다. 그 실패를 바로 잡아내고, 재시도가 시작하자마자 죽던 스레드 버그를 고친 기록입니다.</p></div></li><li data-astro-cid-avut43do><time datetime="2026-12-23T00:00:00.000Z" data-astro-cid-avut43do>2026.12.23</time><div data-astro-cid-avut43do><h3 data-astro-cid-avut43do><a href="/blog/react-form-reset-after-failed-action/" data-astro-cid-avut43do>실패한 폼을 다시 보내니 링크 대신 메일이 나간 이유</a></h3><p data-astro-cid-avut43do>React 19가 액션 뒤에 폼을 초기화하면서 화면에 보이는 선택과 실제로 전송되는 값이 달라진 문제를 재현하고 고쳤습니다.</p></div></li></ol></section><nav class="next" aria-label="다음 프로젝트" data-pagefind-ignore data-astro-cid-yq2gsstb><span data-astro-cid-yq2gsstb>다음 프로젝트</span><a href="/projects/portal-automation/" data-astro-cid-yq2gsstb>일정 포털 자동화</a></nav></article></main><footer class="site-footer" data-astro-cid-jo6i4kqk><div class="wrap row" data-astro-cid-jo6i4kqk><p data-astro-cid-jo6i4kqk>© 2026 임석현</p><ul data-astro-cid-jo6i4kqk><li data-astro-cid-jo6i4kqk><a href="https://github.com/chunwol" data-astro-cid-jo6i4kqk>GitHub</a></li><li data-astro-cid-jo6i4kqk><a href="mailto:chunwol@kakao.com" data-astro-cid-jo6i4kqk>Email</a></li><li data-astro-cid-jo6i4kqk><a href="/rss.xml" data-astro-cid-jo6i4kqk>RSS</a></li></ul></div></footer><dialog id="search" class="search" aria-label="사이트 검색" data-astro-cid-e66w4awt><div class="panel" data-astro-cid-e66w4awt><div class="field" data-astro-cid-e66w4awt><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-e66w4awt><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6" data-astro-cid-e66w4awt></circle><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" data-astro-cid-e66w4awt></path></svg><input type="search" placeholder="글, 프로젝트, 기술 이름으로 찾기" autocomplete="off" spellcheck="false" aria-label="검색어" aria-controls="search-results" data-astro-cid-e66w4awt><button type="button" class="close" data-close aria-label="검색 닫기" data-astro-cid-e66w4awt><kbd data-astro-cid-e66w4awt>Esc</kbd></button></div><div class="filters" role="tablist" aria-label="검색 범위" data-astro-cid-e66w4awt><button type="button" role="tab" data-filter="" aria-selected="true" data-astro-cid-e66w4awt>전체</button><button type="button" role="tab" data-filter="글" aria-selected="false" data-astro-cid-e66w4awt>글</button><button type="button" role="tab" data-filter="프로젝트" aria-selected="false" data-astro-cid-e66w4awt>프로젝트</button></div><p class="status" data-status aria-live="polite" data-astro-cid-e66w4awt></p><ol id="search-results" class="results" data-results data-astro-cid-e66w4awt></ol></div></dialog><script type="module" src="/_astro/SearchDialog.astro_astro_type_script_index_0_lang.WdYbkzOo.js"></script><dialog class="lightbox" aria-label="이미지 크게 보기" data-pagefind-ignore data-astro-cid-utnzf2kr><div class="stage" data-astro-cid-utnzf2kr><img alt="" data-lb-img data-astro-cid-utnzf2kr></div><div class="bar" data-astro-cid-utnzf2kr><p class="caption" data-lb-caption data-astro-cid-utnzf2kr></p><span class="count" data-lb-count data-astro-cid-utnzf2kr></span><div class="nav" data-astro-cid-utnzf2kr><button type="button" data-lb-prev aria-label="이전 이미지" data-astro-cid-utnzf2kr><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-utnzf2kr><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-utnzf2kr></path></svg></button><button type="button" data-lb-next aria-label="다음 이미지" data-astro-cid-utnzf2kr><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-utnzf2kr><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-utnzf2kr></path></svg></button><button type="button" data-lb-close aria-label="닫기" data-astro-cid-utnzf2kr><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-utnzf2kr><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" data-astro-cid-utnzf2kr></path></svg></button></div></div></dialog><script type="module">var e=document.querySelector(`dialog.lightbox`);if(e){let t=e.querySelector(`[data-lb-img]`),n=e.querySelector(`[data-lb-caption]`),r=e.querySelector(`[data-lb-count]`),i=e.querySelector(`[data-lb-prev]`),a=e.querySelector(`[data-lb-next]`);[...document.querySelectorAll(`.prose img`)].filter(e=>!e.closest(`a`)).forEach(e=>{e.dataset.lightbox=e.currentSrc||e.src,e.dataset.caption=e.alt,e.classList.add(`zoomable`)});let o=[...document.querySelectorAll(`[data-lightbox]`)],s=0,c=e=>{s=(e+o.length)%o.length;let c=o[s];t.src=c.dataset.lightbox,t.alt=c.dataset.caption??``,n.textContent=c.dataset.caption??``,r.textContent=o.length>1?`${s+1} / ${o.length}`:``,i.hidden=a.hidden=o.length<2};o.forEach((t,n)=>{t.addEventListener(`click`,()=>{c(n),e.showModal()})}),i.addEventListener(`click`,()=>c(s-1)),a.addEventListener(`click`,()=>c(s+1)),e.querySelector(`[data-lb-close]`).addEventListener(`click`,()=>e.close()),e.addEventListener(`click`,t=>{(t.target===e||t.target.classList.contains(`stage`))&&e.close()}),e.addEventListener(`keydown`,e=>{e.key===`ArrowLeft`&&c(s-1),e.key===`ArrowRight`&&c(s+1)}),e.addEventListener(`close`,()=>{t.removeAttribute(`src`)})}</script><script>
+</div><p class="visually-hidden" data-astro-cid-yq2gsstb>기술: Python 3.13, FastAPI, Qdrant, BGE-M3, BGE-Reranker-v2-M3, Kiwi, RapidOCR, Ollama, Gemma 4, Redis, SQLite, React 19, TypeScript, Vite, Playwright, Docker Compose, GitHub Actions</p><section class="more" data-pagefind-ignore data-astro-cid-yq2gsstb><h2 data-astro-cid-yq2gsstb>관련 글</h2><ol class="post-rows" data-astro-cid-avut43do><li data-astro-cid-avut43do><time datetime="2026-12-17T00:00:00.000Z" data-astro-cid-avut43do>2026.12.17</time><div data-astro-cid-avut43do><h3 data-astro-cid-avut43do><a href="/blog/competition-ops-user-admin-flow/" data-astro-cid-avut43do>경진대회 플랫폼의 참가자 흐름과 운영자 흐름 화면으로 따라가기</a></h3><p data-astro-cid-avut43do>가상 대회 하나를 브라우저 테스트로 끝까지 진행하며 캡처한 화면으로, 참가자가 신청부터 설문까지 거치는 길과 운영자가 대회를 열고 닫는 길을 정리했습니다.</p></div></li><li data-astro-cid-avut43do><time datetime="2026-12-14T00:00:00.000Z" data-astro-cid-avut43do>2026.12.14</time><div data-astro-cid-avut43do><h3 data-astro-cid-avut43do><a href="/blog/npay-connect-kiosk-setup/" data-astro-cid-avut43do>Npay 커넥트 LineageOS 설치부터 출퇴근 키오스크 운영까지</a></h3><p data-astro-cid-avut43do>일반 USB-A↔A 케이블로 Npay 커넥트(MT6768) 백업·언락·LineageOS 23.2·Magisk 배터리 패치·Connect Attend 설치까지 막히지 않고 따라가는 실기 매뉴얼입니다.</p></div></li><li data-astro-cid-avut43do><time datetime="2026-12-14T00:00:00.000Z" data-astro-cid-avut43do>2026.12.14</time><div data-astro-cid-avut43do><h3 data-astro-cid-avut43do><a href="/blog/preserving-offline-attendance-intent/" data-astro-cid-avut43do>오프라인 출근이 퇴근으로 바뀌는 경로 막기</a></h3><p data-astro-cid-avut43do>오프라인 출퇴근 큐에 타각 종류를 확정해 저장하고, 재전송 본문이 그대로인지 테스트했습니다.</p></div></li><li data-astro-cid-avut43do><time datetime="2026-12-13T00:00:00.000Z" data-astro-cid-avut43do>2026.12.13</time><div data-astro-cid-avut43do><h3 data-astro-cid-avut43do><a href="/blog/anonymous-survey-completion-transaction/" data-astro-cid-avut43do>익명 설문 응답과 제출 확인을 따로 저장하기</a></h3><p data-astro-cid-avut43do>동시에 들어온 두 설문 제출 요청을 한 건으로 처리하고, 익명 결과에 계정 정보가 남지 않는지 검증했습니다.</p></div></li><li data-astro-cid-avut43do><time datetime="2026-12-13T00:00:00.000Z" data-astro-cid-avut43do>2026.12.13</time><div data-astro-cid-avut43do><h3 data-astro-cid-avut43do><a href="/blog/binding-electronic-signatures-to-source-pdfs/" data-astro-cid-avut43do>전자서명을 제출할 때 원본 PDF도 확인하기</a></h3><p data-astro-cid-avut43do>서명할 PDF에 성명과 서명 칸을 지정하고, 인쇄할 원본 페이지만 모아 받는 흐름을 구현했습니다.</p></div></li></ol></section><nav class="next" aria-label="다음 프로젝트" data-pagefind-ignore data-astro-cid-yq2gsstb><span data-astro-cid-yq2gsstb>다음 프로젝트</span><a href="/projects/portal-automation/" data-astro-cid-yq2gsstb>일정 포털 자동화</a></nav></article></main><footer class="site-footer" data-astro-cid-jo6i4kqk><div class="wrap row" data-astro-cid-jo6i4kqk><p data-astro-cid-jo6i4kqk>© 2026 임석현</p><ul data-astro-cid-jo6i4kqk><li data-astro-cid-jo6i4kqk><a href="https://github.com/chunwol" data-astro-cid-jo6i4kqk>GitHub</a></li><li data-astro-cid-jo6i4kqk><a href="mailto:chunwol@kakao.com" data-astro-cid-jo6i4kqk>Email</a></li><li data-astro-cid-jo6i4kqk><a href="/rss.xml" data-astro-cid-jo6i4kqk>RSS</a></li></ul></div></footer><dialog id="search" class="search" aria-label="사이트 검색" data-astro-cid-e66w4awt><div class="panel" data-astro-cid-e66w4awt><div class="field" data-astro-cid-e66w4awt><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-e66w4awt><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6" data-astro-cid-e66w4awt></circle><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" data-astro-cid-e66w4awt></path></svg><input type="search" placeholder="글, 프로젝트, 기술 이름으로 찾기" autocomplete="off" spellcheck="false" aria-label="검색어" aria-controls="search-results" data-astro-cid-e66w4awt><button type="button" class="close" data-close aria-label="검색 닫기" data-astro-cid-e66w4awt><kbd data-astro-cid-e66w4awt>Esc</kbd></button></div><div class="filters" role="tablist" aria-label="검색 범위" data-astro-cid-e66w4awt><button type="button" role="tab" data-filter="" aria-selected="true" data-astro-cid-e66w4awt>전체</button><button type="button" role="tab" data-filter="글" aria-selected="false" data-astro-cid-e66w4awt>글</button><button type="button" role="tab" data-filter="프로젝트" aria-selected="false" data-astro-cid-e66w4awt>프로젝트</button></div><p class="status" data-status aria-live="polite" data-astro-cid-e66w4awt></p><ol id="search-results" class="results" data-results data-astro-cid-e66w4awt></ol></div></dialog><script type="module" src="/_astro/SearchDialog.astro_astro_type_script_index_0_lang.WdYbkzOo.js"></script><dialog class="lightbox" aria-label="이미지 크게 보기" data-pagefind-ignore data-astro-cid-utnzf2kr><div class="stage" data-astro-cid-utnzf2kr><img alt="" data-lb-img data-astro-cid-utnzf2kr></div><div class="bar" data-astro-cid-utnzf2kr><p class="caption" data-lb-caption data-astro-cid-utnzf2kr></p><span class="count" data-lb-count data-astro-cid-utnzf2kr></span><div class="nav" data-astro-cid-utnzf2kr><button type="button" data-lb-prev aria-label="이전 이미지" data-astro-cid-utnzf2kr><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-utnzf2kr><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-utnzf2kr></path></svg></button><button type="button" data-lb-next aria-label="다음 이미지" data-astro-cid-utnzf2kr><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-utnzf2kr><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-utnzf2kr></path></svg></button><button type="button" data-lb-close aria-label="닫기" data-astro-cid-utnzf2kr><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-utnzf2kr><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" data-astro-cid-utnzf2kr></path></svg></button></div></div></dialog><script type="module">var e=document.querySelector(`dialog.lightbox`);if(e){let t=e.querySelector(`[data-lb-img]`),n=e.querySelector(`[data-lb-caption]`),r=e.querySelector(`[data-lb-count]`),i=e.querySelector(`[data-lb-prev]`),a=e.querySelector(`[data-lb-next]`);[...document.querySelectorAll(`.prose img`)].filter(e=>!e.closest(`a`)).forEach(e=>{e.dataset.lightbox=e.currentSrc||e.src,e.dataset.caption=e.alt,e.classList.add(`zoomable`)});let o=[...document.querySelectorAll(`[data-lightbox]`)],s=0,c=e=>{s=(e+o.length)%o.length;let c=o[s];t.src=c.dataset.lightbox,t.alt=c.dataset.caption??``,n.textContent=c.dataset.caption??``,r.textContent=o.length>1?`${s+1} / ${o.length}`:``,i.hidden=a.hidden=o.length<2};o.forEach((t,n)=>{t.addEventListener(`click`,()=>{c(n),e.showModal()})}),i.addEventListener(`click`,()=>c(s-1)),a.addEventListener(`click`,()=>c(s+1)),e.querySelector(`[data-lb-close]`).addEventListener(`click`,()=>e.close()),e.addEventListener(`click`,t=>{(t.target===e||t.target.classList.contains(`stage`))&&e.close()}),e.addEventListener(`keydown`,e=>{e.key===`ArrowLeft`&&c(s-1),e.key===`ArrowRight`&&c(s+1)}),e.addEventListener(`close`,()=>{t.removeAttribute(`src`)})}</script><script>
       (function () {
         var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (reduce || !('IntersectionObserver' in window)) return;
