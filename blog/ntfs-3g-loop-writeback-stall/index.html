@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="ko" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>7분 동안 0.2GB, NTFS 안의 디스크 파일에 쓰다 멈춘 복원 | 임석현</title><meta name="description" content="NTFS 디스크에 둔 Windows 이미지를 그 안의 디스크 파일로 풀었더니 거의 멈췄습니다. 장치에 건 쓰기 한도는 밀린 쓰기를 막지 못했고, partclone이 캐시를 거치지 않게 하자 40초에 4.3GB를 썼습니다."><meta name="author" content="임석현"><meta name="google-site-verification" content="OLDmzNy302uOYiKFOSwbTFrEm35xNOuw2n-ikh-Bhpc"><meta name="naver-site-verification" content="6e6e4aec7f3433817ff8d7803d000f2aa90842f9"><link rel="canonical" href="https://chunwol.github.io/blog/ntfs-3g-loop-writeback-stall/"><meta name="theme-color" content="#f4f6ff"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="alternate" type="application/rss+xml" title="임석현 Chunwol" href="/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><meta property="og:type" content="article"><meta property="og:site_name" content="임석현 Chunwol"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="7분 동안 0.2GB, NTFS 안의 디스크 파일에 쓰다 멈춘 복원"><meta property="og:description" content="NTFS 디스크에 둔 Windows 이미지를 그 안의 디스크 파일로 풀었더니 거의 멈췄습니다. 장치에 건 쓰기 한도는 밀린 쓰기를 막지 못했고, partclone이 캐시를 거치지 않게 하자 40초에 4.3GB를 썼습니다."><meta property="og:url" content="https://chunwol.github.io/blog/ntfs-3g-loop-writeback-stall/"><meta property="og:image" content="https://chunwol.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2027-01-01T00:00:00.000Z"><meta property="article:tag" content="리눅스"><meta property="article:tag" content="ntfs-3g"><meta property="article:tag" content="partclone"><meta property="article:tag" content="Clonezilla"><meta property="article:tag" content="디버깅"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"7분 동안 0.2GB, NTFS 안의 디스크 파일에 쓰다 멈춘 복원","description":"NTFS 디스크에 둔 Windows 이미지를 그 안의 디스크 파일로 풀었더니 거의 멈췄습니다. 장치에 건 쓰기 한도는 밀린 쓰기를 막지 못했고, partclone이 캐시를 거치지 않게 하자 40초에 4.3GB를 썼습니다.","datePublished":"2027-01-01T00:00:00.000Z","dateModified":"2027-01-01T00:00:00.000Z","author":{"@type":"Person","name":"임석현","url":"https://chunwol.github.io/"},"mainEntityOfPage":"https://chunwol.github.io/blog/ntfs-3g-loop-writeback-stall/","keywords":"리눅스, ntfs-3g, partclone, Clonezilla, 디버깅"}</script><script>document.documentElement.classList.add('js');</script><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="/_astro/Base.BrA-0EA-.css"><style>.toc[data-astro-cid-7k3pnqyz]{font-size:var(--fs-sm);line-height:1.55}p[data-astro-cid-7k3pnqyz]{color:var(--text-3);margin-bottom:10px}ol[data-astro-cid-7k3pnqyz]{border-left:1px solid var(--line);margin:0;padding:0;list-style:none}li[data-astro-cid-7k3pnqyz]{padding:4px 0 4px 14px}li[data-astro-cid-7k3pnqyz].d3{padding-left:28px}a[data-astro-cid-7k3pnqyz]{color:var(--text-2);text-decoration:none}a[data-astro-cid-7k3pnqyz]:hover,a[data-astro-cid-7k3pnqyz].active{color:var(--amber)}.layout[data-astro-cid-zg7dkzxc]{grid-template-columns:minmax(0, var(--prose)) minmax(0, 1fr);gap:72px;padding-block:clamp(40px,7vw,80px);display:grid}.head[data-astro-cid-zg7dkzxc]{margin-bottom:48px}.back[data-astro-cid-zg7dkzxc]{font-size:var(--fs-sm);color:var(--text-3);text-decoration:none}.back[data-astro-cid-zg7dkzxc]:hover{color:var(--amber)}h1[data-astro-cid-zg7dkzxc]{letter-spacing:-.035em;margin-top:20px;font-size:clamp(1.75rem,4.5vw,2.5rem);line-height:1.25}.meta[data-astro-cid-zg7dkzxc]{font-size:var(--fs-sm);color:var(--text-3);font-variant-numeric:tabular-nums;flex-wrap:wrap;gap:16px;margin-top:18px;display:flex}.tech-list[data-astro-cid-zg7dkzxc]{margin-top:12px}.side[data-astro-cid-zg7dkzxc]{padding-top:150px}.sticky[data-astro-cid-zg7dkzxc]{top:calc(var(--header-h) + 32px);position:sticky}.backlinks[data-astro-cid-zg7dkzxc]{border:1px solid var(--line);border-radius:8px;margin-top:72px;padding:20px 22px}.backlinks[data-astro-cid-zg7dkzxc] h2[data-astro-cid-zg7dkzxc]{font-size:var(--fs-body);color:var(--text-2);margin-bottom:10px;font-weight:600}.backlinks[data-astro-cid-zg7dkzxc] ul[data-astro-cid-zg7dkzxc]{margin:0;padding-left:1.2em}.pager[data-astro-cid-zg7dkzxc]{border-top:1px solid var(--line);grid-template-columns:1fr 1fr;gap:16px;margin-top:56px;padding-top:24px;display:grid}.pager[data-astro-cid-zg7dkzxc] a[data-astro-cid-zg7dkzxc]{font-size:var(--fs-body);flex-direction:column;gap:4px;font-weight:500;text-decoration:none;display:flex}.pager[data-astro-cid-zg7dkzxc] a[data-astro-cid-zg7dkzxc]:hover{color:var(--amber)}.pager[data-astro-cid-zg7dkzxc] span[data-astro-cid-zg7dkzxc]{font-size:var(--fs-sm);color:var(--text-3);font-weight:400}.pager[data-astro-cid-zg7dkzxc] .newer[data-astro-cid-zg7dkzxc]{text-align:right}@media (width<=1080px){.layout[data-astro-cid-zg7dkzxc]{grid-template-columns:minmax(0,1fr);gap:0}.side[data-astro-cid-zg7dkzxc]{display:none}}@media (width<=720px){.layout[data-astro-cid-zg7dkzxc]{padding-block:22px 44px}.head[data-astro-cid-zg7dkzxc]{margin-bottom:26px}h1[data-astro-cid-zg7dkzxc]{margin-top:12px;font-size:1.5rem;line-height:1.35}.meta[data-astro-cid-zg7dkzxc]{gap:6px 12px;margin-top:12px}.tech-list[data-astro-cid-zg7dkzxc]{margin-top:10px}.backlinks[data-astro-cid-zg7dkzxc]{margin-top:40px;padding:14px}.pager[data-astro-cid-zg7dkzxc]{grid-template-columns:1fr;gap:10px;margin-top:36px}.pager[data-astro-cid-zg7dkzxc] a[data-astro-cid-zg7dkzxc]{border:1px solid var(--line);background:var(--bg-raised);border-radius:10px;padding:11px 13px}.pager[data-astro-cid-zg7dkzxc] .newer[data-astro-cid-zg7dkzxc]{text-align:left}}
+</style></head><body data-astro-cid-hkbrpulz><canvas class="wave-bg" data-wave data-intensity="0.45" aria-hidden="true" data-astro-cid-q2427xuc></canvas><script type="module" src="/_astro/WaveBackground.astro_astro_type_script_index_0_lang.FeYUiUtD.js"></script><a class="skip" href="#main" data-astro-cid-hkbrpulz>본문으로 건너뛰기</a><header class="site-header" data-site-header data-astro-cid-nen7h5rs><div class="bar" data-astro-cid-nen7h5rs><a class="brand" href="/" data-astro-cid-nen7h5rs><span class="brand-name" data-astro-cid-nen7h5rs>임석현</span><span class="brand-handle" data-astro-cid-nen7h5rs>Chunwol</span></a><nav aria-label="주요 메뉴" data-astro-cid-nen7h5rs><ul data-astro-cid-nen7h5rs><li data-astro-cid-nen7h5rs><a href="/projects/" data-astro-cid-nen7h5rs>프로젝트</a></li><li data-astro-cid-nen7h5rs><a href="/blog/" aria-current="page" data-astro-cid-nen7h5rs>글</a></li><li data-astro-cid-nen7h5rs><a href="/#about" data-astro-cid-nen7h5rs>소개</a></li></ul><button class="search-trigger" type="button" data-open-search aria-label="검색 열기" data-astro-cid-nen7h5rs><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-nen7h5rs><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6" data-astro-cid-nen7h5rs></circle><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" data-astro-cid-nen7h5rs></path></svg><span class="search-label" data-astro-cid-nen7h5rs>검색</span><kbd class="search-kbd" data-kbd data-astro-cid-nen7h5rs>Ctrl K</kbd></button></nav></div></header><script>
+  (function () {
+    var header = document.querySelector('[data-site-header]');
+    if (!header) return;
+    var update = function () {
+      header.classList.toggle('is-scrolled', window.scrollY > 8);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  })();
+</script><main id="main" data-astro-cid-hkbrpulz><div class="wrap layout" data-astro-cid-zg7dkzxc><article data-pagefind-body data-pagefind-filter="type:글" data-astro-cid-zg7dkzxc><header class="head" data-astro-cid-zg7dkzxc><a class="back" href="/blog/" data-pagefind-ignore data-astro-cid-zg7dkzxc>글 목록</a><h1 data-astro-cid-zg7dkzxc>7분 동안 0.2GB, NTFS 안의 디스크 파일에 쓰다 멈춘 복원</h1><p class="meta" data-pagefind-ignore data-astro-cid-zg7dkzxc><time datetime="2027-01-01T00:00:00.000Z" data-astro-cid-zg7dkzxc>2027.01.01</time><span data-astro-cid-zg7dkzxc>3분 분량</span></p><ul class="tech-list" data-pagefind-ignore data-astro-cid-zg7dkzxc><li data-astro-cid-zg7dkzxc><a href="/tags/리눅스/" data-astro-cid-zg7dkzxc>리눅스</a></li><li data-astro-cid-zg7dkzxc><a href="/tags/ntfs-3g/" data-astro-cid-zg7dkzxc>ntfs-3g</a></li><li data-astro-cid-zg7dkzxc><a href="/tags/partclone/" data-astro-cid-zg7dkzxc>partclone</a></li><li data-astro-cid-zg7dkzxc><a href="/tags/clonezilla/" data-astro-cid-zg7dkzxc>Clonezilla</a></li><li data-astro-cid-zg7dkzxc><a href="/tags/디버깅/" data-astro-cid-zg7dkzxc>디버깅</a></li></ul></header><div class="prose" data-astro-cid-zg7dkzxc><p>7분을 기다렸는데 풀린 이미지는 0.2GB였습니다. 오류는 없었고 프로세스도 모두 살아 있었습니다.</p>
+<p>강의실 PC 여러 대에 디스크를 복제하는 USB <a href="https://chunwol.github.io/labclone/">랩클론</a>을 AI 에이전트와 만들면서, 1.9.0 공개 전 마지막 배포 시험을 하던 중이었습니다. 저장해 둔 Windows 이미지를 여러 PC로 보내려면 먼저 이미지를 디스크 모양의 파일에 풉니다. 그 파일은 이미지가 있던 저장 디스크에 만듭니다. 이번 저장 디스크는 NTFS였고, 장비는 메모리가 2.5GB인 가상 PC입니다.</p>
+<h2 id="쓰기는-두-번-쌓인다">쓰기는 두 번 쌓인다</h2>
+<p>NTFS는 리눅스에서 <code>ntfs-3g</code>로 연결합니다. 커널 안에서 도는 파일 시스템과 달리 <code>ntfs-3g</code>는 보통 프로세스입니다. 그래서 푸는 데이터가 지나가는 길이 깁니다.</p>
+<pre><code class="language-mermaid">flowchart TB
+    A[partclone.ntfs] --&gt; B[loop4의 쓰기 캐시]
+    B --&gt; C[저장 디스크 안의 디스크 파일]
+    C --&gt; D[ntfs-3g 프로세스]
+    D --&gt; E[저장 디스크 sdb의 쓰기 캐시]
+    E --&gt; F[디스크]
+</code></pre>
+<p><code>partclone</code>이 쓴 것이 메모리에 쌓이고, 그것을 받아 적는 <code>ntfs-3g</code>도 자기가 쓸 것을 메모리에 쌓습니다. 리눅스는 아직 디스크에 쓰지 않은 양이 한도를 넘으면 쓰는 프로세스를 기다리게 합니다. 위쪽이 한도를 다 채우면, 그것을 비워 줘야 할 <code>ntfs-3g</code>까지 기다리게 됩니다.</p>
+<p>이 문제는 이미 한 번 짐작하고 막아 둔 것이었습니다. <code>loop</code> 장치에 <code>strict_limit</code>를 켜고 <code>max_ratio</code>를 1로 낮춰, 이 장치가 메모리를 조금만 쓰게 했습니다.</p>
+<h2 id="한도는-걸려-있었는데-392mb가-밀려-있었다">한도는 걸려 있었는데 392MB가 밀려 있었다</h2>
+<p>처음에는 커널 기록에 있던 <code>segfault</code>가 눈에 들어왔습니다. 죽은 것은 점자 단말기용 프로그램 <code>brltty</code>라서 복원과는 상관이 없었습니다.</p>
+<p>다음으로 장치별 쓰기 상태를 봤습니다. <code>/sys/kernel/debug/bdi/&lt;장치 번호&gt;/stats</code>에 나옵니다.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>== 7:4   (loop4)</span></span>
+<span class="line"><span>BdiWriteback: 5956 kB   BdiReclaimable: 391928 kB</span></span>
+<span class="line"><span>BdiDirtyThresh: 32524 kB   DirtyThresh: 248004 kB   BdiWriteBandwidth: 28 kBps</span></span>
+<span class="line"><span>== 8:16  (sdb)</span></span>
+<span class="line"><span>BdiWriteback: 0 kB   BdiReclaimable: 24 kB</span></span></code></pre>
+<p><code>loop4</code>의 한도는 32MB인데 밀린 쓰기는 392MB였습니다. 시스템 전체 한도인 248MB도 이 장치 하나가 넘겼습니다. 반대로 진짜 디스크인 <code>sdb</code>는 할 일이 없었습니다. 커널이 잰 <code>loop4</code>의 쓰기 속도는 초당 28KB입니다.</p>
+<p>디스크가 느린 것이 아니라 위쪽에 쌓인 것이 내려오지 못하고 있었습니다. 한도를 걸었는데 왜 열 배 넘게 쌓였는지는 커널 코드까지 따라가 보지 않았습니다. <code>ntfs-3g</code>가 기다리느라 못 비운다는 설명도 숫자에서 이끌어 낸 추정입니다.</p>
+<h2 id="한도를-더-줄이는-대신-캐시를-뺐다">한도를 더 줄이는 대신 캐시를 뺐다</h2>
+<p>쌓이는 양을 조절하는 방법이 한 번 실패했으니, 위쪽 캐시를 아예 거치지 않는 방법을 찾았습니다. <code>partclone</code>에 옵션이 있었습니다.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>--write-direct-io  Writing data to TARGET partition without cache</span></span></code></pre>
+<p>Clonezilla도 이 옵션을 씁니다. 다만 <code>get_partclone_direct_io_opt</code> 함수를 보면 대상이 NVMe SSD일 때만 붙입니다. <code>loop</code> 장치에는 붙지 않습니다.</p>
+<p>서버 PC를 새로 켜고, 이미지를 손으로 풀면서 10초마다 파일 크기를 쟀습니다.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>06:35:27 1218MB Dirty:            179988 kB</span></span>
+<span class="line"><span>06:35:37 2671MB Dirty:            159424 kB</span></span>
+<span class="line"><span>06:35:47 4151MB Dirty:            298860 kB</span></span>
+<span class="line"><span>06:35:57 4324MB Dirty:             25276 kB</span></span></code></pre>
+<p>40초에 4.3GB입니다. 같은 조건에서 옵션만 뺀 시험은 따로 하지 않았고, 비교한 대상은 앞서 멈췄던 실제 배포입니다.</p>
+<p>공식 스크립트는 고치지 않았습니다. 같은 이름의 짧은 스크립트를 만들어 <code>PATH</code> 앞에 두고, 장치에 쓰는 명령일 때만 옵션을 붙였습니다.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6A737D">#!/bin/bash</span></span>
+<span class="line"><span style="color:#D73A49">case</span><span style="color:#032F62"> " </span><span style="color:#005CC5">$*</span><span style="color:#032F62">"</span><span style="color:#D73A49"> in</span><span style="color:#D73A49"> *</span><span style="color:#032F62">" -o /dev/"</span><span style="color:#D73A49">*</span><span style="color:#D73A49">)</span><span style="color:#005CC5"> set</span><span style="color:#005CC5"> --</span><span style="color:#005CC5"> --write-direct-io</span><span style="color:#032F62"> "</span><span style="color:#005CC5">$@</span><span style="color:#032F62">"</span><span style="color:#24292E"> ;; </span><span style="color:#D73A49">esac</span></span>
+<span class="line"><span style="color:#005CC5">exec</span><span style="color:#032F62"> "/usr/sbin/partclone.</span><span style="color:#005CC5">${0</span><span style="color:#D73A49">##*</span><span style="color:#032F62">.</span><span style="color:#005CC5">}</span><span style="color:#032F62">"</span><span style="color:#032F62"> "</span><span style="color:#005CC5">$@</span><span style="color:#032F62">"</span></span></code></pre>
+<p>조건을 둔 이유는 <code>partclone.info</code>처럼 읽기만 하는 도구도 같은 방식으로 불리기 때문입니다. 테스트에서는 <code>partclone.ntfs -o /dev/loop4p3</code>에 옵션이 붙고 <code>partclone.info</code>에는 붙지 않는지 봅니다.</p>
+<p>실제 배포로 다시 돌리자 <code>partclone</code>이 시작한 지 18초에 파일이 1,056MB가 됐습니다. 이 이미지를 받은 가상 PC는 Windows 바탕 화면까지 켜졌습니다. USB로 연결한 NTFS 외장 디스크나 실제 강의실 PC에서는 아직 재 보지 않았습니다.</p>
+</div><p class="visually-hidden" data-astro-cid-zg7dkzxc>태그: 리눅스, ntfs-3g, partclone, Clonezilla, 디버깅</p><nav class="pager" aria-label="이전, 다음 글" data-pagefind-ignore data-astro-cid-zg7dkzxc><a href="/blog/notice-deadline-gpa-read-as-date/" data-astro-cid-zg7dkzxc><span data-astro-cid-zg7dkzxc>이전 글</span>성적 3.5 이상을 3월 5일로 읽던 마감일 규칙</a></nav></article><aside class="side" data-astro-cid-zg7dkzxc><div class="sticky" data-astro-cid-zg7dkzxc><nav class="toc" aria-label="목차" data-astro-cid-7k3pnqyz><p data-astro-cid-7k3pnqyz>목차</p><ol data-astro-cid-7k3pnqyz><li class="d2" data-astro-cid-7k3pnqyz><a href="#쓰기는-두-번-쌓인다" data-astro-cid-7k3pnqyz>쓰기는 두 번 쌓인다</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#한도는-걸려-있었는데-392mb가-밀려-있었다" data-astro-cid-7k3pnqyz>한도는 걸려 있었는데 392MB가 밀려 있었다</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#한도를-더-줄이는-대신-캐시를-뺐다" data-astro-cid-7k3pnqyz>한도를 더 줄이는 대신 캐시를 뺐다</a></li></ol></nav></div></aside></div></main><footer class="site-footer" data-astro-cid-jo6i4kqk><div class="wrap row" data-astro-cid-jo6i4kqk><p data-astro-cid-jo6i4kqk>© 2027 임석현</p><ul data-astro-cid-jo6i4kqk><li data-astro-cid-jo6i4kqk><a href="https://github.com/chunwol" data-astro-cid-jo6i4kqk>GitHub</a></li><li data-astro-cid-jo6i4kqk><a href="mailto:chunwol@kakao.com" data-astro-cid-jo6i4kqk>Email</a></li><li data-astro-cid-jo6i4kqk><a href="/rss.xml" data-astro-cid-jo6i4kqk>RSS</a></li></ul></div></footer><dialog id="search" class="search" aria-label="사이트 검색" data-astro-cid-e66w4awt><div class="panel" data-astro-cid-e66w4awt><div class="field" data-astro-cid-e66w4awt><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-e66w4awt><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6" data-astro-cid-e66w4awt></circle><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" data-astro-cid-e66w4awt></path></svg><input type="search" placeholder="글, 프로젝트, 기술 이름으로 찾기" autocomplete="off" spellcheck="false" aria-label="검색어" aria-controls="search-results" data-astro-cid-e66w4awt><button type="button" class="close" data-close aria-label="검색 닫기" data-astro-cid-e66w4awt><kbd data-astro-cid-e66w4awt>Esc</kbd></button></div><div class="filters" role="tablist" aria-label="검색 범위" data-astro-cid-e66w4awt><button type="button" role="tab" data-filter="" aria-selected="true" data-astro-cid-e66w4awt>전체</button><button type="button" role="tab" data-filter="글" aria-selected="false" data-astro-cid-e66w4awt>글</button><button type="button" role="tab" data-filter="프로젝트" aria-selected="false" data-astro-cid-e66w4awt>프로젝트</button></div><p class="status" data-status aria-live="polite" data-astro-cid-e66w4awt></p><ol id="search-results" class="results" data-results data-astro-cid-e66w4awt></ol></div></dialog><script type="module" src="/_astro/SearchDialog.astro_astro_type_script_index_0_lang.WdYbkzOo.js"></script><dialog class="lightbox" aria-label="이미지 크게 보기" data-pagefind-ignore data-astro-cid-utnzf2kr><div class="stage" data-astro-cid-utnzf2kr><img alt="" data-lb-img data-astro-cid-utnzf2kr></div><div class="bar" data-astro-cid-utnzf2kr><p class="caption" data-lb-caption data-astro-cid-utnzf2kr></p><span class="count" data-lb-count data-astro-cid-utnzf2kr></span><div class="nav" data-astro-cid-utnzf2kr><button type="button" data-lb-prev aria-label="이전 이미지" data-astro-cid-utnzf2kr><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-utnzf2kr><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-utnzf2kr></path></svg></button><button type="button" data-lb-next aria-label="다음 이미지" data-astro-cid-utnzf2kr><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-utnzf2kr><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-utnzf2kr></path></svg></button><button type="button" data-lb-close aria-label="닫기" data-astro-cid-utnzf2kr><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-utnzf2kr><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" data-astro-cid-utnzf2kr></path></svg></button></div></div></dialog><script type="module">var e=document.querySelector(`dialog.lightbox`);if(e){let t=e.querySelector(`[data-lb-img]`),n=e.querySelector(`[data-lb-caption]`),r=e.querySelector(`[data-lb-count]`),i=e.querySelector(`[data-lb-prev]`),a=e.querySelector(`[data-lb-next]`);[...document.querySelectorAll(`.prose img`)].filter(e=>!e.closest(`a`)).forEach(e=>{e.dataset.lightbox=e.currentSrc||e.src,e.dataset.caption=e.alt,e.classList.add(`zoomable`)});let o=[...document.querySelectorAll(`[data-lightbox]`)],s=0,c=e=>{s=(e+o.length)%o.length;let c=o[s];t.src=c.dataset.lightbox,t.alt=c.dataset.caption??``,n.textContent=c.dataset.caption??``,r.textContent=o.length>1?`${s+1} / ${o.length}`:``,i.hidden=a.hidden=o.length<2};o.forEach((t,n)=>{t.addEventListener(`click`,()=>{c(n),e.showModal()})}),i.addEventListener(`click`,()=>c(s-1)),a.addEventListener(`click`,()=>c(s+1)),e.querySelector(`[data-lb-close]`).addEventListener(`click`,()=>e.close()),e.addEventListener(`click`,t=>{(t.target===e||t.target.classList.contains(`stage`))&&e.close()}),e.addEventListener(`keydown`,e=>{e.key===`ArrowLeft`&&c(s-1),e.key===`ArrowRight`&&c(s+1)}),e.addEventListener(`close`,()=>{t.removeAttribute(`src`)})}</script><script>
+      (function () {
+        var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce || !('IntersectionObserver' in window)) return;
+        var targets = document.querySelectorAll('main .hero > *, main .section .wrap > *');
+        if (!targets.length) return;
+        var seen = new Map();
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          });
+        }, { threshold: 0.01, rootMargin: '0px 0px 8% 0px' });
+        targets.forEach(function (el) {
+          var parent = el.parentElement;
+          var n = seen.get(parent) || 0;
+          seen.set(parent, n + 1);
+          el.style.setProperty('--d', Math.min(n, 6) * 70 + 'ms');
+          el.classList.add('reveal');
+          io.observe(el);
+        });
+
+        var hero = document.querySelector('main .hero');
+        if (hero && matchMedia('(hover: hover)').matches) {
+          var frame = 0;
+          addEventListener('pointermove', function (e) {
+            if (frame) return;
+            frame = requestAnimationFrame(function () {
+              frame = 0;
+              hero.style.setProperty('--px', ((e.clientX / innerWidth) * 2 - 1).toFixed(3));
+              hero.style.setProperty('--py', ((e.clientY / innerHeight) * 2 - 1).toFixed(3));
+            });
+          }, { passive: true });
+        }
+      })();
+    </script><script>
+      (function () {
+        var tables = document.querySelectorAll('.prose table');
+        if (!tables.length) return;
+        var wraps = [];
+        tables.forEach(function (table) {
+          var wrap = table.closest('.table-scroll');
+          if (!wrap) {
+            wrap = document.createElement('div');
+            wrap.className = 'table-scroll';
+            table.parentNode.insertBefore(wrap, table);
+            wrap.appendChild(table);
+          }
+          var firstRow = table.querySelector('thead tr') || table.querySelector('tr');
+          var cols = firstRow ? firstRow.children.length : 0;
+          if (cols) wrap.setAttribute('data-cols', String(cols));
+          if (cols >= 4) wrap.setAttribute('data-wide', 'true');
+          wraps.push(wrap);
+        });
+        function updateScrollState() {
+          wraps.forEach(function (w) {
+            if (w.scrollWidth > w.clientWidth + 2) {
+              w.setAttribute('data-scrollable', 'true');
+            } else {
+              w.removeAttribute('data-scrollable');
+            }
+          });
+        }
+        updateScrollState();
+        addEventListener('resize', updateScrollState, { passive: true });
+      })();
+    </script><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.DYTYaYY_.js"></script></body></html><script type="module">var e=[...document.querySelectorAll(`.toc a`)];if(e.length){let t=e.map(e=>document.getElementById(decodeURIComponent(e.hash.slice(1)))).filter(e=>!!e),n=new IntersectionObserver(t=>{for(let n of t)n.isIntersecting&&e.forEach(e=>e.classList.toggle(`active`,decodeURIComponent(e.hash.slice(1))===n.target.id))},{rootMargin:`-80px 0px -70% 0px`});t.forEach(e=>n.observe(e))}</script>
